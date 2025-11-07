@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { SERVICES } from '@/lib/data';
-import { ArrowRight, Code, Smartphone, Bot } from 'lucide-react';
+import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase } from 'lucide-react';
 import Link from 'next/link';
 
 const serviceIcons: { [key: string]: React.ElementType } = {
@@ -34,6 +34,33 @@ export default function Home() {
         </Button>
       </section>
 
+      <section id="vision-mission" className="container">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div className="rounded-lg bg-gradient-to-br from-orange-400 to-orange-500 p-8 text-primary-foreground shadow-lg">
+            <div className="flex items-start gap-4">
+              <Lightbulb className="h-8 w-8 shrink-0" />
+              <div>
+                <h3 className="mb-2 font-headline text-2xl font-bold">Our Vision</h3>
+                <p className="opacity-90">
+                  We strive to maintain a close long-term relationship with existing as well as potential clients in quest for innovative prospects.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="rounded-lg bg-gradient-to-br from-orange-400 to-orange-500 p-8 text-primary-foreground shadow-lg">
+            <div className="flex items-start gap-4">
+              <Briefcase className="h-8 w-8 shrink-0" />
+              <div>
+                <h3 className="mb-2 font-headline text-2xl font-bold">Our Mission</h3>
+                <p className="opacity-90">
+                  Support businesses in helping their motive to grow digitally. We acquire, contrivance, and deliver as promised.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="services-highlight" className="container">
         <div className="relative space-y-12">
           {services.map((service, index) => {
@@ -47,7 +74,7 @@ export default function Home() {
                     <h3 className="font-headline text-2xl font-bold text-primary">{service.title}</h3>
                     <p className="text-muted-foreground">{service.description}</p>
                   </div>
-                  <div className={`flex items-center justify-center gap-4 ${isOdd ? 'md:order-1' : ''}`}>
+                  <div className={`flex items-center justify-center gap-4 p-4 ${isOdd ? 'md:order-1' : ''}`}>
                      <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 text-primary">
                       <Icon className="h-10 w-10" />
                     </div>
