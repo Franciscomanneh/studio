@@ -1,5 +1,4 @@
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { SERVICES } from '@/lib/data';
 import { ArrowRight, Code, Smartphone, Bot } from 'lucide-react';
 import Link from 'next/link';
@@ -11,6 +10,8 @@ const serviceIcons: { [key: string]: React.ElementType } = {
 };
 
 export default function Home() {
+  const services = SERVICES.slice(0, 3);
+  
   return (
     <div className="flex flex-col gap-16 md:gap-24">
       <section
@@ -34,21 +35,40 @@ export default function Home() {
       </section>
 
       <section id="services-highlight" className="container">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-          {SERVICES.slice(0, 3).map((service) => {
+        <div className="relative space-y-12">
+          {services.map((service, index) => {
             const Icon = serviceIcons[service.title] || Code;
+            const isOdd = index % 2 !== 0;
+
             return (
-              <Card key={service.title} className="flex flex-col text-center">
-                <CardHeader>
-                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    <Icon className="h-8 w-8" />
+              <div key={service.title} className="relative">
+                <div className={`grid items-center gap-12 md:grid-cols-2`}>
+                  <div className={`space-y-4 ${isOdd ? 'md:order-2' : ''}`}>
+                    <h3 className="font-headline text-2xl font-bold text-primary">{service.title}</h3>
+                    <p className="text-muted-foreground">{service.description}</p>
                   </div>
-                  <CardTitle className="font-headline text-2xl">{service.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="flex-1">
-                  <p className="text-muted-foreground">{service.shortDescription}</p>
-                </CardContent>
-              </Card>
+                  <div className={`flex items-center justify-center gap-4 ${isOdd ? 'md:order-1' : ''}`}>
+                     <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 text-primary">
+                      <Icon className="h-10 w-10" />
+                    </div>
+                    <span className="font-headline text-4xl font-bold">{service.title.split(' ')[0]}</span>
+                  </div>
+                </div>
+
+                {index < services.length - 1 && (
+                  <div
+                    className={`absolute left-1/2 top-full -translate-x-1/2 md:top-1/2 ${
+                      isOdd ? 'md:-translate-x-[200%]' : 'md:translate-x-[100%]'
+                    }`}
+                  >
+                    <div className="relative h-32 w-px -translate-y-1/2 bg-primary/20 md:h-px md:w-64 md:translate-y-0">
+                      <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-primary/20 bg-background p-1 md:left-0 md:top-1/2">
+                        <div className="h-2 w-2 rounded-full bg-primary"></div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
             );
           })}
         </div>
