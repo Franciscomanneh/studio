@@ -1,9 +1,10 @@
 import { Button } from '@/components/ui/button';
-import { SERVICES } from '@/lib/data';
+import { SERVICES, TEAM_MEMBERS } from '@/lib/data';
 import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Card, CardContent } from '@/components/ui/card';
 
 const serviceIcons: { [key: string]: React.ElementType } = {
   'Web Development': Code,
@@ -205,6 +206,37 @@ export default function Home() {
               />
             )}
           </div>
+        </div>
+      </section>
+
+      <section id="team" className="container">
+        <div className="text-center">
+          <h2 className="font-headline text-4xl font-bold">
+            Meet the <span className="text-primary">Team</span>
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            The passionate people behind the scenes making things happen.
+          </p>
+        </div>
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+          {TEAM_MEMBERS.map((member) => (
+            <Card key={member.name} className="overflow-hidden text-center">
+              <div className="bg-muted p-4">
+                <Image
+                  src={member.image.imageUrl}
+                  alt={member.image.description}
+                  data-ai-hint={member.image.imageHint}
+                  width={200}
+                  height={200}
+                  className="mx-auto aspect-square rounded-full object-cover"
+                />
+              </div>
+              <CardContent className="p-6">
+                <h3 className="font-headline text-xl font-bold">{member.name}</h3>
+                <p className="text-primary">{member.role}</p>
+              </CardContent>
+            </Card>
+          ))}
         </div>
       </section>
 

@@ -174,3 +174,21 @@ export const BLOG_POSTS = [
     `,
   },
 ];
+
+export const TEAM_MEMBERS = [
+  {
+    name: 'Jane Doe',
+    role: 'Project Manager',
+    image: getImage('team-member-1'),
+  },
+  {
+    name: 'John Smith',
+    role: 'Lead Designer',
+    image: getImage('team-member-2'),
+  },
+  {
+    name: 'Sarah Lee',
+    role: 'Marketing Head',
+    image: getImage('team-member-3'),
+  },
+];
