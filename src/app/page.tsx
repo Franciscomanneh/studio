@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { SERVICES, TEAM_MEMBERS } from '@/lib/data';
-import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse } from 'lucide-react';
+import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse, LifeBuoy, Smile, Banknote } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -11,6 +11,24 @@ const serviceIcons: { [key: string]: React.ElementType } = {
   'App Development': Smartphone,
   'Chatbot Development': Bot,
 };
+
+const stats = [
+  {
+    icon: LifeBuoy,
+    value: '165',
+    label: 'Support Given',
+  },
+  {
+    icon: Smile,
+    value: '54+',
+    label: 'Clients Rating',
+  },
+  {
+    icon: Banknote,
+    value: '2,000',
+    label: 'Money Saved',
+  },
+];
 
 export default function Home() {
   const services = SERVICES.slice(0, 3);
@@ -237,6 +255,25 @@ export default function Home() {
               </CardContent>
             </Card>
           ))}
+        </div>
+      </section>
+      
+       <section id="stats" className="bg-teal-600 py-12 text-white">
+        <div className="container">
+          <div className="grid grid-cols-1 gap-8 text-center md:grid-cols-3">
+            {stats.map((stat) => {
+              const Icon = stat.icon;
+              return (
+                <div key={stat.label} className="flex flex-col items-center gap-2">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/10">
+                    <Icon className="h-8 w-8" />
+                  </div>
+                  <p className="font-headline text-4xl font-bold">{stat.value}</p>
+                  <p className="text-sm opacity-90">{stat.label}</p>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
