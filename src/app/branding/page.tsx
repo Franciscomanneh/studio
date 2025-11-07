@@ -1,43 +1,55 @@
 import Image from 'next/image';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import Link from 'next/link';
-import { BRANDING_DEALS } from '@/lib/data';
+
+const logos = [
+  { src: 'https://storage.googleapis.com/stedi-assets/adequote-car.png', alt: 'Adequate Cars' },
+  { src: 'https://storage.googleapis.com/stedi-assets/adequote-rent-a-car.png', alt: 'Adequate Rent a Car' },
+  { src: 'https://storage.googleapis.com/stedi-assets/adequote-local.png', alt: 'Adequate Local' },
+  { src: 'https://storage.googleapis.com/stedi-assets/adequote-cars-2.png', alt: 'Adequate Cars' },
+  { src: 'https://storage.googleapis.com/stedi-assets/adequote-chic.png', alt: 'Adequate Chic' },
+  { src: 'https://storage.googleapis.com/stedi-assets/sainey.png', alt: 'Sainey' },
+  { src: 'https://storage.googleapis.com/stedi-assets/secure-24.png', alt: 'Secure 24' },
+  { src: 'https://storage.googleapis.com/stedi-assets/gambia-web-design.png', alt: 'Gambia Web Design' },
+  { src: 'https://storage.googleapis.com/stedi-assets/digital-gambia.png', alt: 'Digital Gambia' },
+  { src: 'https://storage.googleapis.com/stedi-assets/fyah-family.png', alt: 'Fyah Family' },
+  { src: 'https://storage.googleapis.com/stedi-assets/gamhub.png', alt: 'GamHub' },
+  { src: 'https://storage.googleapis.com/stedi-assets/community-library.png', alt: 'Community Library' },
+  { src: 'https://storage.googleapis.com/stedi-assets/ag-market.png', alt: 'AG Market' },
+  { src: 'https://storage.googleapis.com/stedi-assets/adequote-connect.png', alt: 'Adequate Connect' },
+  { src: 'https://storage.googleapis.com/stedi-assets/ladies-corner.png', alt: 'Ladies Corner' },
+  { src: 'https://storage.googleapis.com/stedi-assets/gam-music.png', alt: 'GAM Music' },
+  { src: 'https://storage.googleapis.com/stedi-assets/life-savers.png', alt: 'Life Savers The Gambia' },
+  { src: 'https://storage.googleapis.com/stedi-assets/taste-organic.png', alt: 'Taste Organic' },
+  { src: 'https://storage.googleapis.com/stedi-assets/gambia-music-art.png', alt: 'Gambia Music and Art' },
+  { src: 'https://storage.googleapis.com/stedi-assets/sophia.png', alt: 'Sophia' },
+  { src: 'https://storage.googleapis.com/stedi-assets/adequote-local-2.png', alt: 'Adequate Local' },
+  { src: 'https://storage.googleapis.com/stedi-assets/adequote-connect-2.png', alt: 'Adequate Connect' },
+  { src: 'https://storage.googleapis.com/stedi-assets/gambia-2go.png', alt: 'Gambia 2Go' },
+  { src: 'https://storage.googleapis.com/stedi-assets/adequote-jobs.png', alt: 'Adequate Jobs' },
+];
 
 export default function BrandingPage() {
   return (
     <div className="container py-12 md:py-24">
       <div className="text-center">
-        <h1 className="font-headline text-4xl font-bold md:text-5xl">Branding Deals</h1>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-          Affordable packages to build a strong and cohesive brand identity.
-        </p>
+        <h1 className="font-headline text-4xl font-bold md:text-5xl">Branding</h1>
+        <div className="mt-4 flex justify-center gap-4">
+          <a href="#" className="text-lg text-primary hover:underline">Logo</a>
+          <a href="#" className="text-lg text-primary hover:underline">Poster</a>
+          <a href="#" className="text-lg text-primary hover:underline">Banner</a>
+        </div>
       </div>
 
-      <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        {BRANDING_DEALS.map((deal) => (
-          <Card key={deal.title} className="flex flex-col overflow-hidden">
-            <CardHeader className="p-0">
-              <Image
-                src={deal.image.imageUrl}
-                alt={deal.image.description}
-                data-ai-hint={deal.image.imageHint}
-                width={600}
-                height={400}
-                className="aspect-[3/2] w-full object-cover"
-              />
-            </CardHeader>
-            <div className="flex flex-1 flex-col p-6">
-              <CardTitle className="font-headline text-xl">{deal.title}</CardTitle>
-              <CardDescription className="mt-2 flex-1">{deal.description}</CardDescription>
-              <div className="mt-4 flex items-end justify-between">
-                <p className="text-2xl font-bold text-primary">{deal.price}</p>
-                <Button asChild className="bg-accent hover:bg-accent/90">
-                  <Link href="/contact">Consult Me</Link>
-                </Button>
-              </div>
-            </div>
-          </Card>
+      <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+        {logos.map((logo, index) => (
+          <div key={index} className="flex items-center justify-center rounded-lg bg-card p-4 shadow-sm">
+            <Image
+              src={logo.src}
+              alt={logo.alt}
+              width={150}
+              height={150}
+              className="object-contain"
+            />
+          </div>
         ))}
       </div>
     </div>
