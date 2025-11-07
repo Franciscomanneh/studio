@@ -126,7 +126,7 @@ export default function Home() {
                 <div className={`grid items-center gap-12 md:grid-cols-2`}>
                   <div className={`space-y-4 ${isOdd ? 'md:order-2' : ''}`}>
                     <h3 className="font-headline text-2xl font-bold text-primary">{service.title}</h3>
-                    <p className="text-muted-foreground">{service.description}</p>
+                    <p className="p-4 text-muted-foreground">{service.description}</p>
                   </div>
                   <div className={`flex items-center justify-center gap-4 p-4 ${isOdd ? 'md:order-1' : ''}`}>
                      <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 text-primary">
@@ -170,6 +170,41 @@ export default function Home() {
           <p className="mt-6 text-sm text-cyan-300">
             Simplifying &quot;Creative Cloud & Digital Solutions&quot; In The Gambia
           </p>
+        </div>
+      </section>
+
+      <section id="about" className="container">
+        <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
+          <div className="space-y-6">
+            <h2 className="font-headline text-4xl font-bold">
+              About <span className="text-primary">Victor</span>
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              I&apos;m a developer and designer building web apps, mobile apps, and AI-driven tools. I focus on clean UX, reliable code, and measurable results.
+            </p>
+            <div className="flex flex-col gap-4 sm:flex-row">
+              <Button asChild size="lg">
+                <Link href="#">
+                  Download CV <Download className="ml-2 h-5 w-5" />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link href="/contact">Get In Touch</Link>
+              </Button>
+            </div>
+          </div>
+          <div className="relative flex items-center justify-center">
+            {profilePic && (
+              <Image
+                src={profilePic.imageUrl}
+                alt={profilePic.description}
+                data-ai-hint={profilePic.imageHint}
+                width={400}
+                height={400}
+                className="rounded-lg object-cover shadow-lg"
+              />
+            )}
+          </div>
         </div>
       </section>
 
