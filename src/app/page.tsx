@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { SERVICES, TEAM_MEMBERS } from '@/lib/data';
+import { SERVICES, TEAM_MEMBERS, LOGOS } from '@/lib/data';
 import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse, LifeBuoy, Smile, Banknote } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -274,6 +274,33 @@ export default function Home() {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      <section id="branding" className="container">
+        <div className="text-center">
+          <h2 className="font-headline text-4xl font-bold">Branding</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            A glimpse of our creative branding work for various clients.
+          </p>
+        </div>
+        <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+          {LOGOS.slice(0, 12).map((logo, index) => (
+            <div key={index} className="flex items-center justify-center rounded-lg bg-card p-4 shadow-sm">
+              <Image
+                src={logo.src}
+                alt={logo.alt}
+                width={150}
+                height={150}
+                className="object-contain"
+              />
+            </div>
+          ))}
+        </div>
+        <div className="mt-8 text-center">
+          <Button asChild>
+            <Link href="/branding">View All Branding</Link>
+          </Button>
         </div>
       </section>
 
