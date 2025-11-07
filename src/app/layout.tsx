@@ -6,8 +6,8 @@ import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 
 export const metadata: Metadata = {
-  title: 'Francisco M. Portfolio',
-  description: 'Web, App & Chatbot Developer',
+  title: 'Victor Aremo - App Developer',
+  description: 'Experienced frontend developer with a passion for creating visually stunning and user-friendly websites.',
 };
 
 export default function RootLayout({

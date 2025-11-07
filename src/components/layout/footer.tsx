@@ -1,4 +1,4 @@
-import { Github, Linkedin, Twitter } from 'lucide-react';
+import { Github, Linkedin, Twitter, Dribbble, Instagram } from 'lucide-react';
 import Link from 'next/link';
 import Logo from '@/components/logo';
 import { Button } from '@/components/ui/button';
@@ -11,23 +11,28 @@ export default function Footer() {
           <div className="flex flex-col items-center gap-2 text-center md:items-start">
             <Logo />
             <p className="text-sm text-muted-foreground">
-              © {new Date().getFullYear()} Francisco M. All rights reserved.
+              © {new Date().getFullYear()} Victor Aremo. All rights reserved.
             </p>
           </div>
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" asChild>
-              <Link href="#" aria-label="Twitter">
-                <Twitter className="h-5 w-5" />
-              </Link>
-            </Button>
-            <Button variant="ghost" size="icon" asChild>
-              <Link href="#" aria-label="GitHub">
-                <Github className="h-5 w-5" />
+              <Link href="#" aria-label="Instagram">
+                <Instagram className="h-5 w-5" />
               </Link>
             </Button>
             <Button variant="ghost" size="icon" asChild>
               <Link href="#" aria-label="LinkedIn">
                 <Linkedin className="h-5 w-5" />
+              </Link>
+            </Button>
+             <Button variant="ghost" size="icon" asChild>
+              <Link href="#" aria-label="Dribbble">
+                <Dribbble className="h-5 w-5" />
+              </Link>
+            </Button>
+            <Button variant="ghost" size="icon" asChild>
+              <Link href="#" aria-label="GitHub">
+                <Github className="h-5 w-5" />
               </Link>
             </Button>
           </div>

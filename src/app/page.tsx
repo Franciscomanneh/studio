@@ -1,7 +1,9 @@
 import { Button } from '@/components/ui/button';
 import { SERVICES } from '@/lib/data';
-import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase } from 'lucide-react';
+import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const serviceIcons: { [key: string]: React.ElementType } = {
   'Web Development': Code,
@@ -11,27 +13,79 @@ const serviceIcons: { [key: string]: React.ElementType } = {
 
 export default function Home() {
   const services = SERVICES.slice(0, 3);
+  const profilePic = PlaceHolderImages.find((img) => img.id === 'profile-pic');
   
   return (
     <div className="flex flex-col gap-16 md:gap-24">
       <section
         id="hero"
-        className="container flex flex-col items-center gap-6 pt-24 text-center md:pt-32"
+        className="container grid grid-cols-1 items-center gap-12 pt-24 md:grid-cols-2 md:pt-32"
       >
-        <h1 className="font-headline text-4xl font-bold md:text-6xl lg:text-7xl">
-          Hi, I&apos;m Francisco M.
-        </h1>
-        <h2 className="font-headline text-3xl font-medium text-primary md:text-5xl">
-          Web, App & Chatbot Developer
-        </h2>
-        <p className="max-w-3xl text-lg text-muted-foreground">
-          I specialize in creating modern, responsive, and user-friendly digital experiences. From sleek websites to intelligent chatbots, I build solutions that drive results.
-        </p>
-        <Button asChild size="lg" className="bg-accent hover:bg-accent/90">
-          <Link href="/portfolio">
-            See My Work <ArrowRight className="ml-2 h-5 w-5" />
-          </Link>
-        </Button>
+        <div className="flex flex-col items-center gap-6 text-center md:items-start md:text-left">
+            <div className="rounded-full bg-yellow-400/20 px-3 py-1 text-sm font-medium text-yellow-800 dark:bg-yellow-400/10 dark:text-yellow-500">
+              Victor Aremo
+            </div>
+            <h1 className="font-headline text-4xl font-bold md:text-6xl lg:text-7xl">
+              I&apos;m <span className="text-cyan-500">App Developer</span>
+            </h1>
+            <p className="max-w-xl text-lg text-muted-foreground">
+              Experienced frontend developer with a passion for creating visually stunning and user-friendly websites.
+            </p>
+            <div className="flex flex-col gap-4 sm:flex-row">
+              <Button asChild size="lg">
+                <Link href="/contact">
+                  Hire Me
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link href="#">
+                  Download CV <Download className="ml-2 h-5 w-5" />
+                </Link>
+              </Button>
+            </div>
+            <div className="mt-4 flex items-center gap-4">
+               <Button variant="outline" size="icon" asChild className="rounded-full">
+                <Link href="#" aria-label="Instagram">
+                  <Instagram className="h-5 w-5" />
+                </Link>
+              </Button>
+              <Button variant="outline" size="icon" asChild className="rounded-full">
+                <Link href="#" aria-label="LinkedIn">
+                  <Linkedin className="h-5 w-5" />
+                </Link>
+              </Button>
+              <Button variant="outline" size="icon" asChild className="rounded-full">
+                <Link href="#" aria-label="Dribbble">
+                  <Dribbble className="h-5 w-5" />
+                </Link>
+              </Button>
+               <Button variant="outline" size="icon" asChild className="rounded-full">
+                <Link href="#" aria-label="Github">
+                  <Github className="h-5 w-5" />
+                </Link>
+              </Button>
+            </div>
+        </div>
+         <div className="relative flex items-center justify-center">
+          {profilePic && (
+            <Image
+              src={profilePic.imageUrl}
+              alt={profilePic.description}
+              data-ai-hint={profilePic.imageHint}
+              width={400}
+              height={400}
+              className="rounded-full object-cover shadow-lg"
+            />
+          )}
+        </div>
+         <div className="col-span-1 flex justify-center md:col-span-2">
+            <Button asChild variant="outline" className="rounded-full">
+                <Link href="#vision-mission">
+                    <Mouse className="mr-2 h-4 w-4" />
+                    Scroll Down
+                </Link>
+            </Button>
+        </div>
       </section>
 
       <section id="vision-mission" className="container">
