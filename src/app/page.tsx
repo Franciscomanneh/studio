@@ -100,6 +100,25 @@ export default function Home() {
           })}
         </div>
       </section>
+
+      <section id="cta" className="container">
+        <div className="rounded-lg bg-gray-800 p-8 text-center text-white shadow-lg md:p-12">
+          <h2 className="font-headline text-3xl font-bold md:text-4xl">
+            Start launch your Website with <span className="text-orange-400">AdeQuate</span> Today & Elevate your Company or Business into the Thriving Digital Landscape.
+          </h2>
+          <div className="mt-8">
+            <Button asChild size="lg" className="bg-gradient-to-r from-cyan-500 to-blue-500 text-white hover:opacity-90">
+              <Link href="/contact">
+                Contact Us
+              </Link>
+            </Button>
+          </div>
+          <p className="mt-6 text-sm text-cyan-300">
+            Simplifying &quot;Creative Cloud & Digital Solutions&quot; In The Gambia
+          </p>
+        </div>
+      </section>
+
     </div>
   );
 }
