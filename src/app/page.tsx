@@ -101,7 +101,7 @@ export default function Home() {
                   {animatedHeadlines.map((text, index) => (
                      <h1
                       key={index}
-                      className="absolute w-full transform transition-all duration-500 ease-in-out font-headline text-5xl font-bold tracking-tighter text-transparent [-webkit-text-stroke:2px_hsl(var(--foreground))] md:text-6xl"
+                      className="absolute w-full transform transition-all duration-500 ease-in-out font-headline text-5xl font-bold tracking-tighter text-transparent [-webkit-text-stroke:2px_hsl(var(--foreground))] md:text-5xl"
                       style={{ top: `${(index - currentHeadline) * 100}%` }}
                     >
                       {text}
