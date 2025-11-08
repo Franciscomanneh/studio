@@ -7,7 +7,7 @@ import { PORTFOLIO_PROJECTS } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { ArrowRight } from 'lucide-react';
 
-const categories = ['All', 'Web', 'App', 'AI', 'Branding'];
+const categories = ['All', 'Web', 'App', 'AI'];
 
 export default function PortfolioPage() {
   const allProjects = PORTFOLIO_PROJECTS;
@@ -20,7 +20,6 @@ export default function PortfolioPage() {
     'Web': webProjects,
     'App': appProjects,
     'AI': aiProjects,
-    'Branding': [],
   }
 
   return (
@@ -33,7 +32,7 @@ export default function PortfolioPage() {
       </div>
 
       <Tabs defaultValue="All" className="mt-12 w-full">
-        <TabsList className="grid w-full grid-cols-1 sm:w-auto sm:grid-cols-5">
+        <TabsList className="grid w-full grid-cols-1 sm:w-auto sm:grid-cols-4">
           {categories.map((category) => (
             <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
           ))}
