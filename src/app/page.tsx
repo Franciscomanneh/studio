@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { SERVICES, TEAM_MEMBERS, LOGOS } from '@/lib/data';
-import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse, LifeBuoy, Smile, Banknote } from 'lucide-react';
+import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse, LifeBuoy, Smile, Banknote, Zap, Rocket, Palette, TrendingUp, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -29,6 +29,29 @@ const stats = [
     label: 'Money Saved',
   },
 ];
+
+const features = [
+    {
+      icon: Zap,
+      text: 'Professional Websites that Impress',
+    },
+    {
+      icon: Rocket,
+      text: 'Fast Delivery (7–10 days)',
+    },
+    {
+      icon: Palette,
+      text: 'Beautiful, Custom Designs',
+    },
+    {
+      icon: TrendingUp,
+      text: 'Optimized for Performance',
+    },
+    {
+      icon: ShieldCheck,
+      text: 'Dedicated Support & Maintenance',
+    },
+  ];
 
 export default function Home() {
   const services = SERVICES.slice(0, 3);
@@ -301,6 +324,45 @@ export default function Home() {
           <Button asChild>
             <Link href="/branding">View All Branding</Link>
           </Button>
+        </div>
+      </section>
+
+      <section id="why-choose-us" className="container py-12 md:py-24">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
+          <div className="space-y-6">
+            <h2 className="font-headline text-4xl font-bold">Why Choose Me?</h2>
+            <p className="text-lg text-muted-foreground">
+              I provide more than just a service; I deliver value that helps your business thrive. My plans are packed with features to ensure your success from day one.
+            </p>
+            <ul className="space-y-4">
+              {features.map((feature, index) => {
+                const Icon = feature.icon;
+                return (
+                  <li key={index} className="flex items-center gap-3">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-green-100 text-green-600">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="font-medium">{feature.text}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+          <div className="flex items-center justify-center">
+            <Card className="w-full max-w-md p-8 text-center">
+              <CardContent className="flex flex-col items-center gap-4">
+                <h3 className="font-headline text-2xl font-bold">Ready to Launch Your Project?</h3>
+                <p className="text-muted-foreground">
+                  Let&apos;s turn your vision into reality. Get a free, no-pressure consultation to discuss your needs.
+                </p>
+                <Button asChild size="lg" className="mt-4 w-full bg-blue-600 text-white hover:bg-blue-700">
+                  <Link href="/contact">
+                    Start My Free Consultation
+                  </Link>
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </section>
 
