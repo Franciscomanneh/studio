@@ -36,6 +36,17 @@ export const SKILLS = [
   'Figma',
 ];
 
+export const EXPERTISE_SKILLS = [
+  { name: 'Web Design', level: 80, color: '#3b82f6' },
+  { name: 'Angular Js', level: 80, color: '#3b82f6' },
+  { name: 'HTML/CSS', level: 95, color: '#f97316' },
+  { name: 'Bootstrap', level: 95, color: '#f97316' },
+  { name: 'JavaScript', level: 60, color: '#a855f7' },
+  { name: 'Graphic Design', level: 60, color: '#a855f7' },
+  { name: 'React JS', level: 85, color: '#ec4899' },
+  { name: 'UI/UX Design', level: 85, color: '#ec4899' },
+];
+
 export const SERVICES = [
   {
     title: 'Web Development',

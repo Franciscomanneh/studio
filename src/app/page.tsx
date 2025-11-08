@@ -1,13 +1,15 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { SERVICES, TEAM_MEMBERS, LOGOS } from '@/lib/data';
+import { SERVICES, TEAM_MEMBERS, LOGOS, EXPERTISE_SKILLS } from '@/lib/data';
 import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse, LifeBuoy, Smile, Banknote, Zap, Rocket, Palette, TrendingUp, ShieldCheck, Youtube, Facebook, Twitter, Layers } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent } from '@/components/ui/card';
 import { useEffect, useState } from 'react';
+import { Progress } from '@/components/ui/progress';
+
 
 const serviceIcons: { [key: string]: React.ElementType } = {
   'Web Development': Code,
@@ -98,7 +100,7 @@ export default function Home() {
                   ))}
                 </div>
                 <p className="max-w-xl text-lg text-muted-foreground">
-                I specialize in creating stunning websites, intuitive mobile apps, intelligent chatbots, and memorable branding.
+                  I specialize in creating stunning websites, intuitive mobile apps, intelligent chatbots, and memorable branding.
                 </p>
                 <div className="flex flex-col gap-4 sm:flex-row">
                 <Button asChild size="lg">
@@ -155,68 +157,21 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="about-me" className="container">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
-          <div className="md:col-span-1">
-            {profilePic && (
-              <Image
-                src={profilePic.imageUrl}
-                alt={profilePic.description}
-                data-ai-hint={profilePic.imageHint}
-                width={400}
-                height={500}
-                className="w-full rounded-lg object-cover shadow-lg"
-              />
-            )}
-          </div>
-          <div className="space-y-6 md:col-span-2">
-            <p className="font-semibold uppercase tracking-widest text-primary">My Biography</p>
-            <h2 className="font-headline text-4xl font-bold">
-              A Lead UI Designer & Web Developer Based In UK
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              I specialize in creating stunning websites, intuitive mobile apps, intelligent chatbots, and memorable branding.
-            </p>
-            <div className="grid grid-cols-1 gap-y-4 gap-x-8 border-t border-border pt-6 sm:grid-cols-2">
-              <div>
-                <span className="font-bold">Name:</span> John Watson
+      <section id="expertise" className="container">
+        <div className="text-center">
+          <p className="font-semibold uppercase tracking-widest text-primary">My Skills</p>
+          <h2 className="font-headline text-4xl font-bold">My Expertise Area</h2>
+        </div>
+        <div className="mt-12 grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2">
+          {EXPERTISE_SKILLS.map((skill) => (
+            <div key={skill.name}>
+              <div className="mb-2 flex items-center justify-between">
+                <span className="font-medium">{skill.name}</span>
+                <span className="text-sm font-medium">{skill.level}%</span>
               </div>
-              <div>
-                <span className="font-bold">From:</span> London, UK
-              </div>
-              <div>
-                <span className="font-bold">Email:</span> <a href="mailto:example@mail.com" className="text-primary hover:underline">example@mail.com</a>
-              </div>
-               <div>
-                <span className="font-bold">Phone:</span> +21 234 567 8901
-              </div>
+              <Progress value={skill.level} color={skill.color} />
             </div>
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-               <div className="flex items-center gap-2">
-                <span className="font-bold">Follow me on:</span>
-                <Button variant="ghost" size="icon" asChild>
-                  <Link href="#" aria-label="Behance"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h7.5v4H4zM4 12h8.5v4H4zM11.5 16H16v-4h-4.5zM16 4h4v4h-4z"></path></svg></Link>
-                </Button>
-                <Button variant="ghost" size="icon" asChild>
-                  <Link href="#" aria-label="LinkedIn"><Linkedin className="h-5 w-5" /></Link>
-                </Button>
-                <Button variant="ghost" size="icon" asChild>
-                  <Link href="#" aria-label="Facebook"><Facebook className="h-5 w-5" /></Link>
-                </Button>
-                <Button variant="ghost" size="icon" asChild>
-                  <Link href="#" aria-label="Twitter"><Twitter className="h-5 w-5" /></Link>
-                </Button>
-              </div>
-              <div className="flex grow gap-4 sm:justify-end">
-                <Button asChild size="lg">
-                  <Link href="/contact">Hire Me</Link>
-                </Button>
-                <Button asChild size="lg" variant="outline">
-                  <Link href="#">Download CV <Download className="ml-2 h-5 w-5" /></Link>
-                </Button>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
