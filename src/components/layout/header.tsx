@@ -36,44 +36,20 @@ export default function Header() {
   };
 
   const renderNavLinks = (mobile = false) => {
-    return NAV_LINKS.map((link) => {
-      if (link.label === 'Pages') {
-        return (
-          <DropdownMenu key={link.href}>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="ghost"
-                className={cn(
-                  'text-sm font-medium transition-colors hover:text-primary',
-                  pathname.startsWith('/blog') || pathname.startsWith('/portfolio') ? 'text-primary' : 'text-muted-foreground',
-                  mobile ? 'w-full justify-start text-lg' : ''
-                )}
-              >
-                {link.label}
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuItem asChild><Link href="/portfolio">Portfolio</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link href="/blog">Blog</Link></DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        );
-      }
-      return (
-        <Link
-          key={link.href}
-          href={link.href}
-          onClick={!mobile ? undefined : handleLinkClick}
-          className={cn(
-            'text-sm font-medium transition-colors hover:text-primary',
-            pathname === link.href ? 'text-primary' : 'text-muted-foreground',
-            mobile ? 'text-lg' : ''
-          )}
-        >
-          {link.label}
-        </Link>
-      );
-    });
+    return NAV_LINKS.map((link) => (
+      <Link
+        key={link.href}
+        href={link.href}
+        onClick={!mobile ? undefined : handleLinkClick}
+        className={cn(
+          'text-sm font-medium transition-colors hover:text-primary',
+          pathname === link.href ? 'text-primary' : 'text-muted-foreground',
+          mobile ? 'text-lg' : ''
+        )}
+      >
+        {link.label}
+      </Link>
+    ));
   }
 
   return (
