@@ -262,7 +262,32 @@ export default function Home() {
       </section>
 
       
-
+      <section id="vision-mission" className="container text-center">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div className="rounded-lg bg-gradient-to-br from-orange-400 to-orange-500 p-8 text-primary-foreground shadow-lg">
+            <div className="flex flex-col items-center gap-4 text-center md:flex-row md:items-start md:text-left">
+              <Lightbulb className="h-8 w-8 shrink-0" />
+              <div>
+                <h3 className="mb-2 font-headline text-2xl font-bold">Our Vision</h3>
+                <p className="opacity-90">
+                  We strive to maintain a close long-term relationship with existing as well as potential clients in quest for innovative prospects.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="rounded-lg bg-gradient-to-br from-orange-400 to-orange-500 p-8 text-primary-foreground shadow-lg">
+            <div className="flex flex-col items-center gap-4 text-center md:flex-row md:items-start md:text-left">
+              <Briefcase className="h-8 w-8 shrink-0" />
+              <div>
+                <h3 className="mb-2 font-headline text-2xl font-bold">Our Mission</h3>
+                <p className="opacity-90">
+                  Support businesses in helping their motive to grow digitally. We acquire, contrivance, and deliver as promised.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
       
 
       <section id="what-i-do" className="container text-center">
@@ -334,33 +359,6 @@ export default function Home() {
                 </Button>
             </CardFooter>
           </Card>
-        </div>
-      </section>
-
-      <section id="vision-mission" className="container text-center">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-          <div className="rounded-lg bg-gradient-to-br from-orange-400 to-orange-500 p-8 text-primary-foreground shadow-lg">
-            <div className="flex flex-col items-center gap-4 text-center md:flex-row md:items-start md:text-left">
-              <Lightbulb className="h-8 w-8 shrink-0" />
-              <div>
-                <h3 className="mb-2 font-headline text-2xl font-bold">Our Vision</h3>
-                <p className="opacity-90">
-                  We strive to maintain a close long-term relationship with existing as well as potential clients in quest for innovative prospects.
-                </p>
-              </div>
-            </div>
-          </div>
-          <div className="rounded-lg bg-gradient-to-br from-orange-400 to-orange-500 p-8 text-primary-foreground shadow-lg">
-            <div className="flex flex-col items-center gap-4 text-center md:flex-row md:items-start md:text-left">
-              <Briefcase className="h-8 w-8 shrink-0" />
-              <div>
-                <h3 className="mb-2 font-headline text-2xl font-bold">Our Mission</h3>
-                <p className="opacity-90">
-                  Support businesses in helping their motive to grow digitally. We acquire, contrivance, and deliver as promised.
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
