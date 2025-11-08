@@ -32,6 +32,14 @@ const serviceIcons: { [key: string]: React.ElementType } = {
   'Chatbot Development': Bot,
 };
 
+const workProcessIcons: { [key: string]: React.ElementType } = {
+  Consult: Users,
+  Plan: Clock,
+  Build: Code,
+  Launch: Rocket,
+  Support: Star,
+};
+
 const stats = [
   {
     icon: LifeBuoy,
@@ -105,14 +113,6 @@ const serviceHighlights = [
         color: 'bg-pink-500'
     }
 ];
-
-const workProcessIcons: { [key: string]: React.ElementType } = {
-  Consult: Users,
-  Plan: Clock,
-  Build: Code,
-  Launch: Rocket,
-  Support: Star,
-};
 
 const faqs = [
   {
