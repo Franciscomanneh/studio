@@ -47,6 +47,91 @@ export const EXPERTISE_SKILLS = [
   { name: 'UI/UX Design', level: 85, color: '#ec4899' },
 ];
 
+export const TECHNICAL_SKILLS = [
+  {
+    title: 'Frontend',
+    skills: [
+      { name: 'React', level: 95 },
+      { name: 'Next.js', level: 90 },
+      { name: 'TypeScript', level: 88 },
+      { name: 'Tailwind CSS', level: 92 },
+    ],
+  },
+  {
+    title: 'Backend',
+    skills: [
+      { name: 'Node.js', level: 90 },
+      { name: 'Express', level: 88 },
+      { name: 'Python', level: 85 },
+      { name: 'Firebase', level: 93 },
+    ],
+  },
+  {
+    title: 'Mobile',
+    skills: [
+      { name: 'React Native', level: 92 },
+      { name: 'Flutter', level: 80 },
+      { name: 'iOS/Swift', level: 75 },
+      { name: 'Android/Kotlin', level: 70 },
+    ],
+  },
+  {
+    title: 'AI & Tools',
+    skills: [
+      { name: 'OpenAI API', level: 88 },
+      { name: 'Machine Learning', level: 82 },
+      { name: 'Git/GitHub', level: 94 },
+      { name: 'Docker', level: 78 },
+    ],
+  },
+];
+
+export const TECH_STACK = [
+  { name: 'React', logo: '/logos/react.svg' },
+  { name: 'React Native', logo: '/logos/react-native.svg' },
+  { name: 'Next.js', logo: '/logos/nextjs.svg' },
+  { name: 'Node.js', logo: '/logos/nodejs.svg' },
+  { name: 'Firebase', logo: '/logos/firebase.svg' },
+  { name: 'Tailwind CSS', logo: '/logos/tailwindcss.svg' },
+];
+
+export const MILESTONES = {
+  experience: [
+    {
+      date: '2021 - Present',
+      title: 'Full-Stack Developer & Designer',
+      company: 'Freelance',
+      description: 'Building web applications, mobile apps, and AI solutions for startups and small businesses. Specializing in React, React Native, and modern web technologies.',
+    },
+    {
+      date: '2020 - 2021',
+      title: 'Frontend Developer',
+      company: 'Tech Agency',
+      description: 'Developed responsive web applications and e-commerce platforms. Worked with React, Next.js, and modern JavaScript frameworks.',
+    },
+    {
+      date: '2019 - 2020',
+      title: 'Web Developer Intern',
+      company: 'Digital Studio',
+      description: 'Assisted in the development of client websites, focusing on HTML, CSS, and jQuery. Gained experience in a professional agency environment.',
+    },
+  ],
+  education: [
+    {
+      date: '2019',
+      title: 'Bachelor of Computer Science',
+      company: 'University of Technology',
+      description: 'Focus on software engineering, web development, and human-computer interaction.',
+    },
+    {
+      date: '2018',
+      title: 'Web Development Certification',
+      company: 'Online Academy',
+      description: 'Intensive program covering HTML, CSS, JavaScript, and modern web frameworks.',
+    },
+  ],
+};
+
 export const SERVICES = [
   {
     title: 'Web Development',
