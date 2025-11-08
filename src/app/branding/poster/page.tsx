@@ -1,14 +1,55 @@
 
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { Heart, Share2 } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Heart, Share2, Users, Clock, Code, Rocket, Star } from 'lucide-react';
+import { TEAM_MEMBERS, HOW_I_WORK_STEPS, FAQS } from '@/lib/data';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+
 
 const posters = [
   { src: 'https://picsum.photos/seed/poster1/300/400', alt: 'Poster 1' },
   { src: 'https://picsum.photos/seed/poster2/300/400', alt: 'Poster 2' },
   { src: 'https://picsum.photos/seed/poster3/300/400', alt: 'Poster 3' },
   { src: 'https://picsum.photos/seed/poster4/300/400', alt: 'Poster 4' },
+];
+
+const workProcessIcons: { [key: string]: React.ElementType } = {
+  Consult: Users,
+  Plan: Clock,
+  Build: Code,
+  Launch: Rocket,
+  Support: Star,
+};
+
+const reviews = [
+  {
+    name: 'Alex Johnson',
+    role: 'CEO, TechCorp',
+    review: 'Working with them was a game-changer. Their expertise in web development and design resulted in a product that exceeded our expectations. The team is professional, responsive, and incredibly talented.',
+    avatar: 'https://picsum.photos/seed/rev1/100/100',
+    rating: 5,
+  },
+  {
+    name: 'Samantha Lee',
+    role: 'Founder, Creative Designs',
+    review: "I'm blown away by the quality of work and the attention to detail. They took my vision and turned it into a beautiful, functional reality. I couldn't be happier with the result and the collaborative process.",
+    avatar: 'https://picsum.photos/seed/rev2/100/100',
+    rating: 5,
+  },
+  {
+    name: 'David Chen',
+    role: 'Marketing Director, InnovateX',
+    review: 'The new branding and website have significantly boosted our online presence. Their strategic approach to design and UX has made a real impact on our engagement metrics. Highly recommended!',
+    avatar: 'https://picsum.photos/seed/rev3/100/100',
+    rating: 5,
+  }
 ];
 
 export default function PosterCatalogPage() {
@@ -45,8 +86,134 @@ export default function PosterCatalogPage() {
           </Card>
         ))}
       </div>
+
+      <section id="team" className="container py-12 md:py-24">
+        <div className="text-center">
+          <h2 className="font-headline text-4xl font-bold">
+            Meet the <span className="text-primary">Team</span>
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            The passionate people behind the scenes making things happen.
+          </p>
+        </div>
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+          {TEAM_MEMBERS.map((member) => (
+            <Card key={member.name} className="overflow-hidden text-center">
+              <div className="bg-muted p-4">
+                <Image
+                  src={member.image.imageUrl}
+                  alt={member.image.description}
+                  data-ai-hint={member.image.imageHint}
+                  width={200}
+                  height={200}
+                  className="mx-auto aspect-square rounded-full object-cover"
+                />
+              </div>
+              <CardContent className="p-6">
+                <h3 className="font-headline text-xl font-bold">{member.name}</h3>
+                <p className="text-primary">{member.role}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <section id="how-i-work" className="py-12 md:py-24">
+        <div className="text-center">
+          <h2 className="font-headline text-4xl font-bold">How I Work</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            A proven process that ensures successful project delivery and client satisfaction.
+          </p>
+        </div>
+        <div className="relative mt-12">
+          <div className="absolute left-1/2 top-5 h-px w-full max-w-4xl -translate-x-1/2 bg-border"></div>
+          <div className="relative mx-auto flex max-w-4xl justify-between">
+            {HOW_I_WORK_STEPS.map((step, index) => (
+              <div key={step.title} className="z-10 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
+                {index + 1}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-5">
+          {HOW_I_WORK_STEPS.map((step) => {
+            const Icon = workProcessIcons[step.title];
+            return (
+              <Card key={step.title} className="text-center">
+                <CardContent className="flex flex-col items-center gap-4 p-6">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <h3 className="font-headline text-xl font-semibold">{step.title}</h3>
+                  <p className="text-muted-foreground">{step.description}</p>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      </section>
+      
+      <section id="faq" className="py-12 md:py-24">
+        <div className="text-center">
+          <h2 className="font-headline text-4xl font-bold">Frequently Asked Questions</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            Common questions about working with me and my services.
+          </p>
+        </div>
+        <div className="mx-auto mt-12 max-w-3xl">
+          <Accordion type="single" collapsible className="w-full">
+            {FAQS.map((faq, index) => (
+              <AccordionItem key={index} value={`item-${index}`}>
+                <AccordionTrigger className="text-lg font-semibold">{faq.question}</AccordionTrigger>
+                <AccordionContent className="text-base text-muted-foreground">
+                  {faq.answer}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
+
+      <section id="client-reviews" className="py-12 md:py-24">
+        <div className="text-center">
+          <h2 className="font-headline text-4xl font-bold">What My Clients Say</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            Honest feedback from people I've had the pleasure to work with.
+          </p>
+        </div>
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+          {reviews.map((review, index) => (
+            <Card key={index} className="flex flex-col">
+              <CardContent className="flex-1 p-6">
+                <div className="flex items-center gap-4">
+                  <Avatar>
+                    <AvatarImage src={review.avatar} alt={review.name} />
+                    <AvatarFallback>{review.name.charAt(0)}</AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <h3 className="font-semibold">{review.name}</h3>
+                    <p className="text-sm text-muted-foreground">{review.role}</p>
+                  </div>
+                </div>
+                <blockquote className="mt-4 border-l-2 border-primary pl-4 italic text-muted-foreground">
+                  {review.review}
+                </blockquote>
+              </CardContent>
+              <div className="flex items-center justify-end p-6 pt-0">
+                  <div className="flex items-center gap-1">
+                      {Array.from({ length: review.rating }).map((_, i) => (
+                          <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
+                      ))}
+                      {Array.from({ length: 5 - review.rating }).map((_, i) => (
+                          <Star key={i} className="h-5 w-5 text-gray-300" />
+                      ))}
+                  </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </section>
+      
     </div>
   );
 }
-
-    
