@@ -1,6 +1,6 @@
 'use client';
 
-import { Menu, X, Search, Moon } from 'lucide-react';
+import { Menu, X, Moon } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
@@ -68,10 +68,6 @@ export default function Header() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
-            <Button variant="ghost" size="icon">
-                <Search className="h-5 w-5" />
-                <span className="sr-only">Search</span>
-            </Button>
              <Button variant="ghost" size="icon">
                 <Moon className="h-5 w-5" />
                 <span className="sr-only">Toggle Theme</span>
