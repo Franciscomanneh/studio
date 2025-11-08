@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Dribbble, Linkedin, Facebook, Twitter, Code, Briefcase, Star } from 'lucide-react';
+import { Dribbble, Linkedin, Facebook, Twitter, Code, Briefcase, Star, ArrowRight } from 'lucide-react';
 import { TECHNICAL_SKILLS, TECH_STACK, MILESTONES } from '@/lib/data';
 import {
   Card,
@@ -171,6 +171,19 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+      <section id="cta" className="rounded-lg bg-blue-600 py-16 text-center text-white">
+        <div className="container">
+          <h2 className="font-headline text-4xl font-bold">Let's Work Together</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg opacity-90">
+            Ready to bring your ideas to life? I'm excited to discuss your project and create something amazing together.
+          </p>
+          <Button asChild size="lg" className="mt-8 bg-white text-blue-600 hover:bg-gray-100">
+            <Link href="/contact">
+              Start Your Project <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
         </div>
       </section>
     </div>
