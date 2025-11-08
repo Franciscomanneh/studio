@@ -136,13 +136,13 @@ export default function Home() {
         className="relative py-24 md:py-32"
       >
         <div className="container grid grid-cols-1 items-center gap-12 text-center md:grid-cols-2">
-            <div className="flex flex-col items-center gap-6">
+            <div className="flex flex-col items-center gap-6 md:items-start md:text-left">
                 <p className="text-lg font-medium">Hi, I'm Victor Aremo</p>
                 <div className="relative h-20 w-full">
                   {animatedHeadlines.map((text, index) => (
                      <h1
                       key={index}
-                      className="absolute w-full text-center transition-opacity duration-1000 ease-in-out font-headline text-5xl font-bold tracking-tighter text-transparent [-webkit-text-stroke:2px_hsl(var(--foreground))] md:text-5xl"
+                      className="absolute w-full transition-opacity duration-1000 ease-in-out font-headline text-5xl font-bold tracking-tighter text-transparent [-webkit-text-stroke:2px_hsl(var(--foreground))] md:text-5xl"
                       style={{ opacity: index === currentHeadline ? 1 : 0 }}
                     >
                       {text}
@@ -180,7 +180,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="what-i-do">
+      <section id="what-i-do" className="container">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">What I Do For You</h2>
         </div>
@@ -222,7 +222,7 @@ export default function Home() {
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Bot className="h-6 w-6" />
               </div>
-              <h3 className="font-headline text-xl font-semibold">Chatbot Building</h3>
+              <h3 className="font-headline text-xl font-semibold">Chatbot Chatbot Developemt</h3>
               <p className="text-muted-foreground">Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
             </CardContent>
             <CardFooter className="justify-center">
@@ -238,7 +238,7 @@ export default function Home() {
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Palette className="h-6 w-6" />
               </div>
-              <h3 className="font-headline text-xl font-semibold">Branding</h3>
+              <h3 className="font-headline text-xl font-semibold">Branding Design</h3>
               <p className="text-muted-foreground">Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
             </CardContent>
             <CardFooter className="justify-center">
@@ -252,7 +252,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="vision-mission">
+      <section id="vision-mission" className="container">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           <div className="rounded-lg bg-gradient-to-br from-orange-400 to-orange-500 p-8 text-primary-foreground shadow-lg">
             <div className="flex items-start gap-4">
@@ -279,9 +279,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="expertise">
+      <section id="expertise" className="container">
         <div className="text-center">
-          <p className="font-semibold uppercase tracking-widest text-primary">My Skills</p>
+          
           <h2 className="font-headline text-4xl font-bold">My Expertise Area</h2>
         </div>
         <div className="mt-12 grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2">
@@ -297,7 +297,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="services-highlight">
+      <section id="services-highlight" className="container">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
           <div className="flex flex-col items-center justify-center text-center md:items-start md:text-left">
             <p className="font-headline text-8xl font-bold">8</p>
@@ -332,7 +332,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="team">
+      <section id="team" className="container">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">
             Meet the <span className="text-primary">Team</span>
@@ -382,7 +382,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="branding">
+      <section id="branding" className="container">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">Branding</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -409,7 +409,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="why-choose-us" className="py-12 md:py-24">
+      <section id="why-choose-us" className="container py-12 md:py-24">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
           <div className="space-y-6">
             <h2 className="font-headline text-4xl font-bold">Why Choose Me?</h2>
@@ -448,7 +448,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="youtube-channel" className="pb-12 md:pb-24">
+      <section id="youtube-channel" className="container pb-12 md:pb-24">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">
             Check out my <span className="text-red-600">YouTube</span> Channel
