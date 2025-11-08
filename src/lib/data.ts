@@ -310,6 +310,29 @@ export const TEAM_MEMBERS = [
   },
 ];
 
+export const FAQS = [
+  {
+    question: "What is the typical timeline for a project?",
+    answer: "A typical website project takes between 2 to 4 weeks from start to finish. More complex projects like mobile apps or large-scale web applications can take longer. I provide a detailed timeline after our initial consultation."
+  },
+  {
+    question: "How much does a new website or app cost?",
+    answer: "The cost varies greatly depending on the project's scope and complexity. I offer a free consultation to discuss your specific needs and can provide a detailed quote afterward. My goal is to provide transparent pricing with no hidden fees."
+  },
+  {
+    question: "Do you offer support after the project is launched?",
+    answer: "Yes, I offer ongoing support and maintenance packages to ensure your website or app remains up-to-date, secure, and performs optimally. We can discuss a plan that fits your needs."
+  },
+  {
+    question: "Can you work with my existing branding and design assets?",
+    answer: "Absolutely! I can work with your existing brand guidelines, logos, and color schemes to ensure the new project is perfectly aligned with your brand identity."
+  },
+  {
+    question: "What technologies do you specialize in?",
+    answer: "I specialize in modern web technologies including React, Next.js, and TypeScript for front-end development, and Node.js with Firebase for the back-end. For mobile apps, I use React Native to build for both iOS and Android."
+  }
+];
+
 export const LOGOS = [
   { src: 'https://picsum.photos/seed/1/200/100', alt: 'Client Logo 1' },
   { src: 'https://picsum.photos/seed/2/200/100', alt: 'Client Logo 2' },

@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { SERVICES, TEAM_MEMBERS, LOGOS, EXPERTISE_SKILLS, HOW_I_WORK_STEPS, BLOG_POSTS, PORTFOLIO_PROJECTS, TECHNICAL_SKILLS, TECH_STACK, MILESTONES } from '@/lib/data';
+import { SERVICES, TEAM_MEMBERS, LOGOS, EXPERTISE_SKILLS, HOW_I_WORK_STEPS, BLOG_POSTS, PORTFOLIO_PROJECTS, TECHNICAL_SKILLS, TECH_STACK, MILESTONES, FAQS } from '@/lib/data';
 import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse, LifeBuoy, Smile, Banknote, Zap, Rocket, Palette, TrendingUp, ShieldCheck, Youtube, Facebook, Twitter, Layers, Users, Clock, Star, Filter, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -111,29 +111,6 @@ const serviceHighlights = [
         count: 130,
         color: 'bg-pink-500'
     }
-];
-
-const faqs = [
-  {
-    question: "What is the typical timeline for a project?",
-    answer: "A typical website project takes between 2 to 4 weeks from start to finish. More complex projects like mobile apps or large-scale web applications can take longer. I provide a detailed timeline after our initial consultation."
-  },
-  {
-    question: "How much does a new website or app cost?",
-    answer: "The cost varies greatly depending on the project's scope and complexity. I offer a free consultation to discuss your specific needs and can provide a detailed quote afterward. My goal is to provide transparent pricing with no hidden fees."
-  },
-  {
-    question: "Do you offer support after the project is launched?",
-    answer: "Yes, I offer ongoing support and maintenance packages to ensure your website or app remains up-to-date, secure, and performs optimally. We can discuss a plan that fits your needs."
-  },
-  {
-    question: "Can you work with my existing branding and design assets?",
-    answer: "Absolutely! I can work with your existing brand guidelines, logos, and color schemes to ensure the new project is perfectly aligned with your brand identity."
-  },
-  {
-    question: "What technologies do you specialize in?",
-    answer: "I specialize in modern web technologies including React, Next.js, and TypeScript for front-end development, and Node.js with Firebase for the back-end. For mobile apps, I use React Native to build for both iOS and Android."
-  }
 ];
 
 function AnimatedCounter({ to }: { to: number }) {
@@ -591,7 +568,7 @@ export default function Home() {
         </div>
         <div className="mx-auto mt-12 max-w-3xl">
           <Accordion type="single" collapsible className="w-full">
-            {faqs.map((faq, index) => (
+            {FAQS.map((faq, index) => (
               <AccordionItem key={index} value={`item-${index}`}>
                 <AccordionTrigger className="text-lg font-semibold">{faq.question}</AccordionTrigger>
                 <AccordionContent className="text-base text-muted-foreground">
