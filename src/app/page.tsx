@@ -109,7 +109,7 @@ export default function Home() {
                   ))}
                 </div>
                 <p className="max-w-xl text-lg text-muted-foreground">
-                I love Graphic design and Photography and have been working on my portfolio since 2016. I can give your business a new Creative start right away!
+                I specialize in creating stunning websites, intuitive mobile apps, intelligent chatbots, and memorable branding.
                 </p>
                 <div className="flex flex-col gap-4 sm:flex-row">
                 <Button asChild size="lg">
