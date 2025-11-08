@@ -76,6 +76,9 @@ export default function Header() {
                 <Moon className="h-5 w-5" />
                 <span className="sr-only">Toggle Theme</span>
             </Button>
+            <Button asChild>
+              <Link href="/contact">Hire Me</Link>
+            </Button>
         </div>
 
 
@@ -102,6 +105,11 @@ export default function Header() {
                 <nav className="mt-8 flex flex-col gap-6">
                   {renderNavLinks(true)}
                 </nav>
+                <div className="mt-auto pb-4">
+                  <Button asChild className="w-full">
+                    <Link href="/contact" onClick={handleLinkClick}>Hire Me</Link>
+                  </Button>
+                </div>
               </div>
             </SheetContent>
           </Sheet>
