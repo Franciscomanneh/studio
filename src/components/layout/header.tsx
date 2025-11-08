@@ -73,7 +73,7 @@ export default function Header() {
                 <span className="sr-only">Toggle Theme</span>
             </Button>
             <Button asChild>
-              <Link href="/contact">Hire Me</Link>
+              <Link href="/contact">Free Consultation</Link>
             </Button>
         </div>
 
@@ -103,7 +103,7 @@ export default function Header() {
                 </nav>
                 <div className="mt-auto pb-4">
                   <Button asChild className="w-full">
-                    <Link href="/contact" onClick={handleLinkClick}>Hire Me</Link>
+                    <Link href="/contact" onClick={handleLinkClick}>Free Consultation</Link>
                   </Button>
                 </div>
               </div>
