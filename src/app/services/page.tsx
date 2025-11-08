@@ -124,7 +124,7 @@ export default function ServicesPage() {
         {SERVICES.map((service) => {
           const imageUrl = serviceImages[service.title];
           return (
-            <Card key={service.title} className="flex flex-col overflow-hidden">
+            <Card key={service.title} className="flex flex-col overflow-hidden text-center">
               {imageUrl && (
                 <div className="relative h-48 w-full">
                   <Image
@@ -135,11 +135,11 @@ export default function ServicesPage() {
                   />
                 </div>
               )}
-              <CardHeader className="text-center">
+              <CardHeader>
                 <CardTitle className="font-headline text-2xl">{service.title}</CardTitle>
                 <CardDescription>{service.shortDescription}</CardDescription>
               </CardHeader>
-              <CardContent className="flex-1 text-center">
+              <CardContent className="flex-1">
                 <p className="text-muted-foreground">{service.description}</p>
               </CardContent>
               <CardFooter className="justify-center">
