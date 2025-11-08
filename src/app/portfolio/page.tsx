@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -6,24 +7,54 @@ import { Button } from '@/components/ui/button';
 import { PORTFOLIO_PROJECTS } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { ArrowRight } from 'lucide-react';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
-const categories = ['All', 'Web', 'App', 'Chatbots'];
+const categories = ['All', 'Web', 'App', 'Chatbots', 'Branding'];
 
 export default function PortfolioPage() {
   const allProjects = PORTFOLIO_PROJECTS;
   const webProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'web');
   const appProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'app');
   const chatbotProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'ai' || p.category === 'chatbot');
+  const brandingProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'branding');
+  const heroBg = PlaceHolderImages.find((img) => img.id === 'hero-bg');
 
   const categoryMap: { [key: string]: typeof allProjects } = {
     'All': allProjects,
     'Web': webProjects,
     'App': appProjects,
     'Chatbots': chatbotProjects,
+    'Branding': brandingProjects,
   }
 
   return (
-    <div className="container py-12 md:py-24 text-center">
+    <div>
+        <section id="hero-portfolio" className="relative py-24 text-center md:py-32">
+            {heroBg && (
+            <Image
+                src={heroBg.imageUrl}
+                alt={heroBg.description}
+                data-ai-hint={heroBg.imageHint}
+                fill
+                className="-z-10 object-cover opacity-20"
+            />
+            )}
+            <div className="container relative">
+                <Badge>My Work</Badge>
+                <h1 className="mt-4 font-headline text-4xl font-bold md:text-6xl">
+                    Digital Solutions Showcase
+                </h1>
+                <p className="mx-auto mt-6 max-w-3xl text-lg text-muted-foreground">
+                    Explore a selection of my projects, from web and mobile apps to AI chatbots and branding.
+                </p>
+                <div className="mt-8 flex justify-center gap-4">
+                    <Button asChild size="lg">
+                    <Link href="#portfolio-gallery">View Gallery</Link>
+                    </Button>
+                </div>
+            </div>
+        </section>
+    <div id="portfolio-gallery" className="container py-12 md:py-24 text-center">
       <div className="text-center">
         <h1 className="font-headline text-4xl font-bold md:text-5xl">My Portfolio</h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -32,7 +63,7 @@ export default function PortfolioPage() {
       </div>
 
       <Tabs defaultValue="All" className="mt-12 w-full">
-        <TabsList className="grid w-full grid-cols-1 sm:w-auto sm:grid-cols-4">
+        <TabsList className="grid w-full grid-cols-1 sm:w-auto sm:grid-cols-5">
           {categories.map((category) => (
             <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
           ))}
@@ -76,6 +107,7 @@ export default function PortfolioPage() {
           </TabsContent>
         ))}
       </Tabs>
+    </div>
     </div>
   );
 }

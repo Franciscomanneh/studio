@@ -7,6 +7,8 @@ import { Monitor, Smartphone, Bot, Palette, ArrowRight, Globe, Check, DollarSign
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Badge } from '@/components/ui/badge';
 
 const serviceIcons: { [key: string]: React.ElementType } = {
   'Web Development': Monitor,
@@ -111,7 +113,34 @@ const serviceImages: { [key: string]: string | undefined } = {
 };
 
 export default function ServicesPage() {
+    const heroBg = PlaceHolderImages.find((img) => img.id === 'hero-bg');
   return (
+    <div>
+        <section id="hero-services" className="relative py-24 text-center md:py-32">
+            {heroBg && (
+            <Image
+                src={heroBg.imageUrl}
+                alt={heroBg.description}
+                data-ai-hint={heroBg.imageHint}
+                fill
+                className="-z-10 object-cover opacity-20"
+            />
+            )}
+            <div className="container relative">
+                <Badge>Our Services</Badge>
+                <h1 className="mt-4 font-headline text-4xl font-bold md:text-6xl">
+                    Digital Solutions to Fuel Your Growth
+                </h1>
+                <p className="mx-auto mt-6 max-w-3xl text-lg text-muted-foreground">
+                    From web development to AI-powered chatbots, we provide the expertise to bring your vision to life.
+                </p>
+                <div className="mt-8 flex justify-center gap-4">
+                    <Button asChild size="lg">
+                    <Link href="/contact">Free Consultation</Link>
+                    </Button>
+                </div>
+            </div>
+        </section>
     <div className="container py-12 md:py-24">
       <div className="text-center">
         <h1 className="font-headline text-4xl font-bold md:text-5xl">My Services</h1>
@@ -307,6 +336,7 @@ export default function ServicesPage() {
           ))}
         </div>
       </section>
+    </div>
     </div>
   );
 }

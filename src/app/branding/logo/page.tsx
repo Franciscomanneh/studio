@@ -12,6 +12,8 @@ import {
 } from "@/components/ui/accordion";
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Link from 'next/link';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Badge } from '@/components/ui/badge';
 
 
 const logos = [
@@ -56,7 +58,34 @@ const reviews = [
 ];
 
 export default function LogoCatalogPage() {
+    const heroBg = PlaceHolderImages.find((img) => img.id === 'hero-bg');
   return (
+    <div>
+        <section id="hero-logo" className="relative py-24 text-center md:py-32">
+            {heroBg && (
+            <Image
+                src={heroBg.imageUrl}
+                alt={heroBg.description}
+                data-ai-hint={heroBg.imageHint}
+                fill
+                className="-z-10 object-cover opacity-20"
+            />
+            )}
+            <div className="container relative">
+                <Badge>Branding</Badge>
+                <h1 className="mt-4 font-headline text-4xl font-bold md:text-6xl">
+                    Logo Designs
+                </h1>
+                <p className="mx-auto mt-6 max-w-3xl text-lg text-muted-foreground">
+                    Explore our gallery of unique and memorable logo designs that define brand identities.
+                </p>
+                <div className="mt-8 flex justify-center gap-4">
+                    <Button asChild size="lg">
+                    <Link href="/contact">Get Your Logo</Link>
+                    </Button>
+                </div>
+            </div>
+        </section>
     <div className="container py-12 md:py-24">
       <div className="text-center">
         <h1 className="font-headline text-4xl font-bold md:text-5xl">Logo Designs</h1>
@@ -224,6 +253,7 @@ export default function LogoCatalogPage() {
         </div>
       </section>
 
+    </div>
     </div>
   );
 }

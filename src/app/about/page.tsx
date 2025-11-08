@@ -26,6 +26,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
 
 
 const workProcessIcons: { [key: string]: React.ElementType } = {
@@ -63,9 +64,38 @@ const reviews = [
 
 export default function AboutPage() {
   const profilePic = PlaceHolderImages.find((img) => img.id === 'profile-pic');
-  const youtubeThumbnail = PlaceHolderImages.find((img) => img.id === 'youtube-thumbnail');
+  const heroBg = PlaceHolderImages.find((img) => img.id === 'hero-bg');
 
   return (
+    <div>
+        <section id="hero-about" className="relative py-24 text-center md:py-32">
+            {heroBg && (
+            <Image
+                src={heroBg.imageUrl}
+                alt={heroBg.description}
+                data-ai-hint={heroBg.imageHint}
+                fill
+                className="-z-10 object-cover opacity-20"
+            />
+            )}
+            <div className="container relative">
+                <Badge>About Me</Badge>
+                <h1 className="mt-4 font-headline text-4xl font-bold md:text-6xl">
+                    My Journey & Mission
+                </h1>
+                <p className="mx-auto mt-6 max-w-3xl text-lg text-muted-foreground">
+                    Discover the story behind my work, the values that drive me, and the passion I bring to every project.
+                </p>
+                <div className="mt-8 flex justify-center gap-4">
+                    <Button asChild size="lg">
+                    <Link href="/contact">Get In Touch</Link>
+                    </Button>
+                    <Button asChild size="lg" variant="outline">
+                    <Link href="/portfolio">View My Work</Link>
+                    </Button>
+                </div>
+            </div>
+        </section>
     <div className="container py-12 md:py-24">
       <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
         <div>
@@ -361,6 +391,7 @@ export default function AboutPage() {
         </div>
       </section>
 
+    </div>
     </div>
   );
 }

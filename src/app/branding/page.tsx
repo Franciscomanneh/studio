@@ -5,6 +5,8 @@ import { Heart, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Badge } from '@/components/ui/badge';
 
 const logos = [
   { src: 'https://picsum.photos/seed/logo1/300/300', alt: 'Logo 1', category: 'logo' },
@@ -36,8 +38,35 @@ export default function BrandingPage() {
         'Poster': posters,
         'Banner': banners,
     }
+    const heroBg = PlaceHolderImages.find((img) => img.id === 'hero-bg');
 
   return (
+    <div>
+        <section id="hero-branding" className="relative py-24 text-center md:py-32">
+            {heroBg && (
+            <Image
+                src={heroBg.imageUrl}
+                alt={heroBg.description}
+                data-ai-hint={heroBg.imageHint}
+                fill
+                className="-z-10 object-cover opacity-20"
+            />
+            )}
+            <div className="container relative">
+                <Badge>Our Work</Badge>
+                <h1 className="mt-4 font-headline text-4xl font-bold md:text-6xl">
+                    Creative Branding Solutions
+                </h1>
+                <p className="mx-auto mt-6 max-w-3xl text-lg text-muted-foreground">
+                    From logos to posters, we craft visual identities that tell a compelling story and make a lasting impression.
+                </p>
+                <div className="mt-8 flex justify-center gap-4">
+                    <Button asChild size="lg">
+                    <Link href="/contact">Start a Project</Link>
+                    </Button>
+                </div>
+            </div>
+        </section>
     <div className="container py-12 md:py-24 text-center">
       <div className="relative mb-12 overflow-hidden rounded-lg bg-gradient-to-r from-blue-500 to-purple-600 p-8 text-white shadow-lg md:p-12">
         <div className="absolute inset-0 bg-black/30"></div>
@@ -205,6 +234,7 @@ export default function BrandingPage() {
             </div>
           </TabsContent>
       </Tabs>
+    </div>
     </div>
   );
 }
