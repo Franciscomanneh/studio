@@ -68,9 +68,6 @@ export default function Header() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
-            <Button asChild>
-                <Link href="/contact">Hire Me</Link>
-            </Button>
             <Button variant="ghost" size="icon">
                 <Search className="h-5 w-5" />
                 <span className="sr-only">Search</span>
@@ -104,9 +101,6 @@ export default function Header() {
                 </div>
                 <nav className="mt-8 flex flex-col gap-6">
                   {renderNavLinks(true)}
-                   <Button asChild>
-                      <Link href="/contact">Hire Me</Link>
-                  </Button>
                 </nav>
               </div>
             </SheetContent>
