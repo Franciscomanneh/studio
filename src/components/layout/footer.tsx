@@ -1,14 +1,9 @@
+
 import { Github, Linkedin, Twitter, Dribbble, Instagram, Facebook } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import Logo from '@/components/logo';
 
-function Logo() {
-    return (
-        <Link href="/" className="text-4xl font-bold text-red-500 border-2 border-red-500 px-4 py-2">
-            B.
-        </Link>
-    );
-}
 
 export default function Footer() {
   const socialLinks = [
