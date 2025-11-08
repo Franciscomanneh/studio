@@ -153,17 +153,20 @@ export default function Home() {
   const heroBg = PlaceHolderImages.find((img) => img.id === 'hero-bg');
   const youtubeThumbnail = PlaceHolderImages.find((img) => img.id === 'youtube-thumbnail');
   
-  const categories = ['All', 'Web', 'App', 'Chatbots'];
+  const categories = ['All', 'Web', 'App', 'Chatbots', 'Branding'];
   const allProjects = PORTFOLIO_PROJECTS;
   const webProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'web');
   const appProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'app');
   const chatbotProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'ai' || p.category === 'chatbot');
+  const brandingProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'branding');
+
 
   const categoryMap: { [key: string]: typeof allProjects } = {
     'All': allProjects,
     'Web': webProjects,
     'App': appProjects,
     'Chatbots': chatbotProjects,
+    'Branding': brandingProjects,
   }
 
   return (
@@ -441,7 +444,7 @@ export default function Home() {
         </div>
 
         <Tabs defaultValue="All" className="mt-12 w-full">
-          <TabsList className="grid w-full grid-cols-1 sm:w-auto sm:grid-cols-4">
+          <TabsList className="grid w-full grid-cols-1 sm:w-auto sm:grid-cols-5">
             {categories.map((category) => (
               <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
             ))}
@@ -485,6 +488,11 @@ export default function Home() {
             </TabsContent>
           ))}
         </Tabs>
+        <div className="mt-12 text-center">
+          <Button asChild size="lg">
+            <Link href="/contact">Free Consultation</Link>
+          </Button>
+        </div>
       </section>
 
       <section id="why-choose-us" className="container py-12 md:py-24 text-center">
