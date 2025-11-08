@@ -726,6 +726,11 @@ export default function Home() {
             </Card>
           ))}
         </div>
+        <div className="mt-12 text-center">
+            <Button asChild size="lg" variant="outline">
+                <Link href="#" target="_blank">See All Reviews</Link>
+            </Button>
+        </div>
       </section>
 
       <section id="youtube-channel" className="container pb-12 md:pb-24 text-center">
@@ -817,5 +822,6 @@ export default function Home() {
     
 
     
+
 
 

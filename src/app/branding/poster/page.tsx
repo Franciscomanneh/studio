@@ -249,6 +249,11 @@ export default function PosterCatalogPage() {
             </Card>
           ))}
         </div>
+        <div className="mt-12 text-center">
+            <Button asChild size="lg" variant="outline">
+                <Link href="#" target="_blank">See All Reviews</Link>
+            </Button>
+        </div>
       </section>
       
     </div>
