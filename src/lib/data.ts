@@ -235,7 +235,7 @@ export const PORTFOLIO_PROJECTS = [
     featured: true,
   },
   {
-    category: 'ai',
+    category: 'chatbot',
     title: 'AI Customer Support Bot',
     description: 'Intelligent chatbot for customer support with natural language processing capabilities.',
     image: getImage('chatbot-project-1'),

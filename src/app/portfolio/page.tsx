@@ -7,19 +7,19 @@ import { PORTFOLIO_PROJECTS } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { ArrowRight } from 'lucide-react';
 
-const categories = ['All', 'Web', 'App', 'AI'];
+const categories = ['All', 'Web', 'App', 'Chatbots'];
 
 export default function PortfolioPage() {
   const allProjects = PORTFOLIO_PROJECTS;
   const webProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'web');
   const appProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'app');
-  const aiProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'ai');
+  const chatbotProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'ai' || p.category === 'chatbot');
 
   const categoryMap: { [key: string]: typeof allProjects } = {
     'All': allProjects,
     'Web': webProjects,
     'App': appProjects,
-    'AI': aiProjects,
+    'Chatbots': chatbotProjects,
   }
 
   return (
