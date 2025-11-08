@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { SERVICES, TEAM_MEMBERS, LOGOS } from '@/lib/data';
-import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse, LifeBuoy, Smile, Banknote, Zap, Rocket, Palette, TrendingUp, ShieldCheck, Youtube, Facebook, Twitter } from 'lucide-react';
+import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse, LifeBuoy, Smile, Banknote, Zap, Rocket, Palette, TrendingUp, ShieldCheck, Youtube, Facebook, Twitter, Layers } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -232,42 +232,47 @@ export default function Home() {
       </section>
 
       <section id="services-highlight" className="container">
-        <div className="relative space-y-12">
-          {services.map((service, index) => {
-            const Icon = serviceIcons[service.title] || Code;
-            const isOdd = index % 2 !== 0;
-
-            return (
-              <div key={service.title} className="relative">
-                <div className={`grid items-center gap-12 md:grid-cols-2`}>
-                  <div className={`space-y-4 ${isOdd ? 'md:order-2' : ''}`}>
-                    <h3 className="font-headline text-2xl font-bold text-primary">{service.title}</h3>
-                    <p className="p-4 text-muted-foreground">{service.description}</p>
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
+          <div className="flex flex-col items-center justify-center text-center md:items-start md:text-left">
+            <p className="font-headline text-8xl font-bold">22</p>
+            <p className="text-lg font-semibold">Years Of</p>
+            <p className="text-lg font-semibold">Experience</p>
+            <p className="text-lg font-semibold">Working</p>
+          </div>
+          <div className="space-y-6 md:col-span-2">
+            <h2 className="font-headline text-4xl font-bold">
+              I'm a designer & developer with a passion for web design
+            </h2>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <Card className="bg-foreground text-background">
+                <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-500 text-white">
+                    <Lightbulb className="h-6 w-6" />
                   </div>
-                  <div className={`flex items-center justify-center gap-4 p-4 ${isOdd ? 'md:order-1' : ''}`}>
-                     <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 text-primary">
-                      <Icon className="h-10 w-10" />
-                    </div>
-                    <span className="font-headline text-4xl font-bold">{service.title.split(' ')[0]}</span>
+                  <h3 className="font-headline text-xl font-semibold">Creative Design</h3>
+                  <Link href="#" className="flex items-center text-sm hover:underline">
+                    Explore More <ArrowRight className="ml-1 h-4 w-4" />
+                  </Link>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
+                   <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-500 text-white">
+                    <Code className="h-6 w-6" />
                   </div>
-                </div>
-
-                {index < services.length - 1 && (
-                  <div
-                    className={`absolute left-1/2 top-full -translate-x-1/2 md:top-1/2 ${
-                      isOdd ? 'md:-translate-x-[200%]' : 'md:translate-x-[100%]'
-                    }`}
-                  >
-                    <div className="relative h-32 w-px -translate-y-1/2 bg-primary/20 md:h-px md:w-64 md:translate-y-0">
-                      <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-primary/20 bg-background p-1 md:left-0 md:top-1/2">
-                        <div className="h-2 w-2 rounded-full bg-primary"></div>
-                      </div>
-                    </div>
+                  <h3 className="font-headline text-xl font-semibold">Web Design</h3>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
+                   <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-500 text-white">
+                    <Layers className="h-6 w-6" />
                   </div>
-                )}
-              </div>
-            );
-          })}
+                  <h3 className="font-headline text-xl font-semibold">Brand Identity</h3>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
         </div>
       </section>
 
