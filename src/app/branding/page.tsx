@@ -4,6 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Heart, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import Link from 'next/link';
 
 const logos = [
   { src: 'https://picsum.photos/seed/logo1/300/300', alt: 'Logo 1', category: 'logo' },
@@ -38,6 +39,18 @@ export default function BrandingPage() {
 
   return (
     <div className="container py-12 md:py-24">
+      <div className="relative mb-12 overflow-hidden rounded-lg bg-gradient-to-r from-blue-500 to-purple-600 p-8 text-white shadow-lg md:p-12">
+        <div className="absolute inset-0 bg-black/30"></div>
+        <div className="relative z-10 text-center">
+          <h2 className="font-headline text-4xl font-bold md:text-5xl">Elevate Your Brand</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg opacity-90">
+            Discover our branding solutions that make a lasting impact.
+          </p>
+          <Button asChild size="lg" className="mt-8 bg-white text-blue-600 hover:bg-gray-100">
+            <Link href="/contact">Get a Quote</Link>
+          </Button>
+        </div>
+      </div>
       <div className="text-center">
         <h1 className="font-headline text-4xl font-bold md:text-5xl">Branding</h1>
       </div>
@@ -48,10 +61,9 @@ export default function BrandingPage() {
             <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
           ))}
         </TabsList>
-        {categories.map((category) => (
-          <TabsContent key={category} value={category} className="mt-8">
+        <TabsContent value="All" className="mt-8">
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3">
-                {(categoryMap[category] || []).map((item, index) => (
+                {allItems.map((item, index) => (
                     <Card key={index} className="group relative overflow-hidden">
                         <CardContent className="p-0">
                             <Image
@@ -75,7 +87,123 @@ export default function BrandingPage() {
                 ))}
             </div>
           </TabsContent>
-        ))}
+
+           <TabsContent value="Logo" className="mt-8 space-y-8" id="logo">
+            <Card className="group relative col-span-full overflow-hidden">
+                <CardContent className="p-0">
+                    <Image
+                    src="https://picsum.photos/seed/mainlogo/1200/400"
+                    alt="Main Logo Banner"
+                    width={1200}
+                    height={400}
+                    className="w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-black/20 opacity-0 transition-opacity group-hover:opacity-100" />
+                </CardContent>
+            </Card>
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3">
+                {logos.map((item, index) => (
+                    <Card key={index} className="group relative overflow-hidden">
+                        <CardContent className="p-0">
+                            <Image
+                            src={item.src}
+                            alt={item.alt}
+                            width={300}
+                            height={300}
+                            className="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            />
+                            <div className="absolute inset-0 bg-black/20 opacity-0 transition-opacity group-hover:opacity-100" />
+                             <div className="absolute bottom-4 right-4 flex gap-2 opacity-0 transition-opacity group-hover:opacity-100">
+                                <Button size="icon" variant="secondary" className="rounded-full">
+                                    <Heart className="h-5 w-5" />
+                                </Button>
+                                <Button size="icon" variant="secondary" className="rounded-full">
+                                    <Share2 className="h-5 w-5" />
+                                </Button>
+                            </div>
+                        </CardContent>
+                    </Card>
+                ))}
+            </div>
+          </TabsContent>
+
+          <TabsContent value="Poster" className="mt-8 space-y-8" id="poster">
+            <Card className="group relative col-span-full overflow-hidden">
+                <CardContent className="p-0">
+                    <Image
+                    src="https://picsum.photos/seed/mainposter/1200/600"
+                    alt="Main Poster Banner"
+                    width={1200}
+                    height={600}
+                    className="w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-black/20 opacity-0 transition-opacity group-hover:opacity-100" />
+                </CardContent>
+            </Card>
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3">
+                {posters.map((item, index) => (
+                    <Card key={index} className="group relative overflow-hidden">
+                        <CardContent className="p-0">
+                            <Image
+                            src={item.src}
+                            alt={item.alt}
+                            width={300}
+                            height={400}
+                            className="aspect-[3/4] w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            />
+                           <div className="absolute inset-0 bg-black/20 opacity-0 transition-opacity group-hover:opacity-100" />
+                             <div className="absolute bottom-4 right-4 flex gap-2 opacity-0 transition-opacity group-hover:opacity-100">
+                                <Button size="icon" variant="secondary" className="rounded-full">
+                                    <Heart className="h-5 w-5" />
+                                </Button>
+                                <Button size="icon" variant="secondary" className="rounded-full">
+                                    <Share2 className="h-5 w-5" />
+                                </Button>
+                            </div>
+                        </CardContent>
+                    </Card>
+                ))}
+            </div>
+          </TabsContent>
+
+          <TabsContent value="Banner" className="mt-8 space-y-8" id="banner">
+             <Card className="group relative col-span-full overflow-hidden">
+                <CardContent className="p-0">
+                    <Image
+                    src="https://picsum.photos/seed/mainbanner/1200/300"
+                    alt="Main Banner"
+                    width={1200}
+                    height={300}
+                    className="w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-black/20 opacity-0 transition-opacity group-hover:opacity-100" />
+                </CardContent>
+            </Card>
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+                {banners.map((item, index) => (
+                    <Card key={index} className="group relative overflow-hidden">
+                        <CardContent className="p-0">
+                            <Image
+                            src={item.src}
+                            alt={item.alt}
+                            width={600}
+                            height={300}
+                            className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            />
+                           <div className="absolute inset-0 bg-black/20 opacity-0 transition-opacity group-hover:opacity-100" />
+                             <div className="absolute bottom-4 right-4 flex gap-2 opacity-0 transition-opacity group-hover:opacity-100">
+                                <Button size="icon" variant="secondary" className="rounded-full">
+                                    <Heart className="h-5 w-5" />
+                                </Button>
+                                <Button size="icon" variant="secondary" className="rounded-full">
+                                    <Share2 className="h-5 w-5" />
+                                </Button>
+                            </div>
+                        </CardContent>
+                    </Card>
+                ))}
+            </div>
+          </TabsContent>
       </Tabs>
     </div>
   );

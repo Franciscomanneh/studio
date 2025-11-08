@@ -1,6 +1,6 @@
 'use client';
 
-import { Menu, X, Moon } from 'lucide-react';
+import { Menu, X, Moon, ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
@@ -16,6 +16,12 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 
 
 export default function Header() {
@@ -36,20 +42,98 @@ export default function Header() {
   };
 
   const renderNavLinks = (mobile = false) => {
-    return NAV_LINKS.map((link) => (
-      <Link
-        key={link.href}
-        href={link.href}
-        onClick={!mobile ? undefined : handleLinkClick}
-        className={cn(
-          'text-sm font-medium transition-colors hover:text-primary',
-          pathname === link.href ? 'text-primary' : 'text-muted-foreground',
-          mobile ? 'text-lg' : ''
-        )}
-      >
-        {link.label}
-      </Link>
-    ));
+    if (mobile) {
+      return (
+        <Accordion type="single" collapsible className="w-full">
+          {NAV_LINKS.map((link) => {
+            if (link.subLinks) {
+              return (
+                <AccordionItem key={link.label} value={link.label}>
+                  <AccordionTrigger className={cn(
+                    'text-lg font-medium transition-colors hover:no-underline',
+                     pathname.startsWith(link.href || '#') ? 'text-primary' : 'text-muted-foreground hover:text-primary',
+                  )}>
+                    {link.label}
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    <div className="flex flex-col gap-4 pl-4">
+                      {link.subLinks.map((subLink) => (
+                        <Link
+                          key={subLink.href}
+                          href={subLink.href}
+                          onClick={handleLinkClick}
+                          className={cn(
+                            'text-lg font-medium text-muted-foreground transition-colors hover:text-primary',
+                             pathname === subLink.href && 'text-primary'
+                          )}
+                        >
+                          {subLink.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+              );
+            }
+            return (
+               <Link
+                  key={link.href}
+                  href={link.href!}
+                  onClick={handleLinkClick}
+                  className={cn(
+                    'flex items-center text-lg font-medium transition-colors hover:text-primary py-4',
+                    pathname === link.href ? 'text-primary' : 'text-muted-foreground'
+                  )}
+                >
+                  {link.label}
+                </Link>
+            )
+          })}
+        </Accordion>
+      );
+    }
+
+
+    return NAV_LINKS.map((link) => {
+      if (link.subLinks) {
+        return (
+          <DropdownMenu key={link.label}>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="ghost"
+                className={cn(
+                  'text-sm font-medium transition-colors hover:text-primary focus-visible:ring-0',
+                  pathname.startsWith(link.href || '#') ? 'text-primary' : 'text-muted-foreground'
+                )}
+              >
+                {link.label}
+                <ChevronDown className="ml-1 h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              {link.subLinks.map((subLink) => (
+                <DropdownMenuItem key={subLink.href} asChild>
+                  <Link href={subLink.href}>{subLink.label}</Link>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        );
+      }
+
+      return (
+        <Link
+          key={link.href}
+          href={link.href!}
+          className={cn(
+            'text-sm font-medium transition-colors hover:text-primary',
+            pathname === link.href ? 'text-primary' : 'text-muted-foreground'
+          )}
+        >
+          {link.label}
+        </Link>
+      );
+    });
   }
 
   return (
@@ -87,9 +171,9 @@ export default function Header() {
                 <span className="sr-only">Open menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-full bg-background">
+            <SheetContent side="right" className="w-full bg-background p-0">
               <div className="flex h-full flex-col">
-                 <div className="flex items-center justify-between border-b pb-4">
+                 <div className="flex items-center justify-between border-b px-6 py-5">
                   <Logo />
                   <SheetTrigger asChild>
                     <Button variant="ghost" size="icon">
@@ -98,10 +182,10 @@ export default function Header() {
                     </Button>
                   </SheetTrigger>
                 </div>
-                <nav className="mt-8 flex flex-col gap-6">
+                <nav className="mt-8 flex flex-col gap-2 px-6">
                   {renderNavLinks(true)}
                 </nav>
-                <div className="mt-auto pb-4">
+                <div className="mt-auto p-6">
                   <Button asChild className="w-full">
                     <Link href="/contact" onClick={handleLinkClick}>Free Consultation</Link>
                   </Button>

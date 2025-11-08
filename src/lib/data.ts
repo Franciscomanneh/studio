@@ -15,10 +15,23 @@ function getImage(id: string): ImagePlaceholder {
   return image;
 }
 
-export const NAV_LINKS = [
+export const NAV_LINKS: Array<{
+  href?: string;
+  label: string;
+  subLinks?: Array<{ href: string; label: string }>;
+}> = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
   { href: '/services', label: 'Services' },
+  {
+    label: 'Branding',
+    href: '/branding',
+    subLinks: [
+      { href: '/branding#logo', label: 'Logo' },
+      { href: '/branding#poster', label: 'Poster' },
+      { href: '/branding#banner', label: 'Banner' },
+    ],
+  },
   { href: '/portfolio', label: 'Portfolio' },
   { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
