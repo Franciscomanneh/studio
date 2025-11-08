@@ -270,39 +270,22 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="cta" className="container">
-        <div className="rounded-lg bg-gray-800 p-8 text-center text-white shadow-lg md:p-12">
-          <h2 className="font-headline text-3xl font-bold md:text-4xl">
-            Start launch your Website with <span className="text-orange-400">AdeQuate</span> Today & Elevate your Company or Business into the Thriving Digital Landscape.
-          </h2>
-          <div className="mt-8">
-            <Button asChild size="lg" className="bg-gradient-to-r from-cyan-500 to-blue-500 text-white hover:opacity-90">
-              <Link href="/contact">
-                Contact Us
-              </Link>
-            </Button>
-          </div>
-          <p className="mt-6 text-sm text-cyan-300">
-            Simplifying &quot;Creative Cloud & Digital Solutions&quot; In The Gambia
-          </p>
-        </div>
-      </section>
-
       <section id="worked-with" className="container">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">
             People I've worked with
           </h2>
         </div>
-        <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-          {LOGOS.slice(0, 18).map((logo, index) => (
+        <div className="mt-12 grid grid-cols-2 gap-8 md:grid-cols-4">
+          {LOGOS.slice(0, 4).map((logo, index) => (
             <div key={index} className="flex items-center justify-center rounded-lg bg-card p-4 shadow-sm">
               <Image
-                src={logo.src}
+                src={`https://picsum.photos/seed/${index+1}/200/100`}
                 alt={logo.alt}
                 width={150}
-                height={150}
+                height={75}
                 className="object-contain"
+                data-ai-hint="logo"
               />
             </div>
           ))}
