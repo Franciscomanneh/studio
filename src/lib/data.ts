@@ -19,10 +19,8 @@ export const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
   { href: '/services', label: 'Services' },
-  { href: '/branding', label: 'Branding Deals' },
-  { href: '/portfolio', label: 'Portfolio' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/contact', label: 'Contact Us' },
+  { href: '#', label: 'Pages' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 export const SKILLS = [

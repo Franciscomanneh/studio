@@ -1,6 +1,6 @@
 'use client';
 
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Search, Moon } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
@@ -10,6 +10,13 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import { NAV_LINKS } from '@/lib/data';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -28,6 +35,47 @@ export default function Header() {
     setIsMobileMenuOpen(false);
   };
 
+  const renderNavLinks = (mobile = false) => {
+    return NAV_LINKS.map((link) => {
+      if (link.label === 'Pages') {
+        return (
+          <DropdownMenu key={link.href}>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="ghost"
+                className={cn(
+                  'text-sm font-medium transition-colors hover:text-primary',
+                  pathname.startsWith('/blog') || pathname.startsWith('/portfolio') ? 'text-primary' : 'text-muted-foreground',
+                  mobile ? 'w-full justify-start text-lg' : ''
+                )}
+              >
+                {link.label}
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem asChild><Link href="/portfolio">Portfolio</Link></DropdownMenuItem>
+              <DropdownMenuItem asChild><Link href="/blog">Blog</Link></DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        );
+      }
+      return (
+        <Link
+          key={link.href}
+          href={link.href}
+          onClick={!mobile ? undefined : handleLinkClick}
+          className={cn(
+            'text-sm font-medium transition-colors hover:text-primary',
+            pathname === link.href ? 'text-primary' : 'text-muted-foreground',
+            mobile ? 'text-lg' : ''
+          )}
+        >
+          {link.label}
+        </Link>
+      );
+    });
+  }
+
   return (
     <header
       className={cn(
@@ -35,24 +83,28 @@ export default function Header() {
         isScrolled ? 'border-border bg-background/80 backdrop-blur-sm' : ''
       )}
     >
-      <div className="container flex h-16 items-center justify-between">
+      <div className="container flex h-20 items-center justify-between">
         <Logo />
 
         {/* Desktop Navigation */}
         <nav className="hidden items-center gap-6 md:flex">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={cn(
-                'text-sm font-medium transition-colors hover:text-primary',
-                pathname === link.href ? 'text-primary' : 'text-muted-foreground'
-              )}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {renderNavLinks()}
         </nav>
+
+        <div className="hidden items-center gap-2 md:flex">
+            <Button asChild>
+                <Link href="/contact">Hire Me</Link>
+            </Button>
+            <Button variant="ghost" size="icon">
+                <Search className="h-5 w-5" />
+                <span className="sr-only">Search</span>
+            </Button>
+             <Button variant="ghost" size="icon">
+                <Moon className="h-5 w-5" />
+                <span className="sr-only">Toggle Theme</span>
+            </Button>
+        </div>
+
 
         {/* Mobile Navigation */}
         <div className="md:hidden">
@@ -75,19 +127,10 @@ export default function Header() {
                   </SheetTrigger>
                 </div>
                 <nav className="mt-8 flex flex-col gap-6">
-                  {NAV_LINKS.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={handleLinkClick}
-                      className={cn(
-                        'text-lg font-medium transition-colors hover:text-primary',
-                        pathname === link.href ? 'text-primary' : 'text-muted-foreground'
-                      )}
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
+                  {renderNavLinks(true)}
+                   <Button asChild>
+                      <Link href="/contact">Hire Me</Link>
+                  </Button>
                 </nav>
               </div>
             </SheetContent>

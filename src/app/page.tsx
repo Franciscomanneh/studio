@@ -56,78 +56,60 @@ const features = [
 export default function Home() {
   const services = SERVICES.slice(0, 3);
   const profilePic = PlaceHolderImages.find((img) => img.id === 'profile-pic');
+  const heroBg = PlaceHolderImages.find((img) => img.id === 'hero-bg');
   const youtubeThumbnail = PlaceHolderImages.find((img) => img.id === 'youtube-thumbnail');
   
   return (
     <div className="flex flex-col gap-16 md:gap-24">
       <section
         id="hero"
-        className="container grid grid-cols-1 items-center gap-12 pt-24 md:grid-cols-2 md:pt-32"
+        className="relative min-h-[70vh] py-24 md:py-32"
       >
-        <div className="flex flex-col items-center gap-6 text-center md:items-start md:text-left">
-            <div className="rounded-full bg-yellow-400/20 px-3 py-1 text-sm font-medium text-yellow-800 dark:bg-yellow-400/10 dark:text-yellow-500">
-              Victor Aremo
-            </div>
-            <h1 className="font-headline text-4xl font-bold md:text-6xl lg:text-7xl">
-              I&apos;m <span className="text-cyan-500">App Developer</span>
-            </h1>
-            <p className="max-w-xl text-lg text-muted-foreground">
-              Experienced frontend developer with a passion for creating visually stunning and user-friendly websites.
-            </p>
-            <div className="flex flex-col gap-4 sm:flex-row">
-              <Button asChild size="lg">
-                <Link href="/contact">
-                  Hire Me
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link href="#">
-                  Download CV <Download className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-            </div>
-            <div className="mt-4 flex items-center gap-4">
-               <Button variant="outline" size="icon" asChild className="rounded-full">
-                <Link href="#" aria-label="Instagram">
-                  <Instagram className="h-5 w-5" />
-                </Link>
-              </Button>
-              <Button variant="outline" size="icon" asChild className="rounded-full">
-                <Link href="#" aria-label="LinkedIn">
-                  <Linkedin className="h-5 w-5" />
-                </Link>
-              </Button>
-              <Button variant="outline" size="icon" asChild className="rounded-full">
-                <Link href="#" aria-label="Dribbble">
-                  <Dribbble className="h-5 w-5" />
-                </Link>
-              </Button>
-               <Button variant="outline" size="icon" asChild className="rounded-full">
-                <Link href="#" aria-label="Github">
-                  <Github className="h-5 w-5" />
-                </Link>
-              </Button>
-            </div>
-        </div>
-         <div className="relative flex items-center justify-center">
-          {profilePic && (
+        {heroBg && (
             <Image
-              src={profilePic.imageUrl}
-              alt={profilePic.description}
-              data-ai-hint={profilePic.imageHint}
-              width={400}
-              height={400}
-              className="rounded-full object-cover shadow-lg"
+              src={heroBg.imageUrl}
+              alt={heroBg.description}
+              data-ai-hint={heroBg.imageHint}
+              fill
+              className="object-cover object-center"
+              priority
             />
-          )}
-        </div>
-         <div className="col-span-1 flex justify-center md:col-span-2">
-            <Button asChild variant="outline" className="rounded-full">
-                <Link href="#vision-mission">
-                    <Mouse className="mr-2 h-4 w-4" />
-                    Scroll Down
-                </Link>
-            </Button>
+        )}
+        <div className="absolute inset-0 bg-background/70 backdrop-blur-sm"></div>
+        <div className="container relative grid grid-cols-1 items-center gap-12 md:grid-cols-2">
+            <div className="flex flex-col items-center gap-6 text-center md:items-start md:text-left">
+                <p className="text-lg font-medium">Hi, I'm Victor Aremo</p>
+                <h1 className="font-headline text-6xl font-bold tracking-tighter text-transparent [-webkit-text-stroke:2px_hsl(var(--foreground))] md:text-8xl">
+                Freelance
+                </h1>
+                <p className="max-w-xl text-lg text-muted-foreground">
+                I love Graphic design and Photography and have been working on my portfolio since 2016. I can give your business a new Creative start right away!
+                </p>
+                <div className="flex flex-col gap-4 sm:flex-row">
+                <Button asChild size="lg">
+                    <Link href="/contact">
+                    Hire Me
+                    </Link>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                    <Link href="/portfolio">
+                    My Portfolio
+                    </Link>
+                </Button>
+                </div>
+            </div>
+            <div className="relative hidden items-center justify-center md:flex">
+              {profilePic && (
+                <Image
+                  src={profilePic.imageUrl}
+                  alt={profilePic.description}
+                  data-ai-hint={profilePic.imageHint}
+                  width={400}
+                  height={500}
+                  className="rounded-lg object-cover shadow-lg"
+                />
+              )}
+            </div>
         </div>
       </section>
 

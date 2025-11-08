@@ -7,6 +7,12 @@
       "imageHint": "man portrait"
     },
     {
+      "id": "hero-bg",
+      "description": "A dark, moody desk setup with a keyboard and notebook.",
+      "imageUrl": "https://images.unsplash.com/photo-1587620962725-abab7fe55159?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjb2Rpbmd8ZW58MHx8fHwxNzYyODIzODg2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "coding keyboard"
+    },
+    {
       "id": "logo-design",
       "description": "An example of a logo design.",
       "imageUrl": "https://images.unsplash.com/photo-1754837369018-ff35655d126f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGxvZ298ZW58MHx8fHwxNzYyNTI1OTk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
@@ -63,7 +69,7 @@
     {
       "id": "blog-post-2",
       "description": "Image for a blog post about AI.",
-      "imageUrl": "https://images.unsplash.com/photo-1727434032773-af3cd98375ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMEFJfGVufDB8fHx8MTc2MjQ2ODg0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1727434032773-afcd98375ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMEFJfGVufDB8fHx8MTc2MjQ2ODg0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "abstract AI"
     },
     {
