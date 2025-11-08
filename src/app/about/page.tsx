@@ -80,7 +80,7 @@ export default function AboutPage() {
             />
           )}
         </div>
-        <div className="space-y-6 text-center md:text-left">
+        <div className="space-y-6 text-center">
           <p className="font-medium uppercase text-muted-foreground">My Biography</p>
           <h1 className="font-headline text-4xl font-bold md:text-5xl">
             A Lead UI Designer & Web Developer Based In UK
@@ -90,14 +90,8 @@ export default function AboutPage() {
             portfolio since 2016. I can give your business a new Creative start right
             away! Contact me and we will discuss your projects!
           </p>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div><span className="font-semibold">Name:</span> John Watson</div>
-            <div><span className="font-semibold">From:</span> London, UK</div>
-            <div><span className="font-semibold">Email:</span> example@mail.com</div>
-            <div><span className="font-semibold">Phone:</span> +21 234 567 8901</div>
-          </div>
 
-          <div className="flex items-center justify-center gap-4 md:justify-start">
+          <div className="flex items-center justify-center gap-4">
             <span className="font-semibold">Follow me on</span>
             <div className="flex gap-2">
               <Button variant="outline" size="icon" asChild>
@@ -115,7 +109,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="flex justify-center gap-4 md:justify-start">
+          <div className="flex justify-center gap-4">
             <Button asChild size="lg">
               <Link href="/contact">Hire me</Link>
             </Button>

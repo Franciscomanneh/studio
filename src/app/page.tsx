@@ -167,7 +167,7 @@ export default function Home() {
               />
             )}
           </div>
-          <div className="space-y-6 text-center md:text-left">
+          <div className="space-y-6 text-center">
             <p className="font-medium uppercase text-muted-foreground">My Biography</p>
             <h1 className="font-headline text-4xl font-bold md:text-5xl">
               A Lead UI Designer & Web Developer Based In UK
@@ -177,14 +177,8 @@ export default function Home() {
               portfolio since 2016. I can give your business a new Creative start right
               away! Contact me and we will discuss your projects!
             </p>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div><span className="font-semibold">Name:</span> John Watson</div>
-              <div><span className="font-semibold">From:</span> London, UK</div>
-              <div><span className="font-semibold">Email:</span> example@mail.com</div>
-              <div><span className="font-semibold">Phone:</span> +21 234 567 8901</div>
-            </div>
 
-            <div className="flex items-center justify-center gap-4 md:justify-start">
+            <div className="flex items-center justify-center gap-4">
               <span className="font-semibold">Follow me on</span>
               <div className="flex gap-2">
                 <Button variant="outline" size="icon" asChild>
@@ -202,7 +196,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="flex justify-center gap-4 md:justify-start">
+            <div className="flex justify-center gap-4">
               <Button asChild size="lg">
                 <Link href="/contact">Hire me</Link>
               </Button>
@@ -293,7 +287,7 @@ export default function Home() {
       <section id="vision-mission" className="container text-center">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           <div className="rounded-lg bg-gradient-to-br from-orange-400 to-orange-500 p-8 text-primary-foreground shadow-lg">
-            <div className="flex flex-col items-center gap-4 md:flex-row md:items-start md:text-left">
+            <div className="flex flex-col items-center gap-4 text-center md:flex-row md:items-start md:text-left">
               <Lightbulb className="h-8 w-8 shrink-0" />
               <div>
                 <h3 className="mb-2 font-headline text-2xl font-bold">Our Vision</h3>
@@ -304,7 +298,7 @@ export default function Home() {
             </div>
           </div>
           <div className="rounded-lg bg-gradient-to-br from-orange-400 to-orange-500 p-8 text-primary-foreground shadow-lg">
-            <div className="flex flex-col items-center gap-4 md:flex-row md:items-start md:text-left">
+            <div className="flex flex-col items-center gap-4 text-center md:flex-row md:items-start md:text-left">
               <Briefcase className="h-8 w-8 shrink-0" />
               <div>
                 <h3 className="mb-2 font-headline text-2xl font-bold">Our Mission</h3>
@@ -351,8 +345,8 @@ export default function Home() {
                 {serviceHighlights.map((service) => {
                   const Icon = service.icon;
                   return (
-                    <Card key={service.title} className="group relative overflow-hidden transition-transform duration-300 hover:-translate-y-2 hover:shadow-xl">
-                      <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
+                    <Card key={service.title} className="group relative overflow-hidden text-center transition-transform duration-300 hover:-translate-y-2 hover:shadow-xl">
+                      <CardContent className="flex flex-col items-center gap-4 p-6">
                         <div className={`flex h-12 w-12 items-center justify-center rounded-full text-white ${service.color} transition-colors duration-300 group-hover:bg-primary`}>
                           <Icon className="h-6 w-6" />
                         </div>
@@ -459,7 +453,7 @@ export default function Home() {
 
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {PORTFOLIO_PROJECTS.map((project) => (
-            <Card key={project.title} className="group flex flex-col overflow-hidden">
+            <Card key={project.title} className="group flex flex-col overflow-hidden text-center">
                 <CardHeader className="p-0 relative">
                     <Link href={project.demoUrl} target="_blank">
                         <Image
@@ -522,7 +516,7 @@ export default function Home() {
 
       <section id="why-choose-us" className="container py-12 md:py-24 text-center">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
-          <div className="space-y-6 md:text-left">
+          <div className="space-y-6 text-center md:text-left">
             <h2 className="font-headline text-4xl font-bold">Why Choose Me?</h2>
             <p className="text-lg text-muted-foreground">
               I provide more than just a service; I deliver value that helps your business thrive. My plans are packed with features to ensure your success from day one.
