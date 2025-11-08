@@ -1,39 +1,28 @@
+
 import Image from 'next/image';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Heart, Share2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 
 const logos = [
-  { src: 'https://storage.googleapis.com/stedi-assets/adequote-car.png', alt: 'Adequate Cars', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/adequote-rent-a-car.png', alt: 'Adequate Rent a Car', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/adequote-local.png', alt: 'Adequate Local', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/adequote-cars-2.png', alt: 'Adequate Cars', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/adequote-chic.png', alt: 'Adequate Chic', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/sainey.png', alt: 'Sainey', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/secure-24.png', alt: 'Secure 24', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/gambia-web-design.png', alt: 'Gambia Web Design', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/digital-gambia.png', alt: 'Digital Gambia', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/fyah-family.png', alt: 'Fyah Family', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/gamhub.png', alt: 'GamHub', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/community-library.png', alt: 'Community Library', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/ag-market.png', alt: 'AG Market', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/adequote-connect.png', alt: 'Adequate Connect', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/ladies-corner.png', alt: 'Ladies Corner', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/gam-music.png', alt: 'GAM Music', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/life-savers.png', alt: 'Life Savers The Gambia', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/taste-organic.png', alt: 'Taste Organic', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/gambia-music-art.png', alt: 'Gambia Music and Art', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/sophia.png', alt: 'Sophia', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/adequote-local-2.png', alt: 'Adequate Local', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/adequote-connect-2.png', alt: 'Adequate Connect', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/gambia-2go.png', alt: 'Gambia 2Go', category: 'logo' },
-  { src: 'https://storage.googleapis.com/stedi-assets/adequote-jobs.png', alt: 'Adequate Jobs', category: 'logo' },
+  { src: 'https://picsum.photos/seed/logo1/300/300', alt: 'Logo 1', category: 'logo' },
+  { src: 'https://picsum.photos/seed/logo2/300/300', alt: 'Logo 2', category: 'logo' },
+  { src: 'https://picsum.photos/seed/logo3/300/300', alt: 'Logo 3', category: 'logo' },
+  { src: 'https://picsum.photos/seed/logo4/300/300', alt: 'Logo 4', category: 'logo' },
+  { src: 'https://picsum.photos/seed/logo5/300/300', alt: 'Logo 5', category: 'logo' },
+  { src: 'https://picsum.photos/seed/logo6/300/300', alt: 'Logo 6', category: 'logo' },
 ];
 
 const posters = [
-    // Add poster data here
+  { src: 'https://picsum.photos/seed/poster1/300/400', alt: 'Poster 1', category: 'poster' },
+  { src: 'https://picsum.photos/seed/poster2/300/400', alt: 'Poster 2', category: 'poster' },
+  { src: 'https://picsum.photos/seed/poster3/300/400', alt: 'Poster 3', category: 'poster' },
 ];
 
 const banners = [
-    // Add banner data here
+  { src: 'https://picsum.photos/seed/banner1/400/200', alt: 'Banner 1', category: 'banner' },
+  { src: 'https://picsum.photos/seed/banner2/400/200', alt: 'Banner 2', category: 'banner' },
 ];
 
 const categories = ['All', 'Logo', 'Poster', 'Banner'];
@@ -61,17 +50,28 @@ export default function BrandingPage() {
         </TabsList>
         {categories.map((category) => (
           <TabsContent key={category} value={category} className="mt-8">
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3">
                 {(categoryMap[category] || []).map((item, index) => (
-                    <div key={index} className="flex items-center justify-center rounded-lg bg-card p-4 shadow-sm">
-                        <Image
-                        src={item.src}
-                        alt={item.alt}
-                        width={150}
-                        height={150}
-                        className="object-contain"
-                        />
-                    </div>
+                    <Card key={index} className="group relative overflow-hidden">
+                        <CardContent className="p-0">
+                            <Image
+                            src={item.src}
+                            alt={item.alt}
+                            width={400}
+                            height={400}
+                            className="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            />
+                            <div className="absolute inset-0 bg-black/20 opacity-0 transition-opacity group-hover:opacity-100" />
+                            <div className="absolute bottom-4 right-4 flex gap-2 opacity-0 transition-opacity group-hover:opacity-100">
+                                <Button size="icon" variant="secondary" className="rounded-full">
+                                    <Heart className="h-5 w-5" />
+                                </Button>
+                                <Button size="icon" variant="secondary" className="rounded-full">
+                                    <Share2 className="h-5 w-5" />
+                                </Button>
+                            </div>
+                        </CardContent>
+                    </Card>
                 ))}
             </div>
           </TabsContent>
