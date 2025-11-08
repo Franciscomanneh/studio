@@ -288,38 +288,24 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="about" className="container">
-        <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
-          <div className="space-y-6">
-            <h2 className="font-headline text-4xl font-bold">
-              About <span className="text-primary">Victor</span>
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              I&apos;m a developer and designer building web apps, mobile apps, and AI-driven tools. I focus on clean UX, reliable code, and measurable results.
-            </p>
-            <div className="flex flex-col gap-4 sm:flex-row">
-              <Button asChild size="lg">
-                <Link href="#">
-                  Download CV <Download className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link href="/contact">Get In Touch</Link>
-              </Button>
-            </div>
-          </div>
-          <div className="relative flex items-center justify-center">
-            {profilePic && (
+      <section id="worked-with" className="container">
+        <div className="text-center">
+          <h2 className="font-headline text-4xl font-bold">
+            People I've worked with
+          </h2>
+        </div>
+        <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+          {LOGOS.slice(0, 18).map((logo, index) => (
+            <div key={index} className="flex items-center justify-center rounded-lg bg-card p-4 shadow-sm">
               <Image
-                src={profilePic.imageUrl}
-                alt={profilePic.description}
-                data-ai-hint={profilePic.imageHint}
-                width={400}
-                height={400}
-                className="rounded-lg object-cover shadow-lg"
+                src={logo.src}
+                alt={logo.alt}
+                width={150}
+                height={150}
+                className="object-contain"
               />
-            )}
-          </div>
+            </div>
+          ))}
         </div>
       </section>
 
