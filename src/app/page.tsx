@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/carousel"
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const workProcessIcons: { [key: string]: React.ElementType } = {
   Consult: Users,
@@ -115,6 +116,30 @@ const serviceHighlights = [
     }
 ];
 
+const reviews = [
+  {
+    name: 'Alex Johnson',
+    role: 'CEO, TechCorp',
+    review: 'Working with them was a game-changer. Their expertise in web development and design resulted in a product that exceeded our expectations. The team is professional, responsive, and incredibly talented.',
+    avatar: 'https://picsum.photos/seed/rev1/100/100',
+    rating: 5,
+  },
+  {
+    name: 'Samantha Lee',
+    role: 'Founder, Creative Designs',
+    review: "I'm blown away by the quality of work and the attention to detail. They took my vision and turned it into a beautiful, functional reality. I couldn't be happier with the result and the collaborative process.",
+    avatar: 'https://picsum.photos/seed/rev2/100/100',
+    rating: 5,
+  },
+  {
+    name: 'David Chen',
+    role: 'Marketing Director, InnovateX',
+    review: 'The new branding and website have significantly boosted our online presence. Their strategic approach to design and UX has made a real impact on our engagement metrics. Highly recommended!',
+    avatar: 'https://picsum.photos/seed/rev3/100/100',
+    rating: 5,
+  }
+];
+
 function AnimatedCounter({ to }: { to: number }) {
   const [count, setCount] = useState(0);
 
@@ -166,7 +191,6 @@ export default function Home() {
     'Web': webProjects,
     'App': appProjects,
     'Chatbots': chatbotProjects,
-    'Branding': brandingProjects,
   }
 
   return (
@@ -663,6 +687,46 @@ export default function Home() {
           </Carousel>
         </div>
       </section>
+      
+      <section id="client-reviews" className="container py-12 md:py-24 text-center">
+        <div className="text-center">
+          <h2 className="font-headline text-4xl font-bold">What My Clients Say</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            Honest feedback from people I've had the pleasure to work with.
+          </p>
+        </div>
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+          {reviews.map((review, index) => (
+            <Card key={index} className="flex flex-col">
+              <CardContent className="flex-1 p-6 text-center">
+                <div className="flex items-center justify-center gap-4">
+                  <Avatar>
+                    <AvatarImage src={review.avatar} alt={review.name} />
+                    <AvatarFallback>{review.name.charAt(0)}</AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <h3 className="font-semibold">{review.name}</h3>
+                    <p className="text-sm text-muted-foreground">{review.role}</p>
+                  </div>
+                </div>
+                <blockquote className="mt-4 border-l-2 border-primary pl-4 italic text-muted-foreground text-left">
+                  {review.review}
+                </blockquote>
+              </CardContent>
+              <div className="flex items-center justify-end p-6 pt-0">
+                  <div className="flex items-center gap-1">
+                      {Array.from({ length: review.rating }).map((_, i) => (
+                          <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
+                      ))}
+                      {Array.from({ length: 5 - review.rating }).map((_, i) => (
+                          <Star key={i} className="h-5 w-5 text-gray-300" />
+                      ))}
+                  </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </section>
 
       <section id="youtube-channel" className="container pb-12 md:pb-24 text-center">
         <div className="text-center">
@@ -753,3 +817,4 @@ export default function Home() {
     
 
     
+
