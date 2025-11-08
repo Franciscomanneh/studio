@@ -1,3 +1,4 @@
+
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -111,7 +112,7 @@ const serviceImages: { [key: string]: string | undefined } = {
 
 export default function ServicesPage() {
   return (
-    <div className="container py-12 md:py-24">
+    <div className="container py-12 md:py-24 px-6 md:px-8">
       <div className="text-center">
         <h1 className="font-headline text-4xl font-bold md:text-5xl">My Services</h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
