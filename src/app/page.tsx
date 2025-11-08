@@ -9,6 +9,12 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { useEffect, useState } from 'react';
 import { Progress } from '@/components/ui/progress';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 
 
 const serviceIcons: { [key: string]: React.ElementType } = {
@@ -99,6 +105,29 @@ const workProcessIcons: { [key: string]: React.ElementType } = {
   Support: Star,
 };
 
+const faqs = [
+  {
+    question: "What is the typical timeline for a project?",
+    answer: "A typical website project takes between 2 to 4 weeks from start to finish. More complex projects like mobile apps or large-scale web applications can take longer. I provide a detailed timeline after our initial consultation."
+  },
+  {
+    question: "How much does a new website or app cost?",
+    answer: "The cost varies greatly depending on the project's scope and complexity. I offer a free consultation to discuss your specific needs and can provide a detailed quote afterward. My goal is to provide transparent pricing with no hidden fees."
+  },
+  {
+    question: "Do you offer support after the project is launched?",
+    answer: "Yes, I offer ongoing support and maintenance packages to ensure your website or app remains up-to-date, secure, and performs optimally. We can discuss a plan that fits your needs."
+  },
+  {
+    question: "Can you work with my existing branding and design assets?",
+    answer: "Absolutely! I can work with your existing brand guidelines, logos, and color schemes to ensure the new project is perfectly aligned with your brand identity."
+  },
+  {
+    question: "What technologies do you specialize in?",
+    answer: "I specialize in modern web technologies including React, Next.js, and TypeScript for front-end development, and Node.js with Firebase for the back-end. For mobile apps, I use React Native to build for both iOS and Android."
+  }
+];
+
 function AnimatedCounter({ to }: { to: number }) {
   const [count, setCount] = useState(0);
 
@@ -143,8 +172,8 @@ export default function Home() {
         id="hero"
         className="container relative py-24 md:py-32"
       >
-        <div className="grid grid-cols-1 items-center gap-12 text-center">
-            <div className="flex flex-col items-center gap-6 md:items-center md:text-center">
+        <div className="grid grid-cols-1 items-center gap-12 text-center md:grid-cols-2">
+            <div className="flex flex-col items-center gap-6 md:items-start md:text-left">
                 <p className="text-lg font-medium">Hi, I'm Victor Aremo</p>
                 <div className="relative h-20 w-full">
                   {animatedHeadlines.map((text, index) => (
@@ -192,9 +221,9 @@ export default function Home() {
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">What I Do For You</h2>
         </div>
-        <div className="mt-12 grid grid-cols-1 gap-8 text-center md:grid-cols-2 lg:grid-cols-4">
-          <Card className="flex flex-col">
-            <CardContent className="flex flex-1 flex-col items-center gap-4 p-6 text-center">
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+          <Card className="flex flex-col text-center">
+            <CardContent className="flex flex-1 flex-col items-center gap-4 p-6">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Code className="h-6 w-6" />
               </div>
@@ -209,8 +238,8 @@ export default function Home() {
                 </Button>
             </CardFooter>
           </Card>
-          <Card className="flex flex-col">
-            <CardContent className="flex flex-1 flex-col items-center gap-4 p-6 text-center">
+          <Card className="flex flex-col text-center">
+            <CardContent className="flex flex-1 flex-col items-center gap-4 p-6">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Smartphone className="h-6 w-6" />
               </div>
@@ -225,8 +254,8 @@ export default function Home() {
                 </Button>
             </CardFooter>
           </Card>
-          <Card className="flex flex-col">
-            <CardContent className="flex flex-1 flex-col items-center gap-4 p-6 text-center">
+          <Card className="flex flex-col text-center">
+            <CardContent className="flex flex-1 flex-col items-center gap-4 p-6">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Bot className="h-6 w-6" />
               </div>
@@ -241,8 +270,8 @@ export default function Home() {
                 </Button>
             </CardFooter>
           </Card>
-          <Card className="flex flex-col">
-            <CardContent className="flex flex-1 flex-col items-center gap-4 p-6 text-center">
+          <Card className="flex flex-col text-center">
+            <CardContent className="flex flex-1 flex-col items-center gap-4 p-6">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Palette className="h-6 w-6" />
               </div>
@@ -371,7 +400,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="how-i-work" className="container py-12 md:py-24">
+      <section id="how-i-work" className="container">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">How I Work</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -412,7 +441,7 @@ export default function Home() {
       </section>
 
 
-       <section id="stats" className="bg-teal-600 py-12 text-white">
+       <section id="stats" className="container bg-teal-600 py-12 text-white">
         <div className="container">
           <div className="grid grid-cols-1 gap-8 text-center md:grid-cols-3">
             {stats.map((stat) => {
@@ -494,6 +523,27 @@ export default function Home() {
               </CardContent>
             </Card>
           </div>
+        </div>
+      </section>
+
+      <section id="faq" className="container py-12 md:py-24">
+        <div className="text-center">
+          <h2 className="font-headline text-4xl font-bold">Frequently Asked Questions</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            Here are some common questions I get. If you have others, feel free to reach out.
+          </p>
+        </div>
+        <div className="mx-auto mt-12 max-w-3xl">
+          <Accordion type="single" collapsible className="w-full">
+            {faqs.map((faq, index) => (
+              <AccordionItem key={index} value={`item-${index}`}>
+                <AccordionTrigger className="text-lg font-semibold">{faq.question}</AccordionTrigger>
+                <AccordionContent className="text-base text-muted-foreground">
+                  {faq.answer}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
       </section>
 
