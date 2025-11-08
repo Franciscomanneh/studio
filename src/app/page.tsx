@@ -130,6 +130,50 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="what-i-do" className="container">
+        <div className="text-center">
+          <h2 className="font-headline text-4xl font-bold">What I Do For You</h2>
+        </div>
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+          <Card>
+            <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <Code className="h-6 w-6" />
+              </div>
+              <h3 className="font-headline text-xl font-semibold">Web Development</h3>
+              <p className="text-muted-foreground">Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <Smartphone className="h-6 w-6" />
+              </div>
+              <h3 className="font-headline text-xl font-semibold">App Development</h3>
+              <p className="text-muted-foreground">Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <Bot className="h-6 w-6" />
+              </div>
+              <h3 className="font-headline text-xl font-semibold">Chatbot Building</h3>
+              <p className="text-muted-foreground">Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <Palette className="h-6 w-6" />
+              </div>
+              <h3 className="font-headline text-xl font-semibold">Branding</h3>
+              <p className="text-muted-foreground">Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
       <section id="vision-mission" className="container">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           <div className="rounded-lg bg-gradient-to-br from-orange-400 to-orange-500 p-8 text-primary-foreground shadow-lg">
