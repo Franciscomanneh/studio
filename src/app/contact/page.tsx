@@ -1,56 +1,110 @@
-import { Mail, Phone, MapPin } from 'lucide-react';
+
+import { Mail, Phone, MapPin, MessageCircle, Linkedin, Dribbble, Youtube, Twitter } from 'lucide-react';
 import ContactForm from './contact-form';
+
+const socialLinks = [
+  { icon: Linkedin, href: '#', label: 'LinkedIn' },
+  { icon: Dribbble, href: '#', label: 'Dribbble' },
+  { icon: Youtube, href: '#', label: 'YouTube' },
+  { icon: Twitter, href: '#', label: 'Twitter' },
+];
 
 export default function ContactPage() {
   return (
-    <div className="container py-12 md:py-24 text-center">
-      <div className="text-center">
-        <h1 className="font-headline text-4xl font-bold md:text-5xl">Contact Me</h1>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-          Have a project in mind or just want to say hello? I&apos;d love to hear from you.
-        </p>
-      </div>
-
-      <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-2">
-        <div className="space-y-8 text-center md:text-left">
-          <h2 className="font-headline text-3xl font-semibold">Get in Touch</h2>
-          <div className="space-y-4">
-            <div className="flex flex-col items-center gap-4 md:flex-row md:items-start">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
-                <Mail className="h-5 w-5" />
+    <div className="container py-12 md:py-24">
+      <div className="grid grid-cols-1 gap-16 md:grid-cols-2">
+        <div className="text-left">
+          <ContactForm />
+        </div>
+        <div className="space-y-8 text-left">
+          <div>
+            <h2 className="font-headline text-3xl font-semibold">Get in touch</h2>
+            <p className="mt-2 text-muted-foreground">
+              Prefer to reach out directly? Here are the best ways to contact me.
+            </p>
+          </div>
+          <div className="space-y-6">
+            <div className="flex items-start gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <Mail className="h-6 w-6" />
               </div>
               <div>
-                <h3 className="font-semibold">Email</h3>
-                <a href="mailto:contact@francisco.dev" className="text-muted-foreground hover:text-primary">
-                  contact@francisco.dev
+                <h3 className="text-lg font-semibold">Email</h3>
+                <p className="text-sm text-muted-foreground">Get in touch for project inquiries</p>
+                <a href="mailto:info@franciscoem.example" className="break-all hover:text-primary">
+                  info@franciscoem.example
                 </a>
               </div>
             </div>
-            <div className="flex flex-col items-center gap-4 md:flex-row md:items-start">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
-                <Phone className="h-5 w-5" />
+            <div className="flex items-start gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <MessageCircle className="h-6 w-6" />
               </div>
               <div>
-                <h3 className="font-semibold">Phone</h3>
-                <a href="tel:+1234567890" className="text-muted-foreground hover:text-primary">
-                  +1 (234) 567-890
+                <h3 className="text-lg font-semibold">WhatsApp</h3>
+                <p className="text-sm text-muted-foreground">Quick questions and updates</p>
+                <a href="tel:+1234567890" className="hover:text-primary">
+                  +1234567890
                 </a>
               </div>
             </div>
-            <div className="flex flex-col items-center gap-4 md:flex-row md:items-start">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
-                <MapPin className="h-5 w-5" />
+            <div className="flex items-start gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <MapPin className="h-6 w-6" />
               </div>
               <div>
-                <h3 className="font-semibold">Location</h3>
-                <p className="text-muted-foreground">San Francisco, CA</p>
+                <h3 className="text-lg font-semibold">Location</h3>
+                <p className="text-sm text-muted-foreground">Working with clients worldwide</p>
+                <p>Remote / Global</p>
               </div>
             </div>
           </div>
+          <div>
+            <h3 className="text-lg font-semibold">Follow me</h3>
+            <div className="mt-2 flex gap-2">
+              {socialLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="flex h-10 w-10 items-center justify-center rounded-md border text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                  aria-label={link.label}
+                >
+                  <link.icon className="h-5 w-5" />
+                </a>
+              ))}
+            </div>
+          </div>
+           <div>
+            <h3 className="text-lg font-semibold">Response Time</h3>
+            <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
+                <li className="flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-green-500"></span>
+                    Emails: Within 24 hours
+                </li>
+                <li className="flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-yellow-500"></span>
+                    WhatsApp: Within 2 hours
+                </li>
+                <li className="flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-blue-500"></span>
+                    Weekend responses may be delayed
+                </li>
+            </ul>
+           </div>
         </div>
-        
-        <div className="text-left">
-          <ContactForm />
+      </div>
+       <div className="mt-16 md:mt-24">
+        <h2 className="mb-8 text-center font-headline text-3xl font-bold">My Location</h2>
+        <div className="overflow-hidden rounded-lg">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d100939.985559954!2d-122.4839556!3d37.7578071!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80859a6d00690021%3A0x4a501367f076adff!2sSan%20Francisco%2C%20CA%2C%20USA!5e0!3m2!1sen!2s!4v1684353457597!5m2!1sen!2s"
+            width="100%"
+            height="450"
+            style={{ border: 0 }}
+            allowFullScreen={true}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          ></iframe>
         </div>
       </div>
     </div>

@@ -1,11 +1,15 @@
+
 'use server';
 
 import * as z from 'zod';
 
 const formSchema = z.object({
-  name: z.string(),
+  name: z.string().min(2),
   email: z.string().email(),
-  message: z.string(),
+  company: z.string().optional(),
+  projectType: z.string().min(1),
+  budgetRange: z.string().min(1),
+  message: z.string().min(10),
 });
 
 type FormData = z.infer<typeof formSchema>;
