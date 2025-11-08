@@ -6,7 +6,7 @@ import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Inst
 import Link from 'next/link';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { useEffect, useState } from 'react';
 import { Progress } from '@/components/ui/progress';
 
@@ -135,41 +135,69 @@ export default function Home() {
           <h2 className="font-headline text-4xl font-bold">What I Do For You</h2>
         </div>
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-          <Card>
-            <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
+          <Card className="flex flex-col">
+            <CardContent className="flex-1 flex flex-col items-center gap-4 p-6 text-center">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Code className="h-6 w-6" />
               </div>
               <h3 className="font-headline text-xl font-semibold">Web Development</h3>
               <p className="text-muted-foreground">Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
             </CardContent>
+            <CardFooter className="justify-center">
+                <Button asChild variant="outline">
+                  <Link href="/services">
+                    Learn More <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+            </CardFooter>
           </Card>
-          <Card>
-            <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
+          <Card className="flex flex-col">
+            <CardContent className="flex-1 flex flex-col items-center gap-4 p-6 text-center">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Smartphone className="h-6 w-6" />
               </div>
               <h3 className="font-headline text-xl font-semibold">App Development</h3>
               <p className="text-muted-foreground">Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
             </CardContent>
+            <CardFooter className="justify-center">
+                <Button asChild variant="outline">
+                  <Link href="/services">
+                    Learn More <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+            </CardFooter>
           </Card>
-          <Card>
-            <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
+          <Card className="flex flex-col">
+            <CardContent className="flex-1 flex flex-col items-center gap-4 p-6 text-center">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Bot className="h-6 w-6" />
               </div>
               <h3 className="font-headline text-xl font-semibold">Chatbot Building</h3>
               <p className="text-muted-foreground">Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
             </CardContent>
+            <CardFooter className="justify-center">
+                <Button asChild variant="outline">
+                  <Link href="/services">
+                    Learn More <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+            </CardFooter>
           </Card>
-          <Card>
-            <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
+          <Card className="flex flex-col">
+            <CardContent className="flex-1 flex flex-col items-center gap-4 p-6 text-center">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Palette className="h-6 w-6" />
               </div>
               <h3 className="font-headline text-xl font-semibold">Branding</h3>
               <p className="text-muted-foreground">Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
             </CardContent>
+            <CardFooter className="justify-center">
+                <Button asChild variant="outline">
+                  <Link href="/services">
+                    Learn More <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+            </CardFooter>
           </Card>
         </div>
       </section>
