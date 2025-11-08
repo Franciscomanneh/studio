@@ -1,3 +1,5 @@
+'use client';
+
 import { Button } from '@/components/ui/button';
 import { SERVICES, TEAM_MEMBERS, LOGOS } from '@/lib/data';
 import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse, LifeBuoy, Smile, Banknote, Zap, Rocket, Palette, TrendingUp, ShieldCheck, Youtube } from 'lucide-react';
@@ -5,6 +7,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent } from '@/components/ui/card';
+import { useEffect, useState } from 'react';
 
 const serviceIcons: { [key: string]: React.ElementType } = {
   'Web Development': Code,
@@ -53,7 +56,22 @@ const features = [
     },
   ];
 
+const animatedHeadlines = [
+    'Web Development',
+    'App Development',
+    'Chatbot Building',
+];
+
 export default function Home() {
+  const [currentHeadline, setCurrentHeadline] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentHeadline((prev) => (prev + 1) % animatedHeadlines.length);
+    }, 2000); // Change every 2 seconds
+    return () => clearInterval(interval);
+  }, []);
+
   const services = SERVICES.slice(0, 3);
   const profilePic = PlaceHolderImages.find((img) => img.id === 'profile-pic');
   const heroBg = PlaceHolderImages.find((img) => img.id === 'hero-bg');
@@ -79,9 +97,17 @@ export default function Home() {
         <div className="container relative grid grid-cols-1 items-center gap-12 md:grid-cols-2">
             <div className="flex flex-col items-center gap-6 text-center md:items-start md:text-left">
                 <p className="text-lg font-medium">Hi, I'm Victor Aremo</p>
-                <h1 className="font-headline text-6xl font-bold tracking-tighter text-transparent [-webkit-text-stroke:2px_hsl(var(--foreground))] md:text-8xl">
-                Freelance
-                </h1>
+                <div className="relative h-20 w-full overflow-hidden">
+                  {animatedHeadlines.map((text, index) => (
+                     <h1
+                      key={index}
+                      className="absolute w-full transform transition-all duration-500 ease-in-out font-headline text-5xl font-bold tracking-tighter text-transparent [-webkit-text-stroke:2px_hsl(var(--foreground))] md:text-6xl"
+                      style={{ top: `${(index - currentHeadline) * 100}%` }}
+                    >
+                      {text}
+                    </h1>
+                  ))}
+                </div>
                 <p className="max-w-xl text-lg text-muted-foreground">
                 I love Graphic design and Photography and have been working on my portfolio since 2016. I can give your business a new Creative start right away!
                 </p>
