@@ -25,19 +25,18 @@ import {
 } from "@/components/ui/carousel"
 import { Badge } from '@/components/ui/badge';
 
-
-const serviceIcons: { [key: string]: React.ElementType } = {
-  'Web Development': Code,
-  'App Development': Smartphone,
-  'Chatbot Development': Bot,
-};
-
 const workProcessIcons: { [key: string]: React.ElementType } = {
   Consult: Users,
   Plan: Clock,
   Build: Code,
   Launch: Rocket,
   Support: Star,
+};
+
+const serviceIcons: { [key:string]: React.ElementType } = {
+  'Web Development': Code,
+  'App Development': Smartphone,
+  'Chatbot Development': Bot,
 };
 
 const stats = [
@@ -235,37 +234,6 @@ export default function Home() {
               </Button>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section id="technical-skills" className="container">
-        <div className="text-center">
-          <h2 className="font-headline text-4xl font-bold">Technical Skills</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-            My expertise spans across frontend, backend, mobile development, and AI integration.
-          </p>
-        </div>
-        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
-          {TECHNICAL_SKILLS.map((category) => (
-            <Card key={category.title}>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 font-headline text-2xl">
-                  <Code className="h-6 w-6" /> {category.title}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {category.skills.map((skill) => (
-                  <div key={skill.name}>
-                    <div className="flex justify-between">
-                      <span className="font-medium">{skill.name}</span>
-                      <span className="text-sm text-muted-foreground">{skill.level}%</span>
-                    </div>
-                    <Progress value={skill.level} className="mt-1 h-2" />
-                  </div>
-                ))}
-              </CardContent>
-            </Card>
-          ))}
         </div>
       </section>
 
