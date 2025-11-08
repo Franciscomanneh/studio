@@ -11,6 +11,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import Link from 'next/link';
 
 
 const posters = [
@@ -57,6 +58,7 @@ export default function PosterCatalogPage() {
     <div className="container py-12 md:py-24">
       <div className="text-center">
         <h1 className="font-headline text-4xl font-bold md:text-5xl">Poster Designs</h1>
+        <p className="mt-2 text-3xl font-semibold text-primary">D150</p>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
           A collection of our creative poster designs.
         </p>
@@ -85,6 +87,12 @@ export default function PosterCatalogPage() {
             </CardContent>
           </Card>
         ))}
+      </div>
+
+      <div className="mt-16 text-center">
+        <Button asChild size="lg">
+          <Link href="/contact">Free Consultation</Link>
+        </Button>
       </div>
 
       <section id="team" className="container py-12 md:py-24">
