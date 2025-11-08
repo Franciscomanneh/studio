@@ -81,20 +81,9 @@ export default function Home() {
     <div className="flex flex-col gap-16 md:gap-24">
       <section
         id="hero"
-        className="relative min-h-[70vh] py-24 md:py-32"
+        className="relative py-24 md:py-32"
       >
-        {heroBg && (
-            <Image
-              src={heroBg.imageUrl}
-              alt={heroBg.description}
-              data-ai-hint={heroBg.imageHint}
-              fill
-              className="object-cover object-center"
-              priority
-            />
-        )}
-        <div className="absolute inset-0 bg-background/70 backdrop-blur-sm"></div>
-        <div className="container relative grid grid-cols-1 items-center gap-12 md:grid-cols-2">
+        <div className="container grid grid-cols-1 items-center gap-12 md:grid-cols-2">
             <div className="flex flex-col items-center gap-6 text-center md:items-start md:text-left">
                 <p className="text-lg font-medium">Hi, I'm Victor Aremo</p>
                 <div className="relative h-20 w-full">
@@ -124,14 +113,14 @@ export default function Home() {
                 </Button>
                 </div>
             </div>
-            <div className="relative hidden items-center justify-center md:flex">
+            <div className="relative flex items-center justify-center">
               {profilePic && (
                 <Image
                   src={profilePic.imageUrl}
                   alt={profilePic.description}
                   data-ai-hint={profilePic.imageHint}
-                  width={400}
-                  height={500}
+                  width={500}
+                  height={600}
                   className="rounded-lg object-cover shadow-lg"
                 />
               )}
@@ -186,7 +175,7 @@ export default function Home() {
               A Lead UI Designer & Web Developer Based In UK
             </h2>
             <p className="text-lg text-muted-foreground">
-              I love Graphic design and Photography and have been working on my portfolio since 2016. I Can give your business a new Creative start right away! Contact me and we will discuss your projects!
+              I specialize in creating stunning websites, intuitive mobile apps, intelligent chatbots, and memorable branding.
             </p>
             <div className="grid grid-cols-1 gap-y-4 gap-x-8 border-t border-border pt-6 sm:grid-cols-2">
               <div>
@@ -243,32 +232,37 @@ export default function Home() {
             <h2 className="font-headline text-4xl font-bold">
               I'm a designer & developer with a passion for web design
             </h2>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              <Card className="bg-foreground text-background">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2">
+              <Card>
                 <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
                   <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-500 text-white">
-                    <Lightbulb className="h-6 w-6" />
-                  </div>
-                  <h3 className="font-headline text-xl font-semibold">Creative Design</h3>
-                  <Link href="#" className="flex items-center text-sm hover:underline">
-                    Explore More <ArrowRight className="ml-1 h-4 w-4" />
-                  </Link>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
-                   <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-500 text-white">
                     <Code className="h-6 w-6" />
                   </div>
-                  <h3 className="font-headline text-xl font-semibold">Web Design</h3>
+                  <h3 className="font-headline text-xl font-semibold">Web Development</h3>
                 </CardContent>
               </Card>
               <Card>
                 <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
-                   <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-500 text-white">
-                    <Layers className="h-6 w-6" />
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-500 text-white">
+                    <Smartphone className="h-6 w-6" />
                   </div>
-                  <h3 className="font-headline text-xl font-semibold">Brand Identity</h3>
+                  <h3 className="font-headline text-xl font-semibold">App Development</h3>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-500 text-white">
+                    <Bot className="h-6 w-6" />
+                  </div>
+                  <h3 className="font-headline text-xl font-semibold">ChatBot Building</h3>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-500 text-white">
+                    <Palette className="h-6 w-6" />
+                  </div>
+                  <h3 className="font-headline text-xl font-semibold">Branding Designer</h3>
                 </CardContent>
               </Card>
             </div>
