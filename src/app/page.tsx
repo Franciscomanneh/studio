@@ -206,7 +206,7 @@ export default function Home() {
           />
         )}
         <div className="relative">
-          <Badge>Full-Stack Developer & Designer</Badge>
+          <Badge className="px-4 py-1 text-base">Full-Stack Developer & Designer</Badge>
           <h1 className="mt-4 font-headline text-4xl font-bold md:text-6xl">
             Creating Digital Solutions with a Focus on{' '}
             <span className="text-primary">{animatedHeadlines[currentHeadline]}</span>
@@ -817,4 +817,5 @@ export default function Home() {
     
 
     
+
 
