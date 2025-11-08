@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -65,7 +66,7 @@ export default function AboutPage() {
   const youtubeThumbnail = PlaceHolderImages.find((img) => img.id === 'youtube-thumbnail');
 
   return (
-    <div className="container py-12 md:py-24">
+    <div className="container py-12 md:py-24 px-6 md:px-8">
       <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
         <div>
           {profilePic && (
