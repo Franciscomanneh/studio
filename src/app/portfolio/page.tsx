@@ -9,7 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { ArrowRight } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
-const categories = ['All', 'Web', 'App', 'Chatbots', 'Branding'];
+const categories = ['All', 'Web', 'App', 'Chatbots'];
 
 export default function PortfolioPage() {
   const allProjects = PORTFOLIO_PROJECTS;
@@ -63,7 +63,7 @@ export default function PortfolioPage() {
       </div>
 
       <Tabs defaultValue="All" className="mt-12 w-full">
-        <TabsList className="grid w-full grid-cols-1 sm:w-auto sm:grid-cols-5">
+        <TabsList className="grid w-full grid-cols-1 sm:w-auto sm:grid-cols-4">
           {categories.map((category) => (
             <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
           ))}

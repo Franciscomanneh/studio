@@ -153,7 +153,7 @@ export default function Home() {
   const heroBg = PlaceHolderImages.find((img) => img.id === 'hero-bg');
   const youtubeThumbnail = PlaceHolderImages.find((img) => img.id === 'youtube-thumbnail');
   
-  const categories = ['All', 'Web', 'App', 'Chatbots', 'Branding'];
+  const categories = ['All', 'Web', 'App', 'Chatbots'];
   const allProjects = PORTFOLIO_PROJECTS;
   const webProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'web');
   const appProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'app');
@@ -515,7 +515,7 @@ export default function Home() {
         </div>
 
         <Tabs defaultValue="All" className="mt-12 w-full">
-          <TabsList className="grid w-full grid-cols-1 sm:w-auto sm:grid-cols-5">
+          <TabsList className="grid w-full grid-cols-1 sm:w-auto sm:grid-cols-4">
             {categories.map((category) => (
               <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
             ))}
