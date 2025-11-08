@@ -25,7 +25,7 @@ export default function Footer() {
         </p>
         <div className="mb-8 flex justify-center gap-4">
           {socialLinks.map((social) => (
-            <Button key={social.label} variant="ghost" size="icon" asChild className="rounded-full bg-gray-700 text-white hover:bg-red-500">
+            <Button key={social.label} variant="ghost" size="icon" asChild className="rounded-full bg-gray-700 text-white hover:bg-primary">
               <Link href={social.href} aria-label={social.label}>
                 <social.icon className="h-5 w-5" />
               </Link>
@@ -34,10 +34,7 @@ export default function Footer() {
         </div>
         <div className="border-t border-gray-700 pt-8">
           <p className="text-sm">
-            © {new Date().getFullYear()} Biodata. All Rights Reserved | WordPress Theme by{' '}
-            <Link href="#" className="text-red-500 hover:underline">
-              W3Layouts.
-            </Link>
+            © {new Date().getFullYear()} Francisco M. All Rights Reserved.
           </p>
         </div>
       </div>
