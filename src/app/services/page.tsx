@@ -1,10 +1,11 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { SERVICES, HOW_I_WORK_STEPS, FAQS } from '@/lib/data';
+import { SERVICES, HOW_I_WORK_STEPS, FAQS, PORTFOLIO_PROJECTS } from '@/lib/data';
 import { Monitor, Smartphone, Bot, Palette, ArrowRight, Globe, Check, DollarSign, Calendar, Users, Rocket, Code, Clock, Star } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import Image from 'next/image';
 
 const serviceIcons: { [key: string]: React.ElementType } = {
   'Web Development': Monitor,
@@ -101,6 +102,12 @@ const reviews = [
   }
 ];
 
+const serviceImages: { [key: string]: string | undefined } = {
+  'Web Development': PORTFOLIO_PROJECTS.find(p => p.category === 'web')?.image.imageUrl,
+  'App Development': PORTFOLIO_PROJECTS.find(p => p.category === 'app')?.image.imageUrl,
+  'Chatbot Development': PORTFOLIO_PROJECTS.find(p => p.category === 'ai')?.image.imageUrl,
+  'Branding': 'https://picsum.photos/seed/branding/600/400', // Assuming no branding project in PORTFOLIO_PROJECTS
+};
 
 export default function ServicesPage() {
   return (
@@ -112,28 +119,31 @@ export default function ServicesPage() {
         </p>
       </div>
 
-      <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-2">
+      <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
         {SERVICES.map((service) => {
-          const Icon = serviceIcons[service.title] || Monitor;
+          const imageUrl = serviceImages[service.title];
           return (
-            <Card key={service.title} className="flex flex-col">
-              <CardHeader className="flex-row items-start gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <Icon className="h-6 w-6" />
+            <Card key={service.title} className="flex flex-col overflow-hidden">
+              {imageUrl && (
+                <div className="relative h-48 w-full">
+                  <Image
+                    src={imageUrl}
+                    alt={service.title}
+                    fill
+                    className="object-cover"
+                  />
                 </div>
-                <div>
-                  <CardTitle className="font-headline text-2xl">{service.title}</CardTitle>
-                  <CardDescription>{service.shortDescription}</CardDescription>
-                </div>
+              )}
+              <CardHeader className="text-center">
+                <CardTitle className="font-headline text-2xl">{service.title}</CardTitle>
+                <CardDescription>{service.shortDescription}</CardDescription>
               </CardHeader>
-              <CardContent className="flex-1">
+              <CardContent className="flex-1 text-center">
                 <p className="text-muted-foreground">{service.description}</p>
               </CardContent>
-              <CardFooter>
-                <Button asChild variant="outline">
-                  <Link href={service.link}>
-                    Learn More <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
+              <CardFooter className="justify-center">
+                <Button asChild size="lg">
+                  <Link href="/contact">Book Free Consultation</Link>
                 </Button>
               </CardFooter>
             </Card>
