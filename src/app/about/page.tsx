@@ -111,10 +111,10 @@ export default function AboutPage() {
 
           <div className="flex justify-center gap-4">
             <Button asChild size="lg">
-              <Link href="/contact">Hire me</Link>
+              <Link href="/contact">Free Consultation</Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="#">Download CV</Link>
+              <Link href="/portfolio">See My Work</Link>
             </Button>
           </div>
         </div>
