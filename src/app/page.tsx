@@ -2,7 +2,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { SERVICES, TEAM_MEMBERS, LOGOS, HOW_I_WORK_STEPS, BLOG_POSTS, PORTFOLIO_PROJECTS, FAQS } from '@/lib/data';
+import { SERVICES, TEAM_MEMBERS, LOGOS, HOW_I_WORK_STEPS, BLOG_POSTS, PORTFOLIO_PROJECTS, FAQS, BRANDING_DEALS } from '@/lib/data';
 import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse, LifeBuoy, Smile, Banknote, Zap, Rocket, Palette, TrendingUp, ShieldCheck, Youtube, Facebook, Twitter, Layers, Users, Clock, Star, Filter, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -465,6 +465,47 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="branding-deals" className="container text-center">
+        <div className="text-center">
+          <h2 className="font-headline text-4xl font-bold">Branding Deals</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            Special offers on branding packages to give your business a creative boost.
+          </p>
+        </div>
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+          {BRANDING_DEALS.slice(0, 3).map((deal) => (
+            <Card key={deal.title} className="group flex flex-col overflow-hidden text-center">
+              <CardHeader className="p-0 relative">
+                  <Image
+                    src={deal.image.imageUrl}
+                    alt={deal.image.description}
+                    data-ai-hint={deal.image.imageHint}
+                    width={600}
+                    height={400}
+                    className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              </CardHeader>
+              <CardContent className="relative z-10 flex-1 p-6 text-left -mt-16 text-white">
+                  <h3 className="font-headline text-xl font-bold">{deal.title}</h3>
+                  <p className="text-sm opacity-90">{deal.description}</p>
+              </CardContent>
+              <CardFooter className="flex justify-between items-center bg-card p-6">
+                <p className="font-bold text-lg text-primary">{deal.price}</p>
+                <Button asChild variant="outline">
+                  <Link href="/branding">View Deal</Link>
+                </Button>
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
+        <div className="mt-12 text-center">
+          <Button asChild size="lg">
+            <Link href="/branding">Explore Branding Deals</Link>
+          </Button>
+        </div>
+      </section>
+
       <section id="portfolio" className="container text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">My Portfolio</h2>
@@ -708,5 +749,7 @@ export default function Home() {
     </div>
   );
 }
+
+    
 
     
