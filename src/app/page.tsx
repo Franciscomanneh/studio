@@ -332,28 +332,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="worked-with" className="container">
-        <div className="text-center">
-          <h2 className="font-headline text-4xl font-bold">
-            People I've worked with
-          </h2>
-        </div>
-        <div className="mt-12 grid grid-cols-2 gap-8 md:grid-cols-4">
-          {LOGOS.slice(0, 4).map((logo, index) => (
-            <div key={index} className="flex items-center justify-center rounded-lg bg-card p-4 shadow-sm">
-              <Image
-                src={`https://picsum.photos/seed/${index+1}/200/100`}
-                alt={logo.alt}
-                width={150}
-                height={75}
-                className="object-contain"
-                data-ai-hint="logo"
-              />
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section id="team" className="container">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">
@@ -385,6 +363,28 @@ export default function Home() {
         </div>
       </section>
       
+      <section id="worked-with" className="container">
+        <div className="text-center">
+          <h2 className="font-headline text-4xl font-bold">
+            People I've worked with
+          </h2>
+        </div>
+        <div className="mt-12 grid grid-cols-2 gap-8 md:grid-cols-4">
+          {LOGOS.slice(0, 4).map((logo, index) => (
+            <div key={index} className="flex items-center justify-center rounded-lg bg-card p-4 shadow-sm">
+              <Image
+                src={`https://picsum.photos/seed/${index+1}/200/100`}
+                alt={logo.alt}
+                width={150}
+                height={75}
+                className="object-contain"
+                data-ai-hint="logo"
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+
        <section id="stats" className="bg-teal-600 py-12 text-white">
         <div className="container">
           <div className="grid grid-cols-1 gap-8 text-center md:grid-cols-3">
