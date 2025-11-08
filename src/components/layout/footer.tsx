@@ -3,6 +3,7 @@ import { Github, Linkedin, Twitter, Dribbble, Instagram, Facebook } from 'lucide
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import Logo from '@/components/logo';
+import { NAV_LINKS } from '@/lib/data';
 
 
 export default function Footer() {
@@ -14,25 +15,53 @@ export default function Footer() {
     { icon: Instagram, href: '#', label: 'Instagram' },
   ];
 
+  const quickLinks = NAV_LINKS.filter(link => link.href && !link.subLinks);
+
   return (
     <footer className="bg-gray-900 text-gray-400">
-      <div className="container py-12 text-center">
-        <div className="mb-8 flex justify-center">
-          <Logo />
+      <div className="container py-12">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
+          <div className="md:col-span-1">
+            <Logo />
+            <p className="mt-4 text-sm">
+             I build beautiful, functional, and scalable solutions for web, mobile, and AI.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-semibold text-white">Quick Links</h3>
+            <ul className="mt-4 space-y-2">
+              {quickLinks.map(link => (
+                <li key={link.label}>
+                  <Link href={link.href!} className="text-sm hover:text-white">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+           <div>
+            <h3 className="font-semibold text-white">Services</h3>
+            <ul className="mt-4 space-y-2">
+                <li><Link href="/services" className="text-sm hover:text-white">Web Development</Link></li>
+                <li><Link href="/services" className="text-sm hover:text-white">App Development</Link></li>
+                <li><Link href="/services" className="text-sm hover:text-white">Chatbot & AI</Link></li>
+                <li><Link href="/branding" className="text-sm hover:text-white">Branding</Link></li>
+            </ul>
+          </div>
+           <div>
+            <h3 className="font-semibold text-white">Follow Me</h3>
+             <div className="mt-4 flex gap-4">
+              {socialLinks.map((social) => (
+                <Button key={social.label} variant="ghost" size="icon" asChild className="rounded-full bg-gray-700 text-white hover:bg-primary">
+                  <Link href={social.href} aria-label={social.label}>
+                    <social.icon className="h-5 w-5" />
+                  </Link>
+                </Button>
+              ))}
+            </div>
+          </div>
         </div>
-        <p className="mx-auto mb-8 max-w-2xl">
-          Itaque earum rerum hic tenetur asaltaque earum rerum hic tenetur asap iente delectus ac elit in coeiciendis maiores.
-        </p>
-        <div className="mb-8 flex justify-center gap-4">
-          {socialLinks.map((social) => (
-            <Button key={social.label} variant="ghost" size="icon" asChild className="rounded-full bg-gray-700 text-white hover:bg-primary">
-              <Link href={social.href} aria-label={social.label}>
-                <social.icon className="h-5 w-5" />
-              </Link>
-            </Button>
-          ))}
-        </div>
-        <div className="border-t border-gray-700 pt-8">
+        <div className="mt-8 border-t border-gray-700 pt-8 text-center">
           <p className="text-sm">
             © {new Date().getFullYear()} Francisco M. All Rights Reserved.
           </p>
