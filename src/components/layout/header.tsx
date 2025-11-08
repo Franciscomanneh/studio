@@ -52,8 +52,8 @@ export default function Header() {
               return (
                 <AccordionItem key={link.label} value={link.label}>
                   <AccordionTrigger className={cn(
-                    'text-lg font-medium transition-colors hover:no-underline',
-                     pathname.startsWith(link.href || '#') ? 'text-primary' : 'text-muted-foreground hover:text-primary',
+                    'text-lg font-bold transition-colors hover:no-underline',
+                     pathname.startsWith(link.href || '#') ? 'text-primary' : 'text-muted-foreground hover:text-accent-foreground',
                   )}>
                     {link.label}
                   </AccordionTrigger>
@@ -65,7 +65,7 @@ export default function Header() {
                           href={subLink.href}
                           onClick={handleLinkClick}
                           className={cn(
-                            'text-lg font-medium text-muted-foreground transition-colors hover:text-primary',
+                            'text-lg font-bold text-muted-foreground transition-colors hover:text-accent-foreground',
                              pathname === subLink.href && 'text-primary'
                           )}
                         >
@@ -83,7 +83,7 @@ export default function Header() {
                   href={link.href!}
                   onClick={handleLinkClick}
                   className={cn(
-                    'flex items-center text-lg font-medium transition-colors hover:text-primary py-4',
+                    'flex items-center text-lg font-bold transition-colors hover:text-accent-foreground py-4',
                     pathname === link.href ? 'text-primary' : 'text-muted-foreground'
                   )}
                 >
@@ -104,7 +104,7 @@ export default function Header() {
               <Button
                 variant="ghost"
                 className={cn(
-                  'text-sm font-medium transition-colors hover:text-primary focus-visible:ring-0',
+                  'text-sm font-bold transition-colors hover:text-accent-foreground focus-visible:ring-0',
                   pathname.startsWith(link.href || '#') ? 'text-primary' : 'text-muted-foreground'
                 )}
               >
@@ -128,7 +128,7 @@ export default function Header() {
           key={link.href}
           href={link.href!}
           className={cn(
-            'text-sm font-medium transition-colors hover:text-primary',
+            'text-sm font-bold transition-colors hover:text-accent-foreground',
             pathname === link.href ? 'text-primary' : 'text-muted-foreground'
           )}
         >
