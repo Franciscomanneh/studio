@@ -1,56 +1,69 @@
 import Image from 'next/image';
-import { Badge } from '@/components/ui/badge';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { SKILLS } from '@/lib/data';
+import { Dribbble, Linkedin, Facebook, Twitter } from 'lucide-react';
 
 export default function AboutPage() {
   const profilePic = PlaceHolderImages.find((img) => img.id === 'profile-pic');
 
   return (
     <div className="container py-12 md:py-24">
-      <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-3">
-        <div className="flex flex-col items-center gap-4 md:col-span-1">
+      <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
+        <div>
           {profilePic && (
             <Image
               src={profilePic.imageUrl}
               alt={profilePic.description}
               data-ai-hint={profilePic.imageHint}
-              width={250}
-              height={250}
-              className="rounded-full object-cover shadow-lg"
+              width={500}
+              height={600}
+              className="rounded-lg object-cover shadow-lg"
             />
           )}
-          <div className="text-center">
-            <h1 className="font-headline text-3xl font-bold">Francisco M.</h1>
-            <p className="text-primary">Full-Stack Developer</p>
-          </div>
         </div>
+        <div className="space-y-6">
+          <p className="font-medium uppercase text-muted-foreground">My Biography</p>
+          <h1 className="font-headline text-4xl font-bold md:text-5xl">
+            A Lead UI Designer & Web Developer Based In UK
+          </h1>
+          <p className="text-lg text-muted-foreground">
+            I love Graphic design and Photography and have been working on my
+            portfolio since 2016. I can give your business a new Creative start right
+            away! Contact me and we will discuss your projects!
+          </p>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div><span className="font-semibold">Name:</span> John Watson</div>
+            <div><span className="font-semibold">From:</span> London, UK</div>
+            <div><span className="font-semibold">Email:</span> example@mail.com</div>
+            <div><span className="font-semibold">Phone:</span> +21 234 567 8901</div>
+          </div>
 
-        <div className="space-y-8 md:col-span-2">
-          <div>
-            <h2 className="font-headline text-3xl font-semibold">About Me</h2>
-            <div className="mt-4 space-y-4 text-lg text-muted-foreground">
-              <p>
-                I am a passionate and results-oriented developer with a knack for turning complex ideas into elegant, user-centric digital solutions. With a background in both front-end and back-end technologies, I thrive on building seamless experiences from concept to deployment.
-              </p>
-              <p>
-                My journey in tech began with a fascination for how things work, which quickly evolved into a career dedicated to building meaningful applications. Whether it&apos;s a dynamic website, a smart chatbot, or a full-fledged mobile app, I am committed to writing clean, efficient, and scalable code.
-              </p>
-              <p>
-                When I&apos;m not coding, I enjoy exploring the latest technology trends, contributing to open-source projects, and mentoring aspiring developers.
-              </p>
+          <div className="flex items-center gap-4">
+            <span className="font-semibold">Follow me on</span>
+            <div className="flex gap-2">
+              <Button variant="outline" size="icon" asChild>
+                <Link href="#"><Dribbble /></Link>
+              </Button>
+              <Button variant="outline" size="icon" asChild>
+                <Link href="#"><Linkedin /></Link>
+              </Button>
+              <Button variant="outline" size="icon" asChild>
+                <Link href="#"><Facebook /></Link>
+              </Button>
+              <Button variant="outline" size="icon" asChild>
+                <Link href="#"><Twitter /></Link>
+              </Button>
             </div>
           </div>
 
-          <div>
-            <h2 className="font-headline text-3xl font-semibold">My Skills</h2>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {SKILLS.map((skill) => (
-                <Badge key={skill} variant="secondary" className="px-3 py-1 text-sm">
-                  {skill}
-                </Badge>
-              ))}
-            </div>
+          <div className="flex gap-4">
+            <Button asChild size="lg">
+              <Link href="/contact">Hire me</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link href="#">Download CV</Link>
+            </Button>
           </div>
         </div>
       </div>
