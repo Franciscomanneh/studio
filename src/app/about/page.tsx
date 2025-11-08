@@ -2,8 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Dribbble, Linkedin, Facebook, Twitter, Code } from 'lucide-react';
-import { TECHNICAL_SKILLS } from '@/lib/data';
+import { Dribbble, Linkedin, Facebook, Twitter, Code, Briefcase, Star } from 'lucide-react';
+import { TECHNICAL_SKILLS, TECH_STACK, MILESTONES } from '@/lib/data';
 import {
   Card,
   CardContent,
@@ -103,6 +103,74 @@ export default function AboutPage() {
               </CardContent>
             </Card>
           ))}
+        </div>
+      </section>
+
+      <section id="tech-stack" className="container pb-12 md:pb-24">
+        <div className="text-center">
+          <h2 className="font-headline text-4xl font-bold">Tech Stack</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            The technologies and tools I use to build modern digital solutions.
+          </p>
+        </div>
+        <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-6">
+          {TECH_STACK.map((tech) => (
+            <Card key={tech.name} className="flex flex-col items-center justify-center p-6 text-center">
+              <Image src={tech.logo} alt={`${tech.name} logo`} width={40} height={40} className="h-10 w-10 object-contain" />
+              <p className="mt-2 text-sm font-medium">{tech.name}</p>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <section id="journey" className="container pb-12 md:pb-24">
+        <div className="text-center">
+          <h2 className="font-headline text-4xl font-bold">Journey &amp; Milestones</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            My professional journey and educational background that shaped my expertise.
+          </p>
+        </div>
+        <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-2">
+          <div>
+            <h3 className="mb-8 flex items-center gap-2 font-headline text-2xl font-semibold">
+              <Briefcase className="h-6 w-6" />
+              Experience
+            </h3>
+            <div className="relative space-y-12 border-l-2 border-primary/20">
+              <div className="absolute left-[-2px] top-0 h-full w-0.5 bg-primary"></div>
+              {MILESTONES.experience.map((item, index) => (
+                <div key={index} className="relative pl-8">
+                  <div className="absolute -left-[9px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary">
+                     <div className="h-2 w-2 rounded-full bg-primary-foreground"></div>
+                  </div>
+                  <p className="text-sm font-semibold text-primary">{item.date}</p>
+                  <h4 className="font-headline text-xl font-bold">{item.title}</h4>
+                  <p className="font-medium text-muted-foreground">{item.company}</p>
+                  <p className="mt-2 text-sm text-muted-foreground">{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+           <div>
+            <h3 className="mb-8 flex items-center gap-2 font-headline text-2xl font-semibold">
+              <Star className="h-6 w-6" />
+              Education
+            </h3>
+            <div className="relative space-y-12 border-l-2 border-primary/20">
+               <div className="absolute left-[-2px] top-0 h-full w-0.5 bg-primary"></div>
+              {MILESTONES.education.map((item, index) => (
+                <div key={index} className="relative pl-8">
+                  <div className="absolute -left-[9px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary">
+                    <div className="h-2 w-2 rounded-full bg-primary-foreground"></div>
+                  </div>
+                  <p className="text-sm font-semibold text-primary">{item.date}</p>
+                  <h4 className="font-headline text-xl font-bold">{item.title}</h4>
+                  <p className="font-medium text-muted-foreground">{item.company}</p>
+                  <p className="mt-2 text-sm text-muted-foreground">{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </div>
