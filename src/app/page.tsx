@@ -143,8 +143,8 @@ export default function Home() {
         id="hero"
         className="container relative py-24 md:py-32"
       >
-        <div className="grid grid-cols-1 items-center gap-12 text-center md:grid-cols-2">
-            <div className="flex flex-col items-center gap-6 md:items-start md:text-left">
+        <div className="grid grid-cols-1 items-center gap-12 text-center">
+            <div className="flex flex-col items-center gap-6 md:items-center md:text-center">
                 <p className="text-lg font-medium">Hi, I'm Victor Aremo</p>
                 <div className="relative h-20 w-full">
                   {animatedHeadlines.map((text, index) => (
@@ -403,6 +403,11 @@ export default function Home() {
               </Card>
             );
           })}
+        </div>
+        <div className="mt-12 text-center">
+          <Button asChild size="lg">
+            <Link href="/contact">Free Consultation</Link>
+          </Button>
         </div>
       </section>
 
