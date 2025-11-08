@@ -38,7 +38,7 @@ export default function BrandingPage() {
     }
 
   return (
-    <div className="container py-12 md:py-24">
+    <div className="container py-12 md:py-24 text-center">
       <div className="relative mb-12 overflow-hidden rounded-lg bg-gradient-to-r from-blue-500 to-purple-600 p-8 text-white shadow-lg md:p-12">
         <div className="absolute inset-0 bg-black/30"></div>
         <div className="relative z-10 text-center">

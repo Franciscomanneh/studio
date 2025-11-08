@@ -167,7 +167,7 @@ export default function Home() {
               />
             )}
           </div>
-          <div className="space-y-6">
+          <div className="space-y-6 text-center md:text-left">
             <p className="font-medium uppercase text-muted-foreground">My Biography</p>
             <h1 className="font-headline text-4xl font-bold md:text-5xl">
               A Lead UI Designer & Web Developer Based In UK
@@ -184,7 +184,7 @@ export default function Home() {
               <div><span className="font-semibold">Phone:</span> +21 234 567 8901</div>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center justify-center gap-4 md:justify-start">
               <span className="font-semibold">Follow me on</span>
               <div className="flex gap-2">
                 <Button variant="outline" size="icon" asChild>
@@ -202,7 +202,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="flex gap-4">
+            <div className="flex justify-center gap-4 md:justify-start">
               <Button asChild size="lg">
                 <Link href="/contact">Hire me</Link>
               </Button>
@@ -290,10 +290,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="vision-mission" className="container">
+      <section id="vision-mission" className="container text-center">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           <div className="rounded-lg bg-gradient-to-br from-orange-400 to-orange-500 p-8 text-primary-foreground shadow-lg">
-            <div className="flex items-start gap-4">
+            <div className="flex flex-col items-center gap-4 md:flex-row md:items-start md:text-left">
               <Lightbulb className="h-8 w-8 shrink-0" />
               <div>
                 <h3 className="mb-2 font-headline text-2xl font-bold">Our Vision</h3>
@@ -304,7 +304,7 @@ export default function Home() {
             </div>
           </div>
           <div className="rounded-lg bg-gradient-to-br from-orange-400 to-orange-500 p-8 text-primary-foreground shadow-lg">
-            <div className="flex items-start gap-4">
+            <div className="flex flex-col items-center gap-4 md:flex-row md:items-start md:text-left">
               <Briefcase className="h-8 w-8 shrink-0" />
               <div>
                 <h3 className="mb-2 font-headline text-2xl font-bold">Our Mission</h3>
@@ -317,7 +317,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="expertise" className="container">
+      <section id="expertise" className="container text-center">
         <div className="text-center">
           
           <h2 className="font-headline text-4xl font-bold">My Expertise Area</h2>
@@ -335,9 +335,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="services-highlight" className="container">
+      <section id="services-highlight" className="container text-center">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
-          <div className="flex flex-col items-center justify-center text-center md:items-start md:text-left">
+          <div className="flex flex-col items-center justify-center text-center">
             <p className="font-headline text-8xl font-bold">8</p>
             <p className="text-lg font-semibold">Years Of</p>
             <p className="text-lg font-semibold">Experience</p>
@@ -370,7 +370,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="team" className="container">
+      <section id="team" className="container text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">
             Meet the <span className="text-primary">Team</span>
@@ -401,7 +401,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="how-i-work" className="container">
+      <section id="how-i-work" className="container text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">How I Work</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -441,7 +441,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="portfolio" className="container">
+      <section id="portfolio" className="container text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">My Portfolio</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -473,7 +473,7 @@ export default function Home() {
                     </Link>
                     {project.featured && <Badge className="absolute top-4 right-4">Featured</Badge>}
                 </CardHeader>
-                <CardContent className="flex-1 p-6">
+                <CardContent className="flex-1 p-6 text-left">
                     <h3 className="font-headline text-xl font-bold">{project.title}</h3>
                     <p className="mt-2 text-muted-foreground">{project.description}</p>
                     <div className="mt-4 flex flex-wrap gap-2">
@@ -493,7 +493,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="branding" className="container">
+      <section id="branding" className="container text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">Branding</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -520,9 +520,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="why-choose-us" className="container py-12 md:py-24">
+      <section id="why-choose-us" className="container py-12 md:py-24 text-center">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
-          <div className="space-y-6">
+          <div className="space-y-6 md:text-left">
             <h2 className="font-headline text-4xl font-bold">Why Choose Me?</h2>
             <p className="text-lg text-muted-foreground">
               I provide more than just a service; I deliver value that helps your business thrive. My plans are packed with features to ensure your success from day one.
@@ -531,7 +531,7 @@ export default function Home() {
               {features.map((feature, index) => {
                 const Icon = feature.icon;
                 return (
-                  <li key={index} className="flex items-center gap-3">
+                  <li key={index} className="flex items-center justify-center gap-3 md:justify-start">
                     <div className="flex h-8 w-8 items-center justify-center rounded-full bg-green-100 text-green-600">
                       <Icon className="h-5 w-5" />
                     </div>
@@ -559,7 +559,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="faq" className="container py-12 md:py-24">
+      <section id="faq" className="container py-12 md:py-24 text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">Frequently Asked Questions</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -571,7 +571,7 @@ export default function Home() {
             {FAQS.map((faq, index) => (
               <AccordionItem key={index} value={`item-${index}`}>
                 <AccordionTrigger className="text-lg font-semibold">{faq.question}</AccordionTrigger>
-                <AccordionContent className="text-base text-muted-foreground">
+                <AccordionContent className="text-base text-muted-foreground text-left">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>
@@ -580,7 +580,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="people-worked-with" className="container py-12 md:py-24">
+      <section id="people-worked-with" className="container py-12 md:py-24 text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">People I've Worked With</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -618,7 +618,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="youtube-channel" className="container pb-12 md:pb-24">
+      <section id="youtube-channel" className="container pb-12 md:pb-24 text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">
             Check out my <span className="text-red-600">YouTube</span> Channel

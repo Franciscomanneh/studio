@@ -23,7 +23,7 @@ export default function PortfolioPage() {
   }
 
   return (
-    <div className="container py-12 md:py-24">
+    <div className="container py-12 md:py-24 text-center">
       <div className="text-center">
         <h1 className="font-headline text-4xl font-bold md:text-5xl">My Portfolio</h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -55,7 +55,7 @@ export default function PortfolioPage() {
                         </Link>
                         {project.featured && <Badge className="absolute top-4 right-4">Featured</Badge>}
                     </CardHeader>
-                    <CardContent className="flex-1 p-6">
+                    <CardContent className="flex-1 p-6 text-left">
                         <h3 className="font-headline text-xl font-bold">{project.title}</h3>
                         <p className="mt-2 text-muted-foreground">{project.description}</p>
                         <div className="mt-4 flex flex-wrap gap-2">

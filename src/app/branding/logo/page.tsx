@@ -97,7 +97,7 @@ export default function LogoCatalogPage() {
         </Button>
       </div>
 
-      <section id="team" className="py-12 md:py-24">
+      <section id="team" className="py-12 md:py-24 text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">
             Meet the <span className="text-primary">Team</span>
@@ -128,7 +128,7 @@ export default function LogoCatalogPage() {
         </div>
       </section>
 
-      <section id="how-i-work" className="py-12 md:py-24">
+      <section id="how-i-work" className="py-12 md:py-24 text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">How I Work</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -163,7 +163,7 @@ export default function LogoCatalogPage() {
         </div>
       </section>
       
-      <section id="faq" className="py-12 md:py-24">
+      <section id="faq" className="py-12 md:py-24 text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">Frequently Asked Questions</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -175,7 +175,7 @@ export default function LogoCatalogPage() {
             {FAQS.map((faq, index) => (
               <AccordionItem key={index} value={`item-${index}`}>
                 <AccordionTrigger className="text-lg font-semibold">{faq.question}</AccordionTrigger>
-                <AccordionContent className="text-base text-muted-foreground">
+                <AccordionContent className="text-base text-muted-foreground text-left">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>
@@ -184,7 +184,7 @@ export default function LogoCatalogPage() {
         </div>
       </section>
 
-      <section id="client-reviews" className="py-12 md:py-24">
+      <section id="client-reviews" className="py-12 md:py-24 text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">What My Clients Say</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -194,7 +194,7 @@ export default function LogoCatalogPage() {
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
           {reviews.map((review, index) => (
             <Card key={index} className="flex flex-col">
-              <CardContent className="flex-1 p-6">
+              <CardContent className="flex-1 p-6 text-left">
                 <div className="flex items-center gap-4">
                   <Avatar>
                     <AvatarImage src={review.avatar} alt={review.name} />

@@ -135,7 +135,7 @@ export default function ServicesPage() {
                   />
                 </div>
               )}
-              <CardHeader>
+              <CardHeader className="text-center">
                 <CardTitle className="font-headline text-2xl">{service.title}</CardTitle>
                 <CardDescription>{service.shortDescription}</CardDescription>
               </CardHeader>
@@ -152,7 +152,7 @@ export default function ServicesPage() {
         })}
       </div>
 
-      <section id="what-i-can-build" className="py-12 md:py-24">
+      <section id="what-i-can-build" className="py-12 md:py-24 text-center">
         <div className="text-center">
             <h2 className="font-headline text-4xl font-bold">What I Can Build For You</h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -164,7 +164,7 @@ export default function ServicesPage() {
             {detailedServices.map((service, index) => {
                 const Icon = service.icon;
                 return (
-                <Card key={index} className="flex flex-col">
+                <Card key={index} className="flex flex-col text-left">
                     <CardHeader className="flex-row items-start gap-4">
                         <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-primary/10 text-primary">
                             <Icon className="h-8 w-8" />
@@ -212,7 +212,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section id="how-i-work" className="py-12 md:py-24">
+      <section id="how-i-work" className="py-12 md:py-24 text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">How I Work</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -247,7 +247,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section id="faq" className="py-12 md:py-24">
+      <section id="faq" className="py-12 md:py-24 text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">Frequently Asked Questions</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -259,7 +259,7 @@ export default function ServicesPage() {
             {FAQS.map((faq, index) => (
               <AccordionItem key={index} value={`item-${index}`}>
                 <AccordionTrigger className="text-lg font-semibold">{faq.question}</AccordionTrigger>
-                <AccordionContent className="text-base text-muted-foreground">
+                <AccordionContent className="text-base text-muted-foreground text-left">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>
@@ -268,7 +268,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section id="client-reviews" className="py-12 md:py-24">
+      <section id="client-reviews" className="py-12 md:py-24 text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">What My Clients Say</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -278,7 +278,7 @@ export default function ServicesPage() {
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
           {reviews.map((review, index) => (
             <Card key={index} className="flex flex-col">
-              <CardContent className="flex-1 p-6">
+              <CardContent className="flex-1 p-6 text-left">
                 <div className="flex items-center gap-4">
                   <Avatar>
                     <AvatarImage src={review.avatar} alt={review.name} />

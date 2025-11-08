@@ -3,7 +3,7 @@ import ContactForm from './contact-form';
 
 export default function ContactPage() {
   return (
-    <div className="container py-12 md:py-24">
+    <div className="container py-12 md:py-24 text-center">
       <div className="text-center">
         <h1 className="font-headline text-4xl font-bold md:text-5xl">Contact Me</h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -12,10 +12,10 @@ export default function ContactPage() {
       </div>
 
       <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-2">
-        <div className="space-y-8">
+        <div className="space-y-8 text-center md:text-left">
           <h2 className="font-headline text-3xl font-semibold">Get in Touch</h2>
           <div className="space-y-4">
-            <div className="flex items-start gap-4">
+            <div className="flex flex-col items-center gap-4 md:flex-row md:items-start">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Mail className="h-5 w-5" />
               </div>
@@ -26,7 +26,7 @@ export default function ContactPage() {
                 </a>
               </div>
             </div>
-            <div className="flex items-start gap-4">
+            <div className="flex flex-col items-center gap-4 md:flex-row md:items-start">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Phone className="h-5 w-5" />
               </div>
@@ -37,7 +37,7 @@ export default function ContactPage() {
                 </a>
               </div>
             </div>
-            <div className="flex items-start gap-4">
+            <div className="flex flex-col items-center gap-4 md:flex-row md:items-start">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <MapPin className="h-5 w-5" />
               </div>
@@ -49,7 +49,7 @@ export default function ContactPage() {
           </div>
         </div>
         
-        <div>
+        <div className="text-left">
           <ContactForm />
         </div>
       </div>

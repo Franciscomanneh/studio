@@ -80,7 +80,7 @@ export default function AboutPage() {
             />
           )}
         </div>
-        <div className="space-y-6">
+        <div className="space-y-6 text-center md:text-left">
           <p className="font-medium uppercase text-muted-foreground">My Biography</p>
           <h1 className="font-headline text-4xl font-bold md:text-5xl">
             A Lead UI Designer & Web Developer Based In UK
@@ -97,7 +97,7 @@ export default function AboutPage() {
             <div><span className="font-semibold">Phone:</span> +21 234 567 8901</div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center justify-center gap-4 md:justify-start">
             <span className="font-semibold">Follow me on</span>
             <div className="flex gap-2">
               <Button variant="outline" size="icon" asChild>
@@ -115,7 +115,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="flex gap-4">
+          <div className="flex justify-center gap-4 md:justify-start">
             <Button asChild size="lg">
               <Link href="/contact">Hire me</Link>
             </Button>
@@ -125,7 +125,7 @@ export default function AboutPage() {
           </div>
         </div>
       </div>
-      <section id="technical-skills" className="py-12 md:py-24">
+      <section id="technical-skills" className="py-12 md:py-24 text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">Technical Skills</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -140,7 +140,7 @@ export default function AboutPage() {
                   <Code className="h-6 w-6" /> {category.title}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="space-y-4 text-left">
                 {category.skills.map((skill) => (
                   <div key={skill.name}>
                     <div className="flex justify-between">
@@ -156,7 +156,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="tech-stack" className="pb-12 md:pb-24">
+      <section id="tech-stack" className="pb-12 md:pb-24 text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">Tech Stack</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -173,7 +173,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="journey" className="pb-12 md:pb-24">
+      <section id="journey" className="pb-12 md:pb-24 text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">Journey &amp; Milestones</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -181,7 +181,7 @@ export default function AboutPage() {
           </p>
         </div>
         <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-2">
-          <div>
+          <div className="text-left">
             <h3 className="mb-8 flex items-center gap-2 font-headline text-2xl font-semibold">
               <Briefcase className="h-6 w-6" />
               Experience
@@ -201,7 +201,7 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
-           <div>
+           <div className="text-left">
             <h3 className="mb-8 flex items-center gap-2 font-headline text-2xl font-semibold">
               <Star className="h-6 w-6" />
               Education
@@ -237,7 +237,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="team" className="py-12 md:py-24">
+      <section id="team" className="py-12 md:py-24 text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">
             Meet the <span className="text-primary">Team</span>
@@ -268,7 +268,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="faq" className="py-12 md:py-24">
+      <section id="faq" className="py-12 md:py-24 text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">Frequently Asked Questions</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -280,7 +280,7 @@ export default function AboutPage() {
             {FAQS.map((faq, index) => (
               <AccordionItem key={index} value={`item-${index}`}>
                 <AccordionTrigger className="text-lg font-semibold">{faq.question}</AccordionTrigger>
-                <AccordionContent className="text-base text-muted-foreground">
+                <AccordionContent className="text-base text-muted-foreground text-left">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>
@@ -289,7 +289,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="people-worked-with" className="py-12 md:py-24">
+      <section id="people-worked-with" className="py-12 md:py-24 text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">People I've Worked With</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -327,7 +327,7 @@ export default function AboutPage() {
         </div>
       </section>
       
-      <section id="client-reviews" className="py-12 md:py-24">
+      <section id="client-reviews" className="py-12 md:py-24 text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">What My Clients Say</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -337,7 +337,7 @@ export default function AboutPage() {
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
           {reviews.map((review, index) => (
             <Card key={index} className="flex flex-col">
-              <CardContent className="flex-1 p-6">
+              <CardContent className="flex-1 p-6 text-left">
                 <div className="flex items-center gap-4">
                   <Avatar>
                     <AvatarImage src={review.avatar} alt={review.name} />
