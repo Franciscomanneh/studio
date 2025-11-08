@@ -733,39 +733,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="youtube-channel" className="container pb-12 md:pb-24 text-center">
-        <div className="text-center">
-          <h2 className="font-headline text-4xl font-bold">
-            Check out my <span className="text-red-600">YouTube</span> Channel
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-            Tutorials, tips, and insights on web development, design, and AI.
-          </p>
-        </div>
-        <div className="mt-12">
-          {youtubeThumbnail && (
-            <Link href="#" target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-lg shadow-lg">
-              <Image
-                src={youtubeThumbnail.imageUrl}
-                alt={youtubeThumbnail.description}
-                data-ai-hint={youtubeThumbnail.imageHint}
-                width={1280}
-                height={720}
-                className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
-              />
-            </Link>
-          )}
-        </div>
-        <div className="mt-8 text-center">
-          <Button asChild size="lg" className="bg-red-600 text-white hover:bg-red-700">
-            <Link href="#" target="_blank" rel="noopener noreferrer">
-              <Youtube className="mr-2 h-5 w-5" />
-              Subscribe Now
-            </Link>
-          </Button>
-        </div>
-      </section>
-        
       <section id="newsletter" className="container bg-primary/5 py-16 text-center">
         <div className="container">
           <h2 className="font-headline text-4xl font-bold">From My Blog</h2>
@@ -815,6 +782,39 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="youtube-channel" className="container pb-12 md:pb-24 text-center">
+        <div className="text-center">
+          <h2 className="font-headline text-4xl font-bold">
+            Check out my <span className="text-red-600">YouTube</span> Channel
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            Tutorials, tips, and insights on web development, design, and AI.
+          </p>
+        </div>
+        <div className="mt-12">
+          {youtubeThumbnail && (
+            <Link href="#" target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-lg shadow-lg">
+              <Image
+                src={youtubeThumbnail.imageUrl}
+                alt={youtubeThumbnail.description}
+                data-ai-hint={youtubeThumbnail.imageHint}
+                width={1280}
+                height={720}
+                className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+            </Link>
+          )}
+        </div>
+        <div className="mt-8 text-center">
+          <Button asChild size="lg" className="bg-red-600 text-white hover:bg-red-700">
+            <Link href="#" target="_blank" rel="noopener noreferrer">
+              <Youtube className="mr-2 h-5 w-5" />
+              Subscribe Now
+            </Link>
+          </Button>
+        </div>
+      </section>
+
     </div>
   );
 }
@@ -822,6 +822,7 @@ export default function Home() {
     
 
     
+
 
 
 
