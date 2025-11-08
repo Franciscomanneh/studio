@@ -16,6 +16,13 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { Input } from '@/components/ui/input';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
 
 
 const serviceIcons: { [key: string]: React.ElementType } = {
@@ -545,6 +552,44 @@ export default function Home() {
               </AccordionItem>
             ))}
           </Accordion>
+        </div>
+      </section>
+
+      <section id="people-worked-with" className="container py-12 md:py-24">
+        <div className="text-center">
+          <h2 className="font-headline text-4xl font-bold">People I've Worked With</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            I've had the pleasure of collaborating with a diverse range of clients and companies.
+          </p>
+        </div>
+        <div className="relative mt-12">
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full"
+          >
+            <CarouselContent>
+              {LOGOS.map((logo, index) => (
+                <CarouselItem key={index} className="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/6">
+                  <div className="p-1">
+                    <div className="flex aspect-square items-center justify-center rounded-lg bg-card p-4 shadow-sm">
+                      <Image
+                        src={logo.src}
+                        alt={logo.alt}
+                        width={150}
+                        height={150}
+                        className="object-contain"
+                      />
+                    </div>
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious />
+            <CarouselNext />
+          </Carousel>
         </div>
       </section>
 
