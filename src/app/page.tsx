@@ -1,8 +1,8 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { SERVICES, TEAM_MEMBERS, LOGOS, EXPERTISE_SKILLS, HOW_I_WORK_STEPS, BLOG_POSTS } from '@/lib/data';
-import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse, LifeBuoy, Smile, Banknote, Zap, Rocket, Palette, TrendingUp, ShieldCheck, Youtube, Facebook, Twitter, Layers, Users, Clock, Star } from 'lucide-react';
+import { SERVICES, TEAM_MEMBERS, LOGOS, EXPERTISE_SKILLS, HOW_I_WORK_STEPS, BLOG_POSTS, PORTFOLIO_PROJECTS } from '@/lib/data';
+import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse, LifeBuoy, Smile, Banknote, Zap, Rocket, Palette, TrendingUp, ShieldCheck, Youtube, Facebook, Twitter, Layers, Users, Clock, Star, Filter, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -23,6 +23,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel"
+import { Badge } from '@/components/ui/badge';
 
 
 const serviceIcons: { [key: string]: React.ElementType } = {
@@ -448,23 +449,55 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="portfolio" className="container">
+        <div className="text-center">
+          <h2 className="font-headline text-4xl font-bold">My Portfolio</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            A selection of my work, showcasing my skills in creating digital solutions.
+          </p>
+        </div>
 
-       <section id="stats" className="container bg-teal-600 py-12 text-white">
-        <div className="container">
-          <div className="grid grid-cols-1 gap-8 text-center md:grid-cols-3">
-            {stats.map((stat) => {
-              const Icon = stat.icon;
-              return (
-                <div key={stat.label} className="flex flex-col items-center gap-2">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/10">
-                    <Icon className="h-8 w-8" />
-                  </div>
-                  <p className="font-headline text-4xl font-bold">{stat.value}</p>
-                  <p className="text-sm opacity-90">{stat.label}</p>
-                </div>
-              );
-            })}
-          </div>
+        <div className="mt-8 flex justify-center gap-2">
+            <Button variant="outline"><Filter className="mr-2 h-4 w-4" /> All</Button>
+            <Button variant="ghost">Web</Button>
+            <Button variant="ghost">App</Button>
+            <Button variant="ghost">AI</Button>
+            <Button variant="ghost">Branding</Button>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {PORTFOLIO_PROJECTS.map((project) => (
+            <Card key={project.title} className="group flex flex-col overflow-hidden">
+                <CardHeader className="p-0 relative">
+                    <Link href={project.demoUrl} target="_blank">
+                        <Image
+                            src={project.image.imageUrl}
+                            alt={project.image.description}
+                            data-ai-hint={project.image.imageHint}
+                            width={600}
+                            height={400}
+                            className="aspect-video w-full object-cover"
+                        />
+                    </Link>
+                    {project.featured && <Badge className="absolute top-4 right-4">Featured</Badge>}
+                </CardHeader>
+                <CardContent className="flex-1 p-6">
+                    <h3 className="font-headline text-xl font-bold">{project.title}</h3>
+                    <p className="mt-2 text-muted-foreground">{project.description}</p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                        {project.tags.map(tag => <Badge key={tag} variant="secondary">{tag}</Badge>)}
+                    </div>
+                </CardContent>
+                <CardFooter className="flex justify-between items-center">
+                  <Badge variant="outline" className="capitalize">{project.category.replace(/-/g, ' ')}</Badge>
+                  <Button asChild variant="link" className="p-0">
+                    <Link href={project.demoUrl} target="_blank">
+                      Learn More <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                </CardFooter>
+            </Card>
+          ))}
         </div>
       </section>
 

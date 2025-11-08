@@ -130,34 +130,34 @@ export const BRANDING_DEALS = [
 
 export const PORTFOLIO_PROJECTS = [
   {
-    category: 'Web Development',
-    title: 'E-commerce Platform',
-    description: 'A full-featured e-commerce site with Next.js and Stripe.',
-    image: getImage('web-project-2'),
-    demoUrl: '#',
-  },
-  {
-    category: 'Web Development',
-    title: 'SaaS Dashboard',
-    description: 'A complex data visualization dashboard for a SaaS product.',
+    category: 'web',
+    title: 'E-Commerce Platform',
+    description: 'Modern e-commerce solution with real-time inventory management and AI-powered recommendations.',
     image: getImage('web-project-1'),
+    tags: ['React', 'Node.js', 'Firebase', 'Stripe'],
     demoUrl: '#',
+    featured: false,
   },
   {
-    category: 'App Development',
-    title: 'Social Media App',
-    description: 'A mobile app for photo sharing and social networking.',
+    category: 'app',
+    title: 'Healthcare Mobile App',
+    description: 'Patient management app with appointment scheduling and telemedicine capabilities.',
     image: getImage('app-project-1'),
+    tags: ['React Native', 'Firebase', 'Twilio'],
     demoUrl: '#',
+    featured: true,
   },
   {
-    category: 'Chatbot Development',
-    title: 'Customer Support Bot',
-    description: 'An AI chatbot for a large e-commerce store to handle FAQs.',
+    category: 'ai',
+    title: 'AI Customer Support Bot',
+    description: 'Intelligent chatbot for customer support with natural language processing capabilities.',
     image: getImage('chatbot-project-1'),
+    tags: ['OpenAI', 'Python', 'Node.js'],
     demoUrl: '#',
+    featured: false,
   },
 ];
+
 
 export const BLOG_POSTS = [
   {
@@ -183,7 +183,7 @@ export const BLOG_POSTS = [
     content: `
       <p>Chatbots are powerful tools, but a poorly designed one can be frustrating. Here are some principles for building effective chatbots:</p>
       <h3 class="font-headline text-xl font-semibold mt-6 mb-2">1. Define a Clear Purpose</h3>
-      <p>What is the chatbot's primary goal? Is it for customer support, lead generation, or booking appointments? A clear purpose will guide all design and development decisions.</p>
+      <p>What is the chatbot\'s primary goal? Is it for customer support, lead generation, or booking appointments? A clear purpose will guide all design and development decisions.</p>
       <h3 class="font-headline text-xl font-semibold mt-6 mb-2">2. Design a Natural Conversation Flow</h3>
       <p>Map out the conversation paths. Use clear, concise language. Give the user options when possible, and always provide an escape hatch to talk to a human if the bot gets stuck.</p>
       <h3 class="font-headline text-xl font-semibold mt-6 mb-2">3. Use a Good NLU Platform</h3>
@@ -196,11 +196,11 @@ export const BLOG_POSTS = [
     description: 'A deep dive into why investing in User Experience (UX) design is critical for the success of any digital product.',
     image: getImage('blog-post-3'),
     content: `
-      <p>In a crowded digital marketplace, a great User Experience (UX) is what sets successful products apart from the rest. It's not just about making things look pretty; it's about making them work beautifully.</p>
+      <p>In a crowded digital marketplace, a great User Experience (UX) is what sets successful products apart from the rest. It\'s not just about making things look pretty; it\'s about making them work beautifully.</p>
       <h3 class="font-headline text-xl font-semibold mt-6 mb-2">1. Increased User Satisfaction and Loyalty</h3>
       <p>An intuitive and enjoyable product experience leads to happier users. Happy users are more likely to become loyal customers and recommend your product to others. Good UX reduces friction and helps users accomplish their goals efficiently, which builds trust and satisfaction.</p>
       <h3 class="font-headline text-xl font-semibold mt-6 mb-2">2. Higher Conversion Rates</h3>
-      <p>Whether it's signing up for a newsletter, making a purchase, or filling out a form, good UX design streamlines these processes. By removing obstacles and clarifying the path forward, UX directly impacts your conversion rates and, ultimately, your bottom line.</p>
+      <p>Whether it\'s signing up for a newsletter, making a purchase, or filling out a form, good UX design streamlines these processes. By removing obstacles and clarifying the path forward, UX directly impacts your conversion rates and, ultimately, your bottom line.</p>
       <h3 class="font-headline text-xl font-semibold mt-6 mb-2">3. Reduced Development Costs</h3>
       <p>Investing in UX research and design upfront can save significant time and money in the long run. It helps identify potential issues and user needs before development begins, preventing costly rework and changes later in the project lifecycle. A well-defined UX provides a clear roadmap for developers, making the build process more efficient.</p>
     `,
