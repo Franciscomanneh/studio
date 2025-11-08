@@ -27,9 +27,9 @@ export const NAV_LINKS: Array<{
     label: 'Branding',
     href: '/branding',
     subLinks: [
-      { href: '/branding#logo', label: 'Logo' },
-      { href: '/branding#poster', label: 'Poster' },
-      { href: '/branding#banner', label: 'Banner' },
+      { href: '/branding/logo', label: 'Logo' },
+      { href: '/branding/poster', label: 'Poster' },
+      { href: '/branding/banner', label: 'Banner' },
     ],
   },
   { href: '/portfolio', label: 'Portfolio' },
@@ -367,3 +367,5 @@ export const LOGOS = [
   { src: 'https://picsum.photos/seed/17/200/100', alt: 'Client Logo 17' },
   { src: 'https://picsum.photos/seed/18/200/100', alt: 'Client Logo 18' },
 ];
+
+    
