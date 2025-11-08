@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { SERVICES, TEAM_MEMBERS, LOGOS, EXPERTISE_SKILLS, HOW_I_WORK_STEPS, BLOG_POSTS, PORTFOLIO_PROJECTS } from '@/lib/data';
-import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse, LifeBuoy, Smile, Banknote, Zap, Rocket, Palette, TrendingUp, ShieldCheck, Youtube, Facebook, Twitter, Layers, Users, Clock, Star, Filter, ExternalLink } from 'lucide-react';
+import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse, LifeBuoy, Smile, Banknote, Zap, Rocket, Palette, TrendingUp, ShieldCheck, Youtube, Facebook, Twitter, Layers, Users, Clock, Star, Filter, ExternalLink, Behance } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -177,52 +177,64 @@ export default function Home() {
   
   return (
     <div className="flex flex-col gap-16 py-12 md:gap-24 md:py-16">
-      <section
-        id="hero"
-        className="container relative py-24 text-center md:py-32"
-      >
-        <div className="flex flex-col items-center gap-12 text-center">
-            <div className="flex flex-col items-center gap-6 md:items-center md:text-center">
-                <p className="text-lg font-medium">Hi, I'm Victor Aremo</p>
-                <div className="relative h-20 w-full">
-                  {animatedHeadlines.map((text, index) => (
-                     <h1
-                      key={index}
-                      className="absolute w-full transition-opacity duration-1000 ease-in-out font-headline text-5xl font-bold tracking-tighter text-transparent [-webkit-text-stroke:2px_hsl(var(--foreground))] md:text-5xl"
-                      style={{ opacity: index === currentHeadline ? 1 : 0 }}
-                    >
-                      {text}
-                    </h1>
-                  ))}
-                </div>
-                <p className="max-w-xl text-lg text-muted-foreground">
-                  I specialize in creating stunning websites, intuitive mobile apps, intelligent chatbots, and memorable branding.
-                </p>
-                <div className="flex flex-col gap-4 sm:flex-row">
-                <Button asChild size="lg">
-                    <Link href="/contact">
-                    Hire Me
-                    </Link>
-                </Button>
-                <Button asChild size="lg" variant="outline">
-                    <Link href="/portfolio">
-                    My Portfolio
-                    </Link>
-                </Button>
-                </div>
+      <section id="about" className="container">
+        <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
+          <div>
+            {profilePic && (
+              <Image
+                src={profilePic.imageUrl}
+                alt={profilePic.description}
+                data-ai-hint={profilePic.imageHint}
+                width={500}
+                height={600}
+                className="rounded-lg object-cover shadow-lg"
+              />
+            )}
+          </div>
+          <div className="space-y-6">
+            <p className="font-medium uppercase text-muted-foreground">My Biography</p>
+            <h1 className="font-headline text-4xl font-bold md:text-5xl">
+              A Lead UI Designer & Web Developer Based In UK
+            </h1>
+            <p className="text-lg text-muted-foreground">
+              I love Graphic design and Photography and have been working on my
+              portfolio since 2016. I can give your business a new Creative start right
+              away! Contact me and we will discuss your projects!
+            </p>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div><span className="font-semibold">Name:</span> John Watson</div>
+              <div><span className="font-semibold">From:</span> London, UK</div>
+              <div><span className="font-semibold">Email:</span> example@mail.com</div>
+              <div><span className="font-semibold">Phone:</span> +21 234 567 8901</div>
             </div>
-            <div className="relative flex items-center justify-center">
-              {profilePic && (
-                <Image
-                  src={profilePic.imageUrl}
-                  alt={profilePic.description}
-                  data-ai-hint={profilePic.imageHint}
-                  width={500}
-                  height={600}
-                  className="rounded-lg object-cover shadow-lg"
-                />
-              )}
+
+            <div className="flex items-center gap-4">
+              <span className="font-semibold">Follow me on</span>
+              <div className="flex gap-2">
+                <Button variant="outline" size="icon" asChild>
+                  <Link href="#"><Behance /></Link>
+                </Button>
+                <Button variant="outline" size="icon" asChild>
+                  <Link href="#"><Linkedin /></Link>
+                </Button>
+                 <Button variant="outline" size="icon" asChild>
+                  <Link href="#"><Facebook /></Link>
+                </Button>
+                 <Button variant="outline" size="icon" asChild>
+                  <Link href="#"><Twitter /></Link>
+                </Button>
+              </div>
             </div>
+
+            <div className="flex gap-4">
+              <Button asChild size="lg">
+                <Link href="/contact">Hire me</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link href="#">Download CV</Link>
+              </Button>
+            </div>
+          </div>
         </div>
       </section>
 
