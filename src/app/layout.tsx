@@ -8,7 +8,7 @@ import Footer from '@/components/layout/footer';
 import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
-  title: 'Victor Aremo - App Developer',
+  title: 'Francisco M. - App Developer',
   description: 'Experienced frontend developer with a passion for creating visually stunning and user-friendly websites.',
 };
 
