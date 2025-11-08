@@ -130,19 +130,19 @@ export default function Home() {
   const youtubeThumbnail = PlaceHolderImages.find((img) => img.id === 'youtube-thumbnail');
   
   return (
-    <div className="flex flex-col gap-16 md:gap-24">
+    <div className="container flex flex-col gap-16 py-12 md:gap-24 md:py-16">
       <section
         id="hero"
         className="relative py-24 md:py-32"
       >
-        <div className="container grid grid-cols-1 items-center gap-12 md:grid-cols-2">
-            <div className="flex flex-col items-center gap-6 text-center md:items-start md:text-left">
+        <div className="container grid grid-cols-1 items-center gap-12 text-center md:grid-cols-2">
+            <div className="flex flex-col items-center gap-6">
                 <p className="text-lg font-medium">Hi, I'm Victor Aremo</p>
                 <div className="relative h-20 w-full">
                   {animatedHeadlines.map((text, index) => (
                      <h1
                       key={index}
-                      className="absolute w-full text-center md:text-left transition-opacity duration-1000 ease-in-out font-headline text-5xl font-bold tracking-tighter text-transparent [-webkit-text-stroke:2px_hsl(var(--foreground))] md:text-5xl"
+                      className="absolute w-full text-center transition-opacity duration-1000 ease-in-out font-headline text-5xl font-bold tracking-tighter text-transparent [-webkit-text-stroke:2px_hsl(var(--foreground))] md:text-5xl"
                       style={{ opacity: index === currentHeadline ? 1 : 0 }}
                     >
                       {text}
@@ -180,7 +180,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="what-i-do" className="container">
+      <section id="what-i-do">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">What I Do For You</h2>
         </div>
@@ -252,7 +252,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="vision-mission" className="container">
+      <section id="vision-mission">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           <div className="rounded-lg bg-gradient-to-br from-orange-400 to-orange-500 p-8 text-primary-foreground shadow-lg">
             <div className="flex items-start gap-4">
@@ -279,7 +279,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="expertise" className="container">
+      <section id="expertise">
         <div className="text-center">
           <p className="font-semibold uppercase tracking-widest text-primary">My Skills</p>
           <h2 className="font-headline text-4xl font-bold">My Expertise Area</h2>
@@ -297,7 +297,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="services-highlight" className="container">
+      <section id="services-highlight">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
           <div className="flex flex-col items-center justify-center text-center md:items-start md:text-left">
             <p className="font-headline text-8xl font-bold">8</p>
@@ -332,7 +332,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="team" className="container">
+      <section id="team">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">
             Meet the <span className="text-primary">Team</span>
@@ -382,7 +382,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="branding" className="container">
+      <section id="branding">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">Branding</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -409,7 +409,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="why-choose-us" className="container py-12 md:py-24">
+      <section id="why-choose-us" className="py-12 md:py-24">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
           <div className="space-y-6">
             <h2 className="font-headline text-4xl font-bold">Why Choose Me?</h2>
@@ -448,7 +448,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="youtube-channel" className="container pb-12 md:pb-24">
+      <section id="youtube-channel" className="pb-12 md:pb-24">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">
             Check out my <span className="text-red-600">YouTube</span> Channel
