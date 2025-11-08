@@ -143,7 +143,7 @@ export default function Header() {
         isScrolled ? 'border-border bg-background/80 backdrop-blur-sm' : ''
       )}
     >
-      <div className="container flex h-20 items-center justify-between px-6 md:px-8">
+      <div className="container flex h-20 items-center justify-between">
         <Logo />
 
         {/* Desktop Navigation */}

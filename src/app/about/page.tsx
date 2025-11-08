@@ -125,7 +125,7 @@ export default function AboutPage() {
           </div>
         </div>
       </div>
-      <section id="technical-skills" className="container py-12 md:py-24">
+      <section id="technical-skills" className="py-12 md:py-24">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">Technical Skills</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -156,7 +156,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="tech-stack" className="container pb-12 md:pb-24">
+      <section id="tech-stack" className="pb-12 md:pb-24">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">Tech Stack</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -173,7 +173,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="journey" className="container pb-12 md:pb-24">
+      <section id="journey" className="pb-12 md:pb-24">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">Journey &amp; Milestones</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -237,7 +237,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="team" className="container py-12 md:py-24">
+      <section id="team" className="py-12 md:py-24">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">
             Meet the <span className="text-primary">Team</span>
@@ -268,7 +268,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="faq" className="container py-12 md:py-24">
+      <section id="faq" className="py-12 md:py-24">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">Frequently Asked Questions</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -289,7 +289,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="people-worked-with" className="container py-12 md:py-24">
+      <section id="people-worked-with" className="py-12 md:py-24">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">People I've Worked With</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -327,7 +327,7 @@ export default function AboutPage() {
         </div>
       </section>
       
-      <section id="client-reviews" className="container py-12 md:py-24">
+      <section id="client-reviews" className="py-12 md:py-24">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">What My Clients Say</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">

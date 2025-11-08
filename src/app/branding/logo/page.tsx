@@ -97,7 +97,7 @@ export default function LogoCatalogPage() {
         </Button>
       </div>
 
-      <section id="team" className="container py-12 md:py-24">
+      <section id="team" className="py-12 md:py-24">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">
             Meet the <span className="text-primary">Team</span>

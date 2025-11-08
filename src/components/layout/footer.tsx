@@ -21,7 +21,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-gray-900 text-gray-400">
-      <div className="container py-12 text-center px-6 md:px-8">
+      <div className="container py-12 text-center">
         <div className="mb-8 flex justify-center">
           <Logo />
         </div>
