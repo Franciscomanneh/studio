@@ -64,6 +64,56 @@ const animatedHeadlines = [
     'Chatbot Building',
 ];
 
+const serviceHighlights = [
+    {
+        icon: Code,
+        title: 'Web Development',
+        count: 50,
+        color: 'bg-blue-500'
+    },
+    {
+        icon: Smartphone,
+        title: 'App Development',
+        count: 21,
+        color: 'bg-green-500'
+    },
+    {
+        icon: Bot,
+        title: 'ChatBot Building',
+        count: 20,
+        color: 'bg-purple-500'
+    },
+    {
+        icon: Palette,
+        title: 'Branding Designer',
+        count: 130,
+        color: 'bg-pink-500'
+    }
+];
+
+function AnimatedCounter({ to }: { to: number }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (count === to) return;
+    const interval = setInterval(() => {
+      setCount(prev => {
+        if (prev < to) {
+          return prev + 1;
+        } else {
+          clearInterval(interval);
+          return to;
+        }
+      });
+    }, 2000 / to); // Adjust timing for smoother animation
+
+    return () => clearInterval(interval);
+  }, [to, count]);
+
+  return <span className="font-headline text-4xl font-bold">{count}+</span>;
+}
+
+
 export default function Home() {
   const [currentHeadline, setCurrentHeadline] = useState(0);
 
@@ -259,39 +309,24 @@ export default function Home() {
             <h2 className="font-headline text-4xl font-bold">
               I'm a designer & developer with a passion for web design
             </h2>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2">
-              <Card>
-                <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-500 text-white">
-                    <Code className="h-6 w-6" />
-                  </div>
-                  <h3 className="font-headline text-xl font-semibold">Web Development</h3>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-500 text-white">
-                    <Smartphone className="h-6 w-6" />
-                  </div>
-                  <h3 className="font-headline text-xl font-semibold">App Development</h3>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-500 text-white">
-                    <Bot className="h-6 w-6" />
-                  </div>
-                  <h3 className="font-headline text-xl font-semibold">ChatBot Building</h3>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-red-500 text-white">
-                    <Palette className="h-6 w-6" />
-                  </div>
-                  <h3 className="font-headline text-xl font-semibold">Branding Designer</h3>
-                </CardContent>
-              </Card>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                {serviceHighlights.map((service) => {
+                  const Icon = service.icon;
+                  return (
+                    <Card key={service.title} className="group relative overflow-hidden transition-transform duration-300 hover:-translate-y-2 hover:shadow-xl">
+                      <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
+                        <div className={`flex h-12 w-12 items-center justify-center rounded-full text-white ${service.color} transition-colors duration-300 group-hover:bg-primary`}>
+                          <Icon className="h-6 w-6" />
+                        </div>
+                        <h3 className="font-headline text-xl font-semibold">{service.title}</h3>
+                        <div className="flex items-baseline gap-2">
+                            <AnimatedCounter to={service.count} />
+                            <span className="text-muted-foreground">Completed</span>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  );
+                })}
             </div>
           </div>
         </div>
