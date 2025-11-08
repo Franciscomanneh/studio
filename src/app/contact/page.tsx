@@ -1,6 +1,11 @@
 
 import { Mail, MapPin, MessageCircle, Linkedin, Dribbble, Youtube, Twitter } from 'lucide-react';
 import ContactForm from './contact-form';
+import Image from 'next/image';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Badge } from '@/components/ui/badge';
 
 const socialLinks = [
   { icon: Linkedin, href: '#', label: 'LinkedIn' },
@@ -10,8 +15,35 @@ const socialLinks = [
 ];
 
 export default function ContactPage() {
+    const heroBg = PlaceHolderImages.find((img) => img.id === 'hero-bg');
   return (
-    <div className="container py-12 md:py-24">
+    <div>
+        <section id="hero-contact" className="relative py-24 text-center md:py-32">
+            {heroBg && (
+            <Image
+                src={heroBg.imageUrl}
+                alt={heroBg.description}
+                data-ai-hint={heroBg.imageHint}
+                fill
+                className="-z-10 object-cover opacity-20"
+            />
+            )}
+            <div className="container relative">
+                <Badge>Contact Us</Badge>
+                <h1 className="mt-4 font-headline text-4xl font-bold md:text-6xl">
+                    Get in Touch
+                </h1>
+                <p className="mx-auto mt-6 max-w-3xl text-lg text-muted-foreground">
+                    Have a project in mind or just want to say hello? I'd love to hear from you.
+                </p>
+                <div className="mt-8 flex justify-center gap-4">
+                    <Button asChild size="lg">
+                    <Link href="#contact-form">Send a Message</Link>
+                    </Button>
+                </div>
+            </div>
+        </section>
+    <div id="contact-form" className="container py-12 md:py-24">
       <div className="grid grid-cols-1 gap-16 md:grid-cols-2">
         <div className="text-left">
           <ContactForm />
@@ -107,6 +139,7 @@ export default function ContactPage() {
           ></iframe>
         </div>
       </div>
+    </div>
     </div>
   );
 }
