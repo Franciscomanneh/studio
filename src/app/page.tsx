@@ -1,8 +1,8 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { SERVICES, TEAM_MEMBERS, LOGOS, EXPERTISE_SKILLS } from '@/lib/data';
-import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse, LifeBuoy, Smile, Banknote, Zap, Rocket, Palette, TrendingUp, ShieldCheck, Youtube, Facebook, Twitter, Layers } from 'lucide-react';
+import { SERVICES, TEAM_MEMBERS, LOGOS, EXPERTISE_SKILLS, HOW_I_WORK_STEPS } from '@/lib/data';
+import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse, LifeBuoy, Smile, Banknote, Zap, Rocket, Palette, TrendingUp, ShieldCheck, Youtube, Facebook, Twitter, Layers, Users, Clock, Star } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -91,6 +91,14 @@ const serviceHighlights = [
     }
 ];
 
+const workProcessIcons: { [key: string]: React.ElementType } = {
+  Consult: Users,
+  Plan: Clock,
+  Build: Code,
+  Launch: Rocket,
+  Support: Star,
+};
+
 function AnimatedCounter({ to }: { to: number }) {
   const [count, setCount] = useState(0);
 
@@ -130,12 +138,12 @@ export default function Home() {
   const youtubeThumbnail = PlaceHolderImages.find((img) => img.id === 'youtube-thumbnail');
   
   return (
-    <div className="container flex flex-col gap-16 py-12 md:gap-24 md:py-16">
+    <div className="flex flex-col gap-16 py-12 md:gap-24 md:py-16">
       <section
         id="hero"
-        className="relative py-24 md:py-32"
+        className="container relative py-24 md:py-32"
       >
-        <div className="container grid grid-cols-1 items-center gap-12 text-center md:grid-cols-2">
+        <div className="grid grid-cols-1 items-center gap-12 text-center md:grid-cols-2">
             <div className="flex flex-col items-center gap-6 md:items-start md:text-left">
                 <p className="text-lg font-medium">Hi, I'm Victor Aremo</p>
                 <div className="relative h-20 w-full">
@@ -184,9 +192,9 @@ export default function Home() {
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">What I Do For You</h2>
         </div>
-        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 gap-8 text-center md:grid-cols-2 lg:grid-cols-4">
           <Card className="flex flex-col">
-            <CardContent className="flex-1 flex flex-col items-center gap-4 p-6 text-center">
+            <CardContent className="flex flex-1 flex-col items-center gap-4 p-6 text-center">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Code className="h-6 w-6" />
               </div>
@@ -202,7 +210,7 @@ export default function Home() {
             </CardFooter>
           </Card>
           <Card className="flex flex-col">
-            <CardContent className="flex-1 flex flex-col items-center gap-4 p-6 text-center">
+            <CardContent className="flex flex-1 flex-col items-center gap-4 p-6 text-center">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Smartphone className="h-6 w-6" />
               </div>
@@ -218,11 +226,11 @@ export default function Home() {
             </CardFooter>
           </Card>
           <Card className="flex flex-col">
-            <CardContent className="flex-1 flex flex-col items-center gap-4 p-6 text-center">
+            <CardContent className="flex flex-1 flex-col items-center gap-4 p-6 text-center">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Bot className="h-6 w-6" />
               </div>
-              <h3 className="font-headline text-xl font-semibold">Chatbot Chatbot Developemt</h3>
+              <h3 className="font-headline text-xl font-semibold">Chatbot Building</h3>
               <p className="text-muted-foreground">Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
             </CardContent>
             <CardFooter className="justify-center">
@@ -234,11 +242,11 @@ export default function Home() {
             </CardFooter>
           </Card>
           <Card className="flex flex-col">
-            <CardContent className="flex-1 flex flex-col items-center gap-4 p-6 text-center">
+            <CardContent className="flex flex-1 flex-col items-center gap-4 p-6 text-center">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Palette className="h-6 w-6" />
               </div>
-              <h3 className="font-headline text-xl font-semibold">Branding Design</h3>
+              <h3 className="font-headline text-xl font-semibold">Branding</h3>
               <p className="text-muted-foreground">Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
             </CardContent>
             <CardFooter className="justify-center">
@@ -362,6 +370,42 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <section id="how-i-work" className="container py-12 md:py-24">
+        <div className="text-center">
+          <h2 className="font-headline text-4xl font-bold">How I Work</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            A proven process that ensures successful project delivery and client satisfaction.
+          </p>
+        </div>
+        <div className="relative mt-12">
+          <div className="absolute left-1/2 top-5 h-px w-full max-w-4xl -translate-x-1/2 bg-border"></div>
+          <div className="relative mx-auto flex max-w-4xl justify-between">
+            {HOW_I_WORK_STEPS.map((step, index) => (
+              <div key={step.title} className="z-10 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
+                {index + 1}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-5">
+          {HOW_I_WORK_STEPS.map((step) => {
+            const Icon = workProcessIcons[step.title];
+            return (
+              <Card key={step.title} className="text-center">
+                <CardContent className="flex flex-col items-center gap-4 p-6">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <h3 className="font-headline text-xl font-semibold">{step.title}</h3>
+                  <p className="text-muted-foreground">{step.description}</p>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      </section>
+
 
        <section id="stats" className="bg-teal-600 py-12 text-white">
         <div className="container">

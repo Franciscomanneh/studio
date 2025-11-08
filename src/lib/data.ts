@@ -78,6 +78,29 @@ export const SERVICES = [
   },
 ];
 
+export const HOW_I_WORK_STEPS = [
+  {
+    title: 'Consult',
+    description: 'Free consultation to understand your needs and goals',
+  },
+  {
+    title: 'Plan',
+    description: 'Detailed project roadmap and timeline creation',
+  },
+  {
+    title: 'Build',
+    description: 'Agile development with regular updates and feedback',
+  },
+  {
+    title: 'Launch',
+    description: 'Testing, deployment, and go-live support',
+  },
+  {
+    title: 'Support',
+    description: 'Ongoing maintenance and feature updates',
+  },
+];
+
 export const BRANDING_DEALS = [
   {
     title: 'Logo Designs',
