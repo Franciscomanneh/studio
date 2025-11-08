@@ -171,6 +171,41 @@ export default function Home() {
 
   return (
     <div className="flex flex-col gap-16 py-12 md:gap-24 md:py-16">
+       <section id="hero" className="container relative py-24 text-center md:py-32">
+        {heroBg && (
+          <Image
+            src={heroBg.imageUrl}
+            alt={heroBg.description}
+            data-ai-hint={heroBg.imageHint}
+            fill
+            className="-z-10 object-cover opacity-20"
+          />
+        )}
+        <div className="relative">
+          <Badge>Full-Stack Developer & Designer</Badge>
+          <h1 className="mt-4 font-headline text-4xl font-bold md:text-6xl">
+            Creating Digital Solutions with a Focus on{' '}
+            <span className="text-primary">{animatedHeadlines[currentHeadline]}</span>
+          </h1>
+          <p className="mx-auto mt-6 max-w-3xl text-lg text-muted-foreground">
+            I help businesses grow by building beautiful, functional, and scalable solutions for web, mobile, and AI.
+          </p>
+          <div className="mt-8 flex justify-center gap-4">
+            <Button asChild size="lg">
+              <Link href="/contact">Free Consultation</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link href="/portfolio">My Work</Link>
+            </Button>
+          </div>
+          <div className="mt-12 flex animate-bounce justify-center">
+            <Link href="#about">
+              <Mouse className="h-8 w-8 text-muted-foreground" />
+              <span className="sr-only">Scroll down</span>
+            </Link>
+          </div>
+        </div>
+      </section>
       <section id="about" className="container text-center">
         <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
           <div>
@@ -678,3 +713,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
