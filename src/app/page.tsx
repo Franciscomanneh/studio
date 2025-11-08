@@ -97,12 +97,12 @@ export default function Home() {
         <div className="container relative grid grid-cols-1 items-center gap-12 md:grid-cols-2">
             <div className="flex flex-col items-center gap-6 text-center md:items-start md:text-left">
                 <p className="text-lg font-medium">Hi, I'm Victor Aremo</p>
-                <div className="relative h-20 w-full overflow-hidden">
+                <div className="relative h-20 w-full">
                   {animatedHeadlines.map((text, index) => (
                      <h1
                       key={index}
-                      className="absolute w-full transform transition-all duration-500 ease-in-out font-headline text-5xl font-bold tracking-tighter text-transparent [-webkit-text-stroke:2px_hsl(var(--foreground))] md:text-5xl"
-                      style={{ top: `${(index - currentHeadline) * 100}%` }}
+                      className="absolute w-full text-center md:text-left transition-opacity duration-1000 ease-in-out font-headline text-5xl font-bold tracking-tighter text-transparent [-webkit-text-stroke:2px_hsl(var(--foreground))] md:text-5xl"
+                      style={{ opacity: index === currentHeadline ? 1 : 0 }}
                     >
                       {text}
                     </h1>
