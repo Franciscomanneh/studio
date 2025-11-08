@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { SERVICES, TEAM_MEMBERS, LOGOS } from '@/lib/data';
-import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse, LifeBuoy, Smile, Banknote, Zap, Rocket, Palette, TrendingUp, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse, LifeBuoy, Smile, Banknote, Zap, Rocket, Palette, TrendingUp, ShieldCheck, Youtube } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -56,6 +56,7 @@ const features = [
 export default function Home() {
   const services = SERVICES.slice(0, 3);
   const profilePic = PlaceHolderImages.find((img) => img.id === 'profile-pic');
+  const youtubeThumbnail = PlaceHolderImages.find((img) => img.id === 'youtube-thumbnail');
   
   return (
     <div className="flex flex-col gap-16 md:gap-24">
@@ -363,6 +364,39 @@ export default function Home() {
               </CardContent>
             </Card>
           </div>
+        </div>
+      </section>
+
+      <section id="youtube-channel" className="container pb-12 md:pb-24">
+        <div className="text-center">
+          <h2 className="font-headline text-4xl font-bold">
+            Check out my <span className="text-red-600">YouTube</span> Channel
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            Tutorials, tips, and insights on web development, design, and AI.
+          </p>
+        </div>
+        <div className="mt-12">
+          {youtubeThumbnail && (
+            <Link href="#" target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-lg shadow-lg">
+              <Image
+                src={youtubeThumbnail.imageUrl}
+                alt={youtubeThumbnail.description}
+                data-ai-hint={youtubeThumbnail.imageHint}
+                width={1280}
+                height={720}
+                className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+            </Link>
+          )}
+        </div>
+        <div className="mt-8 text-center">
+          <Button asChild size="lg" className="bg-red-600 text-white hover:bg-red-700">
+            <Link href="#" target="_blank" rel="noopener noreferrer">
+              <Youtube className="mr-2 h-5 w-5" />
+              Subscribe Now
+            </Link>
+          </Button>
         </div>
       </section>
 
