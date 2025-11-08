@@ -312,24 +312,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="expertise" className="container text-center">
-        <div className="text-center">
-          
-          <h2 className="font-headline text-4xl font-bold">My Expertise Area</h2>
-        </div>
-        <div className="mt-12 grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2">
-          {EXPERTISE_SKILLS.map((skill) => (
-            <div key={skill.name}>
-              <div className="mb-2 flex items-center justify-between">
-                <span className="font-medium">{skill.name}</span>
-                <span className="text-sm font-medium">{skill.level}%</span>
-              </div>
-              <Progress value={skill.level} color={skill.color} />
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section id="services-highlight" className="container text-center">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
           <div className="flex flex-col items-center justify-center text-center">
