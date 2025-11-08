@@ -55,7 +55,7 @@ const reviews = [
 
 export default function PosterCatalogPage() {
   return (
-    <div className="container py-12 md:py-24 px-6 md:px-8">
+    <div className="container py-12 md:py-24">
       <div className="text-center">
         <h1 className="font-headline text-4xl font-bold md:text-5xl">Poster Designs</h1>
         <p className="mt-2 text-3xl font-semibold text-primary">D150</p>
@@ -117,7 +117,7 @@ export default function PosterCatalogPage() {
                   className="mx-auto aspect-square rounded-full object-cover"
                 />
               </div>
-              <CardContent className="p-6">
+              <CardContent className="p-6 text-center">
                 <h3 className="font-headline text-xl font-bold">{member.name}</h3>
                 <p className="text-primary">{member.role}</p>
               </CardContent>
@@ -148,7 +148,7 @@ export default function PosterCatalogPage() {
             const Icon = workProcessIcons[step.title];
             return (
               <Card key={step.title} className="text-center">
-                <CardContent className="flex flex-col items-center gap-4 p-6">
+                <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
                   <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                     <Icon className="h-6 w-6" />
                   </div>
@@ -192,8 +192,8 @@ export default function PosterCatalogPage() {
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
           {reviews.map((review, index) => (
             <Card key={index} className="flex flex-col">
-              <CardContent className="flex-1 p-6 text-left">
-                <div className="flex items-center gap-4">
+              <CardContent className="flex-1 p-6 text-center">
+                <div className="flex items-center justify-center gap-4">
                   <Avatar>
                     <AvatarImage src={review.avatar} alt={review.name} />
                     <AvatarFallback>{review.name.charAt(0)}</AvatarFallback>
@@ -203,7 +203,7 @@ export default function PosterCatalogPage() {
                     <p className="text-sm text-muted-foreground">{review.role}</p>
                   </div>
                 </div>
-                <blockquote className="mt-4 border-l-2 border-primary pl-4 italic text-muted-foreground">
+                <blockquote className="mt-4 border-l-2 border-primary pl-4 italic text-muted-foreground text-left">
                   {review.review}
                 </blockquote>
               </CardContent>

@@ -112,7 +112,7 @@ const serviceImages: { [key: string]: string | undefined } = {
 
 export default function ServicesPage() {
   return (
-    <div className="container py-12 md:py-24 px-6 md:px-8">
+    <div className="container py-12 md:py-24">
       <div className="text-center">
         <h1 className="font-headline text-4xl font-bold md:text-5xl">My Services</h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -139,7 +139,7 @@ export default function ServicesPage() {
                 <CardTitle className="font-headline text-2xl">{service.title}</CardTitle>
                 <CardDescription>{service.shortDescription}</CardDescription>
               </CardHeader>
-              <CardContent className="flex-1">
+              <CardContent className="flex-1 text-center">
                 <p className="text-muted-foreground">{service.description}</p>
               </CardContent>
               <CardFooter className="justify-center">
@@ -164,8 +164,8 @@ export default function ServicesPage() {
             {detailedServices.map((service, index) => {
                 const Icon = service.icon;
                 return (
-                <Card key={index} className="flex flex-col text-left">
-                    <CardHeader className="flex-row items-start gap-4">
+                <Card key={index} className="flex flex-col text-center">
+                    <CardHeader className="flex-row items-start gap-4 justify-center">
                         <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-primary/10 text-primary">
                             <Icon className="h-8 w-8" />
                         </div>
@@ -179,7 +179,7 @@ export default function ServicesPage() {
                             <h4 className="font-semibold mb-2">Key Features</h4>
                             <ul className="space-y-2 text-muted-foreground">
                                 {service.keyFeatures.map((feature, i) => (
-                                    <li key={i} className="flex items-start gap-2">
+                                    <li key={i} className="flex items-start gap-2 justify-center">
                                         <Check className="h-4 w-4 mt-1 text-green-500 flex-shrink-0" />
                                         <span>{feature}</span>
                                     </li>
@@ -188,20 +188,20 @@ export default function ServicesPage() {
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
                             <div>
-                                <h4 className="font-semibold mb-1 flex items-center gap-1"><DollarSign className="h-4 w-4" /> Price Range</h4>
+                                <h4 className="font-semibold mb-1 flex items-center justify-center gap-1"><DollarSign className="h-4 w-4" /> Price Range</h4>
                                 <p className="text-muted-foreground">{service.priceRange}</p>
                             </div>
                             <div>
-                                <h4 className="font-semibold mb-1 flex items-center gap-1"><Calendar className="h-4 w-4" /> Timeline</h4>
+                                <h4 className="font-semibold mb-1 flex items-center justify-center gap-1"><Calendar className="h-4 w-4" /> Timeline</h4>
                                 <p className="text-muted-foreground">{service.timeline}</p>
                             </div>
                              <div>
-                                <h4 className="font-semibold mb-1 flex items-center gap-1"><Users className="h-4 w-4" /> Ideal For</h4>
+                                <h4 className="font-semibold mb-1 flex items-center justify-center gap-1"><Users className="h-4 w-4" /> Ideal For</h4>
                                 <p className="text-muted-foreground">{service.idealFor}</p>
                             </div>
                         </div>
                     </CardContent>
-                    <CardFooter>
+                    <CardFooter className="justify-center">
                         <Button asChild>
                             <Link href="/contact">Get Started</Link>
                         </Button>
@@ -234,7 +234,7 @@ export default function ServicesPage() {
             const Icon = workProcessIcons[step.title];
             return (
               <Card key={step.title} className="text-center">
-                <CardContent className="flex flex-col items-center gap-4 p-6">
+                <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
                   <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                     <Icon className="h-6 w-6" />
                   </div>
@@ -278,8 +278,8 @@ export default function ServicesPage() {
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
           {reviews.map((review, index) => (
             <Card key={index} className="flex flex-col">
-              <CardContent className="flex-1 p-6 text-left">
-                <div className="flex items-center gap-4">
+              <CardContent className="flex-1 p-6 text-center">
+                <div className="flex items-center justify-center gap-4">
                   <Avatar>
                     <AvatarImage src={review.avatar} alt={review.name} />
                     <AvatarFallback>{review.name.charAt(0)}</AvatarFallback>
@@ -289,7 +289,7 @@ export default function ServicesPage() {
                     <p className="text-sm text-muted-foreground">{review.role}</p>
                   </div>
                 </div>
-                <blockquote className="mt-4 border-l-2 border-primary pl-4 italic text-muted-foreground">
+                <blockquote className="mt-4 border-l-2 border-primary pl-4 italic text-muted-foreground text-left">
                   {review.review}
                 </blockquote>
               </CardContent>

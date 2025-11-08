@@ -66,7 +66,7 @@ export default function AboutPage() {
   const youtubeThumbnail = PlaceHolderImages.find((img) => img.id === 'youtube-thumbnail');
 
   return (
-    <div className="container py-12 md:py-24 px-6 md:px-8">
+    <div className="container py-12 md:py-24">
       <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
         <div>
           {profilePic && (
@@ -136,7 +136,7 @@ export default function AboutPage() {
           {TECHNICAL_SKILLS.map((category) => (
             <Card key={category.title}>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 font-headline text-2xl">
+                <CardTitle className="flex items-center justify-center gap-2 font-headline text-2xl">
                   <Code className="h-6 w-6" /> {category.title}
                 </CardTitle>
               </CardHeader>
@@ -182,7 +182,7 @@ export default function AboutPage() {
         </div>
         <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-2">
           <div className="text-left">
-            <h3 className="mb-8 flex items-center gap-2 font-headline text-2xl font-semibold">
+            <h3 className="mb-8 flex items-center justify-center gap-2 font-headline text-2xl font-semibold">
               <Briefcase className="h-6 w-6" />
               Experience
             </h3>
@@ -202,7 +202,7 @@ export default function AboutPage() {
             </div>
           </div>
            <div className="text-left">
-            <h3 className="mb-8 flex items-center gap-2 font-headline text-2xl font-semibold">
+            <h3 className="mb-8 flex items-center justify-center gap-2 font-headline text-2xl font-semibold">
               <Star className="h-6 w-6" />
               Education
             </h3>
@@ -259,7 +259,7 @@ export default function AboutPage() {
                   className="mx-auto aspect-square rounded-full object-cover"
                 />
               </div>
-              <CardContent className="p-6">
+              <CardContent className="p-6 text-center">
                 <h3 className="font-headline text-xl font-bold">{member.name}</h3>
                 <p className="text-primary">{member.role}</p>
               </CardContent>
@@ -337,8 +337,8 @@ export default function AboutPage() {
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
           {reviews.map((review, index) => (
             <Card key={index} className="flex flex-col">
-              <CardContent className="flex-1 p-6 text-left">
-                <div className="flex items-center gap-4">
+              <CardContent className="flex-1 p-6 text-center">
+                <div className="flex items-center justify-center gap-4">
                   <Avatar>
                     <AvatarImage src={review.avatar} alt={review.name} />
                     <AvatarFallback>{review.name.charAt(0)}</AvatarFallback>
@@ -348,7 +348,7 @@ export default function AboutPage() {
                     <p className="text-sm text-muted-foreground">{review.role}</p>
                   </div>
                 </div>
-                <blockquote className="mt-4 border-l-2 border-primary pl-4 italic text-muted-foreground">
+                <blockquote className="mt-4 border-l-2 border-primary pl-4 italic text-muted-foreground text-left">
                   {review.review}
                 </blockquote>
               </CardContent>
