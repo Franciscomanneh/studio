@@ -66,33 +66,15 @@ export const TECHNICAL_SKILLS = [
       { name: 'Firebase', level: 93 },
     ],
   },
-  {
-    title: 'Mobile',
-    skills: [
-      { name: 'React Native', level: 92 },
-      { name: 'Flutter', level: 80 },
-      { name: 'iOS/Swift', level: 75 },
-      { name: 'Android/Kotlin', level: 70 },
-    ],
-  },
-  {
-    title: 'AI & Tools',
-    skills: [
-      { name: 'OpenAI API', level: 88 },
-      { name: 'Machine Learning', level: 82 },
-      { name: 'Git/GitHub', level: 94 },
-      { name: 'Docker', level: 78 },
-    ],
-  },
 ];
 
 export const TECH_STACK = [
-  { name: 'React', logo: '/logos/react.svg' },
-  { name: 'React Native', logo: '/logos/react-native.svg' },
-  { name: 'Next.js', logo: '/logos/nextjs.svg' },
-  { name: 'Node.js', logo: '/logos/nodejs.svg' },
-  { name: 'Firebase', logo: '/logos/firebase.svg' },
-  { name: 'Tailwind CSS', logo: '/logos/tailwindcss.svg' },
+  { name: 'React', logo: 'https://storage.googleapis.com/stedi-assets/react-logo.svg' },
+  { name: 'React Native', logo: 'https://storage.googleapis.com/stedi-assets/react-native-logo.svg' },
+  { name: 'Next.js', logo: 'https://storage.googleapis.com/stedi-assets/nextjs-logo.svg' },
+  { name: 'Node.js', logo: 'https://storage.googleapis.com/stedi-assets/nodejs-logo.svg' },
+  { name: 'Firebase', logo: 'https://storage.googleapis.com/stedi-assets/firebase-logo.svg' },
+  { name: 'Tailwind CSS', logo: 'https://storage.googleapis.com/stedi-assets/tailwind-css-logo.svg' },
 ];
 
 export const MILESTONES = {
