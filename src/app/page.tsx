@@ -371,9 +371,6 @@ export default function Home() {
             <p className="text-lg font-semibold">Working</p>
           </div>
           <div className="space-y-6 md:col-span-2">
-            <h2 className="font-headline text-4xl font-bold">
-              I'm a designer &amp; developer with a passion for creating beautiful and functional web, mobile, and AI solutions.
-            </h2>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 {serviceHighlights.map((service) => {
                   const Icon = service.icon;
