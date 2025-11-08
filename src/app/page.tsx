@@ -300,7 +300,7 @@ export default function Home() {
       <section id="services-highlight" className="container">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
           <div className="flex flex-col items-center justify-center text-center md:items-start md:text-left">
-            <p className="font-headline text-8xl font-bold">22</p>
+            <p className="font-headline text-8xl font-bold">8</p>
             <p className="text-lg font-semibold">Years Of</p>
             <p className="text-lg font-semibold">Experience</p>
             <p className="text-lg font-semibold">Working</p>
