@@ -1,5 +1,5 @@
 
-import { Mail, Phone, MapPin, MessageCircle, Linkedin, Dribbble, Youtube, Twitter } from 'lucide-react';
+import { Mail, MapPin, MessageCircle, Linkedin, Dribbble, Youtube, Twitter } from 'lucide-react';
 import ContactForm from './contact-form';
 
 const socialLinks = [
