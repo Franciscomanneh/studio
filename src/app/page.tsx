@@ -1,12 +1,12 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { SERVICES, TEAM_MEMBERS, LOGOS, EXPERTISE_SKILLS, HOW_I_WORK_STEPS } from '@/lib/data';
+import { SERVICES, TEAM_MEMBERS, LOGOS, EXPERTISE_SKILLS, HOW_I_WORK_STEPS, BLOG_POSTS } from '@/lib/data';
 import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse, LifeBuoy, Smile, Banknote, Zap, Rocket, Palette, TrendingUp, ShieldCheck, Youtube, Facebook, Twitter, Layers, Users, Clock, Star } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Card, CardContent, CardFooter } from '@/components/ui/card';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useEffect, useState } from 'react';
 import { Progress } from '@/components/ui/progress';
 import {
@@ -15,6 +15,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import { Input } from '@/components/ui/input';
 
 
 const serviceIcons: { [key: string]: React.ElementType } = {
@@ -170,10 +171,10 @@ export default function Home() {
     <div className="flex flex-col gap-16 py-12 md:gap-24 md:py-16">
       <section
         id="hero"
-        className="container relative py-24 md:py-32"
+        className="container relative py-24 text-center md:py-32"
       >
-        <div className="grid grid-cols-1 items-center gap-12 text-center md:grid-cols-2">
-            <div className="flex flex-col items-center gap-6 md:items-start md:text-left">
+        <div className="flex flex-col items-center gap-12 text-center">
+            <div className="flex flex-col items-center gap-6 md:items-center md:text-center">
                 <p className="text-lg font-medium">Hi, I'm Victor Aremo</p>
                 <div className="relative h-20 w-full">
                   {animatedHeadlines.map((text, index) => (
@@ -217,7 +218,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="what-i-do" className="container">
+      <section id="what-i-do" className="container text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">What I Do For You</h2>
         </div>
@@ -577,6 +578,55 @@ export default function Home() {
               Subscribe Now
             </Link>
           </Button>
+        </div>
+      </section>
+        
+      <section id="newsletter" className="container bg-primary/5 py-16 text-center">
+        <div className="container">
+          <h2 className="font-headline text-4xl font-bold">From My Blog</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            Stay updated with my latest articles on web development, design, and AI.
+          </p>
+          <div className="mx-auto mt-8 flex max-w-md items-center space-x-2">
+            <Input type="email" placeholder="Enter your email" className="flex-1" />
+            <Button type="submit">Subscribe</Button>
+          </div>
+           <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {BLOG_POSTS.slice(0, 3).map((post) => (
+              <Card key={post.slug} className="flex flex-col overflow-hidden text-left">
+                <CardHeader className="p-0">
+                  <Link href={`/blog/${post.slug}`}>
+                    <Image
+                      src={post.image.imageUrl}
+                      alt={post.image.description}
+                      data-ai-hint={post.image.imageHint}
+                      width={600}
+                      height={400}
+                      className="aspect-video w-full object-cover"
+                    />
+                  </Link>
+                </CardHeader>
+                <CardContent className="flex-1 p-6">
+                  <CardTitle className="font-headline text-xl">
+                    <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                  </CardTitle>
+                  <CardDescription className="mt-2">{post.description}</CardDescription>
+                </CardContent>
+                <CardFooter>
+                  <Button asChild variant="link" className="p-0">
+                    <Link href={`/blog/${post.slug}`}>
+                      Read More <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+          <div className="mt-12">
+             <Button asChild size="lg" variant="outline">
+                <Link href="/blog">Visit The Blog</Link>
+             </Button>
+          </div>
         </div>
       </section>
 
