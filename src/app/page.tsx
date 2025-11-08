@@ -2,7 +2,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { SERVICES, TEAM_MEMBERS, LOGOS, EXPERTISE_SKILLS, HOW_I_WORK_STEPS, BLOG_POSTS, PORTFOLIO_PROJECTS, TECHNICAL_SKILLS, TECH_STACK, MILESTONES, FAQS } from '@/lib/data';
+import { SERVICES, TEAM_MEMBERS, LOGOS, HOW_I_WORK_STEPS, BLOG_POSTS, PORTFOLIO_PROJECTS, FAQS } from '@/lib/data';
 import { ArrowRight, Code, Smartphone, Bot, Lightbulb, Briefcase, Download, Instagram, Linkedin, Dribbble, Github, Mouse, LifeBuoy, Smile, Banknote, Zap, Rocket, Palette, TrendingUp, ShieldCheck, Youtube, Facebook, Twitter, Layers, Users, Clock, Star, Filter, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -25,6 +25,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel"
 import { Badge } from '@/components/ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 const workProcessIcons: { [key: string]: React.ElementType } = {
   Consult: Users,
@@ -152,9 +153,22 @@ export default function Home() {
   const heroBg = PlaceHolderImages.find((img) => img.id === 'hero-bg');
   const youtubeThumbnail = PlaceHolderImages.find((img) => img.id === 'youtube-thumbnail');
   
+  const categories = ['All', 'Web', 'App', 'Chatbots'];
+  const allProjects = PORTFOLIO_PROJECTS;
+  const webProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'web');
+  const appProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'app');
+  const chatbotProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'ai' || p.category === 'chatbot');
+
+  const categoryMap: { [key: string]: typeof allProjects } = {
+    'All': allProjects,
+    'Web': webProjects,
+    'App': appProjects,
+    'Chatbots': chatbotProjects,
+  }
+
   return (
     <div className="flex flex-col gap-16 py-12 md:gap-24 md:py-16">
-      <section id="about" className="container">
+      <section id="about" className="container text-center">
         <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
           <div>
             {profilePic && (
@@ -426,48 +440,51 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="mt-8 flex justify-center gap-2">
-            <Button variant="outline"><Filter className="mr-2 h-4 w-4" /> All</Button>
-            <Button variant="ghost">Web</Button>
-            <Button variant="ghost">App</Button>
-            <Button variant="ghost">AI</Button>
-            <Button variant="ghost">Branding</Button>
-        </div>
-
-        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {PORTFOLIO_PROJECTS.map((project) => (
-            <Card key={project.title} className="group flex flex-col overflow-hidden text-center">
-                <CardHeader className="p-0 relative">
-                    <Link href={project.demoUrl} target="_blank">
-                        <Image
-                            src={project.image.imageUrl}
-                            alt={project.image.description}
-                            data-ai-hint={project.image.imageHint}
-                            width={600}
-                            height={400}
-                            className="aspect-video w-full object-cover"
-                        />
-                    </Link>
-                    {project.featured && <Badge className="absolute top-4 right-4">Featured</Badge>}
-                </CardHeader>
-                <CardContent className="flex-1 p-6 text-left">
-                    <h3 className="font-headline text-xl font-bold">{project.title}</h3>
-                    <p className="mt-2 text-muted-foreground">{project.description}</p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                        {project.tags.map(tag => <Badge key={tag} variant="secondary">{tag}</Badge>)}
-                    </div>
-                </CardContent>
-                <CardFooter className="flex justify-between items-center">
-                  <Badge variant="outline" className="capitalize">{project.category.replace(/-/g, ' ')}</Badge>
-                  <Button asChild variant="link" className="p-0">
-                    <Link href={project.demoUrl} target="_blank">
-                      Learn More <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
-                </CardFooter>
-            </Card>
+        <Tabs defaultValue="All" className="mt-12 w-full">
+          <TabsList className="grid w-full grid-cols-1 sm:w-auto sm:grid-cols-4">
+            {categories.map((category) => (
+              <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
+            ))}
+          </TabsList>
+          {categories.map((category) => (
+            <TabsContent key={category} value={category} className="mt-8">
+              <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                {(categoryMap[category] || []).map((project) => (
+                  <Card key={project.title} className="group flex flex-col overflow-hidden text-center">
+                      <CardHeader className="p-0 relative">
+                          <Link href={project.demoUrl} target="_blank">
+                              <Image
+                                  src={project.image.imageUrl}
+                                  alt={project.image.description}
+                                  data-ai-hint={project.image.imageHint}
+                                  width={600}
+                                  height={400}
+                                  className="aspect-video w-full object-cover"
+                              />
+                          </Link>
+                          {project.featured && <Badge className="absolute top-4 right-4">Featured</Badge>}
+                      </CardHeader>
+                      <CardContent className="flex-1 p-6 text-left">
+                          <h3 className="font-headline text-xl font-bold">{project.title}</h3>
+                          <p className="mt-2 text-muted-foreground">{project.description}</p>
+                          <div className="mt-4 flex flex-wrap gap-2">
+                              {project.tags.map(tag => <Badge key={tag} variant="secondary">{tag}</Badge>)}
+                          </div>
+                      </CardContent>
+                      <CardFooter className="flex justify-between items-center">
+                        <Badge variant="outline" className="capitalize">{project.category.replace(/-/g, ' ')}</Badge>
+                        <Button asChild variant="link" className="p-0">
+                          <Link href={project.demoUrl} target="_blank">
+                            Learn More <ArrowRight className="ml-2 h-4 w-4" />
+                          </Link>
+                        </Button>
+                      </CardFooter>
+                  </Card>
+                ))}
+              </div>
+            </TabsContent>
           ))}
-        </div>
+        </Tabs>
       </section>
 
       <section id="why-choose-us" className="container py-12 md:py-24 text-center">
