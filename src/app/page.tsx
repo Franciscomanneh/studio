@@ -608,7 +608,7 @@ export default function Home() {
             </ul>
           </div>
           <div className="flex items-center justify-center">
-            <Card className="w-full max-w-md p-8 text-center">
+            <Card className="w-full max-w-md p-8 text-center bg-muted/20">
               <CardContent className="flex flex-col items-center gap-4">
                 <h3 className="font-headline text-2xl font-bold">Ready to Launch Your Project?</h3>
                 <p className="text-muted-foreground">
@@ -814,5 +814,7 @@ export default function Home() {
     </div>
   );
 }
+
+    
 
     
