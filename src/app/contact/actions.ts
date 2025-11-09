@@ -2,6 +2,8 @@
 'use server';
 
 import * as z from 'zod';
+import { initializeFirebase } from '@/firebase';
+import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 
 const formSchema = z.object({
   name: z.string().min(2),
@@ -24,16 +26,13 @@ export async function sendMessage(
   }
 
   try {
-    // In a real application, you would save this to a database (e.g., Firebase)
-    console.log('Received message:', parsed.data);
+    const { firestore } = initializeFirebase();
+    const collectionRef = collection(firestore, 'contact_form_submissions');
     
-    // Simulate network delay
-    await new Promise(resolve => setTimeout(resolve, 1000));
-
-    // Simulate a potential error
-    // if (Math.random() > 0.5) {
-    //   throw new Error("Failed to save message");
-    // }
+    await addDoc(collectionRef, {
+        ...parsed.data,
+        submissionDate: serverTimestamp(),
+    });
 
     return { success: true };
   } catch (error) {

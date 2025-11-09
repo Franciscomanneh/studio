@@ -1,3 +1,4 @@
+
 /**
  * @fileoverview Firestore Security Rules for Francisco M.'s portfolio website.
  *
@@ -35,15 +36,12 @@ service cloud.firestore {
      * @description Allows anyone to create contact form submissions, but restricts reading to authenticated users.
      * @path /contact_form_submissions/{contactFormSubmissionId}
      * @allow (create) - Any user, authenticated or anonymous, can submit a contact form.
-     * @deny (get, list, update, delete) - Only authenticated users should be able to read contact form submissions.
+     * @deny (get, list, update, delete) - No one can read, update, or delete submissions through the client.
      * @principle Allows public contact form submission while restricting access to the data.
      */
     match /contact_form_submissions/{contactFormSubmissionId} {
-      allow get: if isSignedIn();
-      allow list: if false;
+      allow read, update, delete: if false;
       allow create: if true;
-      allow update: if false;
-      allow delete: if false;
     }
 
     /**
