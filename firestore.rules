@@ -1,0 +1,98 @@
+/**
+ * @fileoverview Firestore Security Rules for Francisco M.'s portfolio website.
+ *
+ * Core Philosophy:
+ * This ruleset prioritizes a secure-by-default posture, restricting unauthorized
+ * access to all data. It enforces strict access control for content management
+ * while allowing public submissions of contact forms. All write operations
+ * require authentication.
+ *
+ * Data Structure:
+ * - /contact_form_submissions/{contactFormSubmissionId}: Stores contact form submissions.
+ *   Anyone can create a submission, but reading is restricted to authorized users.
+ * - /branding_deals/{brandingDealId}: Stores branding deals. Only authorized users
+ *   can manage these deals.
+ * - /portfolio_projects/{portfolioProjectId}: Stores portfolio projects. Only
+ *   authorized users can manage these projects.
+ * - /blog_posts/{blogPostId}: Stores blog posts. Only authorized users can manage
+ *   these posts.
+ *
+ * Key Security Decisions:
+ * - Contact form submissions can be created by anyone (anonymous or authenticated).
+ * - Listing documents is generally disallowed to prevent information disclosure,
+ *   except where explicitly allowed.
+ * - The rules default to a secure posture, explicitly denying access unless
+ *   specifically allowed.
+ *
+ * Authorization:
+ * - A global `isSignedIn()` function checks for authentication.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Allows anyone to create contact form submissions, but restricts reading to authenticated users.
+     * @path /contact_form_submissions/{contactFormSubmissionId}
+     * @allow (create) - Any user, authenticated or anonymous, can submit a contact form.
+     * @deny (get, list, update, delete) - Only authenticated users should be able to read contact form submissions.
+     * @principle Allows public contact form submission while restricting access to the data.
+     */
+    match /contact_form_submissions/{contactFormSubmissionId} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if true;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Manages branding deals. Only authenticated users can create, read, update, or delete branding deals.
+     * @path /branding_deals/{brandingDealId}
+     * @allow (create, get, update, delete) - Authenticated user can manage branding deals.
+     * @deny (create, get, update, delete) - Unauthenticated user can not manage branding deals.
+     * @principle Restricts access to branding deals to authenticated users only.
+     */
+    match /branding_deals/{brandingDealId} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if isSignedIn();
+      allow update: if isSignedIn();
+      allow delete: if isSignedIn();
+    }
+
+    /**
+     * @description Manages portfolio projects. Only authenticated users can create, read, update, or delete portfolio projects.
+     * @path /portfolio_projects/{portfolioProjectId}
+     * @allow (create, get, update, delete) - Authenticated user can manage portfolio projects.
+     * @deny (create, get, update, delete) - Unauthenticated user can not manage portfolio projects.
+     * @principle Restricts access to portfolio projects to authenticated users only.
+     */
+    match /portfolio_projects/{portfolioProjectId} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if isSignedIn();
+      allow update: if isSignedIn();
+      allow delete: if isSignedIn();
+    }
+
+    /**
+     * @description Manages blog posts. Only authenticated users can create, read, update, or delete blog posts.
+     * @path /blog_posts/{blogPostId}
+     * @allow (create, get, update, delete) - Authenticated user can manage blog posts.
+     * @deny (create, get, update, delete) - Unauthenticated user can not manage blog posts.
+     * @principle Restricts access to blog posts to authenticated users only.
+     */
+    match /blog_posts/{blogPostId} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if isSignedIn();
+      allow update: if isSignedIn();
+      allow delete: if isSignedIn();
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+  }
+}

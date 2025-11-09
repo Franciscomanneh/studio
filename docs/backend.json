@@ -1,0 +1,239 @@
+{
+  "entities": {
+    "ContactFormSubmission": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ContactFormSubmission",
+      "type": "object",
+      "description": "Represents a contact form submission from the website.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the contact form submission."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the person submitting the form."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the person submitting the form.",
+          "format": "email"
+        },
+        "message": {
+          "type": "string",
+          "description": "Message content from the contact form."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number of the person submitting the form (optional)."
+        },
+        "submissionDate": {
+          "type": "string",
+          "description": "Date and time the form was submitted.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "message",
+        "submissionDate"
+      ]
+    },
+    "BrandingDeal": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "BrandingDeal",
+      "type": "object",
+      "description": "Represents a branding deal offered on the website.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the branding deal."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the branding deal (e.g., Logo Design)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the branding deal."
+        },
+        "price": {
+          "type": "number",
+          "description": "Price of the branding deal."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the image representing the branding deal.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "price",
+        "imageUrl"
+      ]
+    },
+    "PortfolioProject": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PortfolioProject",
+      "type": "object",
+      "description": "Represents a project in the portfolio.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the portfolio project."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the portfolio project."
+        },
+        "shortDescription": {
+          "type": "string",
+          "description": "Short description of the portfolio project."
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the portfolio project."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the image representing the project.",
+          "format": "uri"
+        },
+        "demoUrl": {
+          "type": "string",
+          "description": "URL of the project demo.",
+          "format": "uri"
+        },
+        "category": {
+          "type": "string",
+          "description": "Category of the portfolio project (e.g., Web Dev, App Dev, Chatbot)."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "shortDescription",
+        "description",
+        "imageUrl",
+        "demoUrl",
+        "category"
+      ]
+    },
+    "BlogPost": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "BlogPost",
+      "type": "object",
+      "description": "Represents a blog post.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the blog post."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the blog post."
+        },
+        "shortDescription": {
+          "type": "string",
+          "description": "Short description or excerpt of the blog post."
+        },
+        "content": {
+          "type": "string",
+          "description": "Full content of the blog post."
+        },
+        "publicationDate": {
+          "type": "string",
+          "description": "Date and time the blog post was published.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "shortDescription",
+        "content",
+        "publicationDate"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/contact_form_submissions/{contactFormSubmissionId}",
+        "definition": {
+          "entityName": "ContactFormSubmission",
+          "schema": {
+            "$ref": "#/backend/entities/ContactFormSubmission"
+          },
+          "description": "Stores contact form submissions from the website. Anyone can create a document, but only authorized users (e.g., Francisco) can read them.",
+          "params": [
+            {
+              "name": "contactFormSubmissionId",
+              "description": "Unique identifier for the contact form submission."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/branding_deals/{brandingDealId}",
+        "definition": {
+          "entityName": "BrandingDeal",
+          "schema": {
+            "$ref": "#/backend/entities/BrandingDeal"
+          },
+          "description": "Stores branding deals offered on the website. Only authorized users can create, read, update, or delete branding deals.",
+          "params": [
+            {
+              "name": "brandingDealId",
+              "description": "Unique identifier for the branding deal."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/portfolio_projects/{portfolioProjectId}",
+        "definition": {
+          "entityName": "PortfolioProject",
+          "schema": {
+            "$ref": "#/backend/entities/PortfolioProject"
+          },
+          "description": "Stores portfolio projects. Only authorized users can create, read, update, or delete portfolio projects.",
+          "params": [
+            {
+              "name": "portfolioProjectId",
+              "description": "Unique identifier for the portfolio project."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/blog_posts/{blogPostId}",
+        "definition": {
+          "entityName": "BlogPost",
+          "schema": {
+            "$ref": "#/backend/entities/BlogPost"
+          },
+          "description": "Stores blog posts. Only authorized users can create, read, update, or delete blog posts.",
+          "params": [
+            {
+              "name": "blogPostId",
+              "description": "Unique identifier for the blog post."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to store data for Francisco M.'s portfolio website, including contact form submissions, branding deals, portfolio projects, and blog posts. The structure prioritizes simplicity and security. Contact form submissions are stored in a top-level collection. Branding deals, portfolio projects, and blog posts are also stored in top-level collections. This segregation simplifies security rules, as each collection has distinct access requirements.  Each top-level collection allows for easy querying and management of the data. This structure ensures authorization independence as no subcollections are used, which can improve the security and integrity of the data, and enables secure `list` operations."
+  }
+}
