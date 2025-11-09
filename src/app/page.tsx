@@ -321,7 +321,7 @@ export default function Home() {
                 <Code className="h-6 w-6" />
               </div>
               <h3 className="font-headline text-xl font-semibold">Web Development</h3>
-              <p className="text-muted-foreground">Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
+              <p className="text-muted-foreground">I build modern, responsive, and user-friendly websites that help businesses establish a strong online presence and engage their audience effectively.</p>
             </CardContent>
             <CardFooter className="justify-center">
                 <Button asChild variant="outline">
@@ -337,7 +337,7 @@ export default function Home() {
                 <Smartphone className="h-6 w-6" />
               </div>
               <h3 className="font-headline text-xl font-semibold">App Development</h3>
-              <p className="text-muted-foreground">Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
+              <p className="text-muted-foreground">I create intuitive mobile and web apps designed for seamless performance and a smooth user experience across all devices.</p>
             </CardContent>
             <CardFooter className="justify-center">
                 <Button asChild variant="outline">
@@ -352,8 +352,8 @@ export default function Home() {
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Bot className="h-6 w-6" />
               </div>
-              <h3 className="font-headline text-xl font-semibold">Chatbot Building</h3>
-              <p className="text-muted-foreground">Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
+              <h3 className="font-headline text-xl font-semibold">Chatbot Development</h3>
+              <p className="text-muted-foreground">I develop smart chatbots that automate communication, improve customer support, and enhance user interaction for businesses.</p>
             </CardContent>
             <CardFooter className="justify-center">
                 <Button asChild variant="outline">
@@ -369,7 +369,7 @@ export default function Home() {
                 <Palette className="h-6 w-6" />
               </div>
               <h3 className="font-headline text-xl font-semibold">Branding</h3>
-              <p className="text-muted-foreground">Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
+              <p className="text-muted-foreground">I craft unique brand identities, including logos, banners, posters, and stickers, that help businesses stand out and connect with their audience.</p>
             </CardContent>
             <CardFooter className="justify-center">
                 <Button asChild variant="outline">
@@ -814,3 +814,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
