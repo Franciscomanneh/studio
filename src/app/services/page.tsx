@@ -27,8 +27,8 @@ const detailedServices = [
       "Fast loading times and optimized performance",
       "SEO-friendly structure and implementation",
     ],
-    priceRange: "$3,000 - $15,000+",
-    timeline: "4-12 weeks",
+    priceRange: "D2500 - D5000",
+    timeline: "1-2 weeks",
     idealFor: "Businesses, startups, e-commerce stores",
   },
   {
@@ -40,8 +40,8 @@ const detailedServices = [
       "Intuitive user interface design",
       "Push notifications and real-time updates",
     ],
-    priceRange: "$10,000 - $50,000+",
-    timeline: "8-20 weeks",
+    priceRange: "D7000 - D12000",
+    timeline: "3-6 weeks",
     idealFor: "Startups, established businesses, MVPs",
   },
   {
@@ -53,8 +53,8 @@ const detailedServices = [
       "Multi-platform integration (WhatsApp, Telegram, Web)",
       "Custom training on your data",
     ],
-    priceRange: "$2,000 - $25,000+",
-    timeline: "3-8 weeks",
+    priceRange: "D3000 - D5000",
+    timeline: "2-4 weeks",
     idealFor: "Customer service, e-commerce, healthcare",
   },
   {
@@ -66,8 +66,8 @@ const detailedServices = [
       "Brand guidelines and style guides",
       "Business cards and stationery",
     ],
-    priceRange: "$1,500 - $10,000+",
-    timeline: "2-6 weeks",
+    priceRange: "D300 - D500",
+    timeline: "1 week",
     idealFor: "New businesses, rebranding, startups",
   },
 ];
