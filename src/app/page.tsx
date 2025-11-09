@@ -183,7 +183,6 @@ export default function Home() {
   const webProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'web');
   const appProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'app');
   const chatbotProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'ai' || p.category === 'chatbot');
-  const brandingProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'branding');
 
 
   const categoryMap: { [key: string]: typeof allProjects } = {
@@ -285,24 +284,24 @@ export default function Home() {
       
       <section id="vision-mission" className="container text-center">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-          <div className="rounded-lg bg-gradient-to-br from-orange-400 to-orange-500 p-8 text-primary-foreground shadow-lg">
+          <div className="rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 p-8 text-primary-foreground shadow-lg">
             <div className="flex flex-col items-center gap-4 text-center md:flex-row md:items-start md:text-left">
               <Lightbulb className="h-8 w-8 shrink-0" />
               <div>
-                <h3 className="mb-2 font-headline text-2xl font-bold">Our Vision</h3>
+                <h3 className="mb-2 font-headline text-2xl font-bold">Vision</h3>
                 <p className="opacity-90">
-                  We strive to maintain a close long-term relationship with existing as well as potential clients in quest for innovative prospects.
+                  To be a trusted leader in web development, app creation, and branding, known for transforming ideas into impactful digital experiences while maintaining quality, flexibility, and client satisfaction.
                 </p>
               </div>
             </div>
           </div>
-          <div className="rounded-lg bg-gradient-to-br from-orange-400 to-orange-500 p-8 text-primary-foreground shadow-lg">
+          <div className="rounded-lg bg-gradient-to-br from-orange-400 to-pink-500 p-8 text-primary-foreground shadow-lg">
             <div className="flex flex-col items-center gap-4 text-center md:flex-row md:items-start md:text-left">
               <Briefcase className="h-8 w-8 shrink-0" />
               <div>
-                <h3 className="mb-2 font-headline text-2xl font-bold">Our Mission</h3>
+                <h3 className="mb-2 font-headline text-2xl font-bold">Mission</h3>
                 <p className="opacity-90">
-                  Support businesses in helping their motive to grow digitally. We acquire, contrivance, and deliver as promised.
+                  To create innovative, user-friendly digital solutions that help businesses and individuals grow, combining creativity, technology, and strategic design to deliver exceptional results.
                 </p>
               </div>
             </div>
