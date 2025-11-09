@@ -183,7 +183,7 @@ export default function ServicesPage() {
 
       <section id="what-i-can-build" className="py-12 md:py-24 text-center">
         <div className="text-center">
-            <h2 className="font-headline text-4xl font-bold">What I Can Build For You</h2>
+            <h2 className="font-headline text-4xl font-bold">Service Overview</h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
             Comprehensive digital solutions tailored to your business needs and goals.
             </p>
