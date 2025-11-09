@@ -108,7 +108,7 @@ const reviews = [
 const serviceImages: { [key: string]: string | undefined } = {
   'Web Development': PORTFOLIO_PROJECTS.find(p => p.category === 'web')?.image.imageUrl,
   'App Development': PORTFOLIO_PROJECTS.find(p => p.category === 'app')?.image.imageUrl,
-  'Chatbot Development': PORTFOLIO_PROJECTS.find(p => p.category === 'ai')?.image.imageUrl,
+  'Chatbot Development': PORTFOLIO_PROJECTS.find(p => p.category === 'chatbot')?.image.imageUrl,
   'Branding': 'https://picsum.photos/seed/branding/600/400', // Assuming no branding project in PORTFOLIO_PROJECTS
 };
 
