@@ -245,14 +245,11 @@ export default function Home() {
             )}
           </div>
           <div className="space-y-6 text-center">
-            <p className="font-medium uppercase text-muted-foreground">My Biography</p>
             <h1 className="font-headline text-4xl font-bold md:text-5xl">
-              A Lead UI Designer & Web Developer Based In UK
+              About Me
             </h1>
             <p className="text-lg text-muted-foreground">
-              I love Graphic design and Photography and have been working on my
-              portfolio since 2016. I can give your business a new Creative start right
-              away! Contact me and we will discuss your projects!
+              I’m Francisco M., a passionate Web & App Developer and Branding Expert with over 8 years of professional experience and 4 years of learning in the digital space. I love creating clean, modern, and user-focused designs that bring ideas to life. Working with my dedicated and flexible team, I deliver high-quality, creative solutions that help brands grow and stand out.
             </p>
 
             <div className="flex items-center justify-center gap-4">
@@ -818,11 +815,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
-
-    
-
-
-
-
