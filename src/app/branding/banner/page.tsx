@@ -17,7 +17,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from '@/components/ui/badge';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
 
@@ -63,12 +63,22 @@ const reviews = [
 export default function BannerCatalogPage() {
     const heroBg = PlaceHolderImages.find((img) => img.id === 'hero-bg');
     const { toast } = useToast();
-    const [likedItems, setLikedItems] = useState<string[]>([]);
+    const [likedItems, setLikedItems] = useState<Record<string, number>>({});
+
+    useEffect(() => {
+        // Initialize likes with a random number for each item
+        const initialLikes = banners.reduce((acc, banner) => {
+            acc[banner.src] = Math.floor(Math.random() * 50) + 10; // Random likes between 10 and 60
+            return acc;
+        }, {} as Record<string, number>);
+        setLikedItems(initialLikes);
+    }, []);
 
     const handleLike = (src: string) => {
-        setLikedItems(prev => 
-            prev.includes(src) ? prev.filter(item => item !== src) : [...prev, src]
-        );
+        setLikedItems(prev => ({
+            ...prev,
+            [src]: prev[src] + 1
+        }));
     };
 
     const handleShare = async (src: string) => {
@@ -154,12 +164,15 @@ export default function BannerCatalogPage() {
                         />
                     </DialogTrigger>
                     <div className="absolute inset-0 bg-black/20 opacity-0 transition-opacity group-hover:opacity-100" />
-                    <div className="absolute bottom-4 right-4 flex gap-2 opacity-0 transition-opacity group-hover:opacity-100">
-                        <Button size="icon" variant="secondary" className="rounded-full" onClick={() => handleLike(banner.src)}>
-                        <Heart className={`h-5 w-5 ${likedItems.includes(banner.src) ? 'fill-red-500 text-red-500' : ''}`} />
-                        </Button>
+                    <div className="absolute bottom-4 right-4 flex items-center gap-2 opacity-0 transition-opacity group-hover:opacity-100">
+                        <div className="flex items-center gap-1 text-white text-sm font-bold rounded-full bg-black/30 p-1.5">
+                            <Button size="icon" variant="ghost" className="rounded-full h-6 w-6 text-white hover:bg-transparent hover:text-red-500" onClick={() => handleLike(banner.src)}>
+                                <Heart className={`h-5 w-5 fill-current`} />
+                            </Button>
+                            <span>{likedItems[banner.src] || 0}</span>
+                        </div>
                         <Button size="icon" variant="secondary" className="rounded-full" onClick={() => handleShare(banner.src)}>
-                        <Share2 className="h-5 w-5" />
+                            <Share2 className="h-5 w-5" />
                         </Button>
                     </div>
                 </CardContent>
@@ -170,7 +183,7 @@ export default function BannerCatalogPage() {
                     alt={banner.alt}
                     width={1200}
                     height={600}
-                    className="w-full h-auto object-contain rounded-lg"
+                    className="w-full h-auto max-h-[90vh] object-contain rounded-lg"
                 />
                  <DialogClose className="absolute -top-2 -right-2 rounded-full bg-background p-1 text-muted-foreground opacity-100 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
                     <X className="h-5 w-5" />
