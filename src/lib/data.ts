@@ -1,3 +1,4 @@
+
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import type { ImagePlaceholder } from '@/lib/placeholder-images';
 
@@ -308,18 +309,18 @@ export const BLOG_POSTS = [
 
 export const TEAM_MEMBERS = [
   {
-    name: 'Jane Doe',
-    role: 'Project Manager',
+    name: 'Amadou Bah',
+    role: 'Graphic Designer',
     image: getImage('team-member-1'),
   },
   {
-    name: 'John Smith',
-    role: 'Lead Designer',
+    name: 'Amie Samba',
+    role: 'Marketing Manager',
     image: getImage('team-member-2'),
   },
   {
-    name: 'Sarah Lee',
-    role: 'Marketing Head',
+    name: 'Peter Mendy',
+    role: 'Sales Manager',
     image: getImage('team-member-3'),
   },
 ];
@@ -367,5 +368,7 @@ export const LOGOS = [
   { src: 'https://picsum.photos/seed/17/200/100', alt: 'Client Logo 17' },
   { src: 'https://picsum.photos/seed/18/200/100', alt: 'Client Logo 18' },
 ];
+
+    
 
     
