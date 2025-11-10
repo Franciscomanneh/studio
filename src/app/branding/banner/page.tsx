@@ -1,8 +1,10 @@
 
+'use client';
+
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Heart, Share2, Users, Clock, Code, Rocket, Star } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Heart, Share2, Users, Clock, Code, Rocket, Star, X } from 'lucide-react';
 import { TEAM_MEMBERS, HOW_I_WORK_STEPS, FAQS } from '@/lib/data';
 import {
   Accordion,
@@ -10,10 +12,13 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Dialog, DialogContent, DialogTrigger, DialogClose } from "@/components/ui/dialog";
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from '@/components/ui/badge';
+import { useState } from 'react';
+import { useToast } from '@/hooks/use-toast';
 
 
 const banners = [
@@ -57,6 +62,41 @@ const reviews = [
 
 export default function BannerCatalogPage() {
     const heroBg = PlaceHolderImages.find((img) => img.id === 'hero-bg');
+    const { toast } = useToast();
+    const [likedItems, setLikedItems] = useState<string[]>([]);
+
+    const handleLike = (src: string) => {
+        setLikedItems(prev => 
+            prev.includes(src) ? prev.filter(item => item !== src) : [...prev, src]
+        );
+    };
+
+    const handleShare = async (src: string) => {
+        const shareData = {
+            title: 'Check out this banner design!',
+            text: 'I found this amazing banner on Francisco M.\'s portfolio.',
+            url: window.location.origin + `/branding/banner#${src}`,
+        };
+        try {
+            if (navigator.share) {
+                await navigator.share(shareData);
+            } else {
+                await navigator.clipboard.writeText(shareData.url);
+                toast({
+                    title: "Link Copied!",
+                    description: "The link to this banner has been copied to your clipboard.",
+                });
+            }
+        } catch (error) {
+            console.error('Error sharing:', error);
+            toast({
+                variant: 'destructive',
+                title: "Sharing Failed",
+                description: "Could not share this item at the moment.",
+            });
+        }
+    };
+
   return (
     <div>
         <section id="hero-banner" className="relative py-24 text-center md:py-32">
@@ -95,26 +135,43 @@ export default function BannerCatalogPage() {
 
       <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2">
         {banners.map((banner, index) => (
-          <Card key={index} className="group relative overflow-hidden">
-            <CardContent className="p-0">
-              <Image
-                src={banner.src}
-                alt={banner.alt}
-                width={600}
-                height={300}
-                className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-black/20 opacity-0 transition-opacity group-hover:opacity-100" />
-              <div className="absolute bottom-4 right-4 flex gap-2 opacity-0 transition-opacity group-hover:opacity-100">
-                <Button size="icon" variant="secondary" className="rounded-full">
-                  <Heart className="h-5 w-5" />
-                </Button>
-                <Button size="icon" variant="secondary" className="rounded-full">
-                  <Share2 className="h-5 w-5" />
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+           <Dialog key={index}>
+            <Card className="group relative overflow-hidden" id={banner.src}>
+                <CardContent className="p-0">
+                    <DialogTrigger asChild>
+                        <Image
+                            src={banner.src}
+                            alt={banner.alt}
+                            width={600}
+                            height={300}
+                            className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105 cursor-pointer"
+                        />
+                    </DialogTrigger>
+                    <div className="absolute inset-0 bg-black/20 opacity-0 transition-opacity group-hover:opacity-100" />
+                    <div className="absolute bottom-4 right-4 flex gap-2 opacity-0 transition-opacity group-hover:opacity-100">
+                        <Button size="icon" variant="secondary" className="rounded-full" onClick={() => handleLike(banner.src)}>
+                        <Heart className={`h-5 w-5 ${likedItems.includes(banner.src) ? 'fill-red-500 text-red-500' : ''}`} />
+                        </Button>
+                        <Button size="icon" variant="secondary" className="rounded-full" onClick={() => handleShare(banner.src)}>
+                        <Share2 className="h-5 w-5" />
+                        </Button>
+                    </div>
+                </CardContent>
+            </Card>
+            <DialogContent className="p-0 border-0 max-w-5xl bg-transparent shadow-none">
+                <Image
+                    src={banner.src}
+                    alt={banner.alt}
+                    width={1200}
+                    height={600}
+                    className="w-full h-auto object-contain rounded-lg"
+                />
+                 <DialogClose className="absolute -top-2 -right-2 rounded-full bg-background p-1 text-muted-foreground opacity-100 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
+                    <X className="h-5 w-5" />
+                    <span className="sr-only">Close</span>
+                </DialogClose>
+            </DialogContent>
+          </Dialog>
         ))}
       </div>
 
@@ -260,3 +317,5 @@ export default function BannerCatalogPage() {
     </div>
   );
 }
+
+    
