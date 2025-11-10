@@ -11,10 +11,12 @@ import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { chatWithBot, ChatMessage } from '@/ai/flows/chatbot-flow';
 
+const initialBotMessage: ChatMessage = { role: 'model', content: "Hello! I'm Francisco's AI assistant. How can I help you explore his work or book a consultation?" };
+
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'model', content: "Hello! I'm Francisco's AI assistant. How can I help you explore his work or book a consultation?" }
+    initialBotMessage
   ]);
   const [input, setInput] = useState('');
   const [isPending, setIsPending] = useState(false);
@@ -32,13 +34,13 @@ export default function Chatbot() {
     if (!input.trim()) return;
 
     const userMessage: ChatMessage = { role: 'user', content: input };
-    setMessages((prev) => [...prev, userMessage]);
+    const newMessages = [...messages, userMessage];
+    setMessages(newMessages);
     setInput('');
     setIsPending(true);
 
     try {
-        const history: ChatMessage[] = [...messages, userMessage];
-        const botResponse = await chatWithBot(history);
+        const botResponse = await chatWithBot(newMessages);
         
         let responseText = '';
         if (typeof botResponse === 'string') {
