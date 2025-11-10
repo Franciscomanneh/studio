@@ -20,7 +20,7 @@ export default function CtaSection() {
             </Link>
           </Button>
           <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white/10 hover:text-white">
-            <Link href="/contact">Schedule Call</Link>
+            <Link href="https://wa.me/2203137203" target="_blank">Schedule Call</Link>
           </Button>
         </div>
       </div>
