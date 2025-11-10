@@ -17,10 +17,11 @@ import { Badge } from '@/components/ui/badge';
 
 
 const posters = [
-  { src: 'https://picsum.photos/seed/poster1/300/400', alt: 'Poster 1' },
-  { src: 'https://picsum.photos/seed/poster2/300/400', alt: 'Poster 2' },
-  { src: 'https://picsum.photos/seed/poster3/300/400', alt: 'Poster 3' },
-  { src: 'https://picsum.photos/seed/poster4/300/400', alt: 'Poster 4' },
+  { src: 'https://drive.google.com/uc?export=view&id=1aA31Usc5vajmPNQSJlT_DI9J5i-nQjIm', alt: 'Poster 1' },
+  { src: 'https://drive.google.com/uc?export=view&id=1ECCHtSPNeooIwPaa_OK7COF7almIO-Dr', alt: 'Poster 2' },
+  { src: 'https://drive.google.com/uc?export=view&id=1HRGmPys7wSLPBQqJ_gxcW1MWAeW3Bg5d', alt: 'Poster 3' },
+  { src: 'https://drive.google.com/uc?export=view&id=13CxJHO3Ho_Gam4uCjxlBEkWB1nfACOgK', alt: 'Poster 4' },
+  { src: 'https://drive.google.com/uc?export=view&id=13zraRh0R5XV0ajSQtqQ44bm2onEJ8f9o', alt: 'Poster 5' },
 ];
 
 const workProcessIcons: { [key: string]: React.ElementType } = {
