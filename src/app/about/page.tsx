@@ -46,9 +46,9 @@ const reviews = [
     rating: 5,
   },
   {
-    name: 'Samantha Lee',
-    role: 'Founder, Creative Designs',
-    review: "I'm blown away by the quality of work and the attention to detail. They took my vision and turned it into a beautiful, functional reality. I couldn't be happier with the result and the collaborative process.",
+    name: 'Modoulamin Fatajo',
+    role: 'CEO, Konko Group consultation ahencies',
+    review: "Francisco's team delivered a digital solution that perfectly captured our brand's essence. Their strategic approach to both design and development was exceptional, resulting in a seamless user experience that has significantly boosted our client engagement. Their professionalism and commitment to quality are second to none. Highly recommended for any business looking to elevate their online presence.",
     avatar: 'https://picsum.photos/seed/rev2/100/100',
     rating: 5,
   },
