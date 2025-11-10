@@ -63,7 +63,7 @@ const reviews = [
 
 
 export default function AboutPage() {
-  const profilePic = PlaceHolderImages.find((img) => img.id === 'profile-pic');
+  const profilePic = PlaceHolderImages.find((img) => img.id === 'about-profile-pic');
   const heroBg = PlaceHolderImages.find((img) => img.id === 'hero-bg');
 
   return (
@@ -397,3 +397,5 @@ export default function AboutPage() {
     </div>
   );
 }
+
+    
