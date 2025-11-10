@@ -35,9 +35,9 @@ const workProcessIcons: { [key: string]: React.ElementType } = {
 
 const reviews = [
   {
-    name: 'Nathaniel Boima',
-    role: 'Student',
-    review: 'Seeing this truly inspires me and fuels my desire to continue learning and growing in the tech world. I had the great privilege of attending Francisco Manneh’s extra web development classes, and I must say, the experience had a profound impact on both my personal growth and academic journey. His unique teaching style, passion for technology, and deep understanding of the field have opened my eyes to new possibilities in web development and beyond. I now feel more motivated, focused, and determined to pursue a career in tech with even greater enthusiasm. Being mentored by someone as brilliant as Francisco Manneh is a blessing, and I genuinely wish to continue learning from tech geniuses like him. His influence has been a turning point in my educational path.',
+    name: 'Isatou Manjang',
+    role: 'Lead Marketer',
+    review: 'Working with Francisco was a seamless experience. He transformed our marketing goals into a high-performing website that has dramatically improved our lead generation. His understanding of digital marketing and web development is a rare combination. The results speak for themselves.',
     avatar: 'https://picsum.photos/seed/rev1/100/100',
     rating: 5,
   },
@@ -49,9 +49,9 @@ const reviews = [
     rating: 5,
   },
   {
-    name: 'David Chen',
-    role: 'Marketing Director, InnovateX',
-    review: 'The new branding and website have significantly boosted our online presence. Their strategic approach to design and UX has made a real impact on our engagement metrics. Highly recommended!',
+    name: 'Sajor Fatty',
+    role: 'CEO at the salon',
+    review: 'Our salon needed a fresh, modern online presence, and Francisco delivered beyond our expectations. He created a beautiful and easy-to-navigate website that our clients love. The booking system he implemented has been a game-changer for our business.',
     avatar: 'https://picsum.photos/seed/rev3/100/100',
     rating: 5,
   }
@@ -262,3 +262,5 @@ export default function LogoCatalogPage() {
     </div>
   );
 }
+
+    
