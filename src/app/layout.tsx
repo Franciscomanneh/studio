@@ -8,6 +8,7 @@ import Footer from '@/components/layout/footer';
 import { ThemeProvider } from '@/components/theme-provider';
 import CtaSection from '@/components/layout/cta-section';
 import { FirebaseClientProvider } from '@/firebase';
+import Chatbot from '@/components/chatbot';
 
 export const metadata: Metadata = {
   title: 'Francisco M. - App Developer',
@@ -43,6 +44,7 @@ export default function RootLayout({
               <CtaSection />
               <Footer />
             </div>
+            <Chatbot />
             <Toaster />
           </ThemeProvider>
         </FirebaseClientProvider>
