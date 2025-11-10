@@ -7,16 +7,9 @@ import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from '@/components/ui/badge';
 
-const TikTokIcon = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" {...props}>
-        <path d="M21.643 8.357c-1.071-.107-1.5-.75-1.5-1.5V6.75a2.25 2.25 0 00-2.25-2.25h-1.5a2.25 2.25 0 00-2.25 2.25v8.625c0 1.956-1.518 3.548-3.415 3.593A3.5 3.5 0 118.53 15.375v-1.125c0-.938.619-1.75 1.5-2.071.88-.322 1.5-.964 1.5-1.929V6.75A4.5 4.5 0 0115.75 2.25h1.5a4.5 4.5 0 014.5 4.5v1.5c0 .354.022.704.064.993.106.733.42 1.405.878 1.95.05.059.09.124.12.195.122.293.186.621.186.956v1.443c0 1.242-1.008 2.25-2.25 2.25h-1.5a2.25 2.25 0 01-2.25-2.25v-1.5c0-1.243 1.007-2.25 2.25-2.25h.125c.062 0 .125-.004.187-.012a2.49 2.49 0 00.938-.288c.187-.08.368-.17.54-.27.43-.248.748-.6.938-1.05.093-.225.15-.469.16-.712.011-.25.015-.5.015-.75z"/>
-    </svg>
-);
-
 const socialLinks = [
   { icon: Youtube, href: '#', label: 'YouTube' },
   { icon: Facebook, href: '#', label: 'Facebook' },
-  { icon: TikTokIcon, href: '#', label: 'TikTok' },
   { icon: MessageCircle, href: 'https://wa.me/2203137203', label: 'WhatsApp' },
   { icon: Linkedin, href: '#', label: 'LinkedIn' },
 ];
