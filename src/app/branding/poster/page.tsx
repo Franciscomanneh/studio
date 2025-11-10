@@ -81,19 +81,25 @@ export default function PosterCatalogPage() {
             if (navigator.share) {
                 await navigator.share(shareData);
             } else {
+                throw new Error("Web Share API not supported");
+            }
+        } catch (error) {
+            console.error('Error sharing:', error);
+            // Fallback to clipboard
+            try {
                 await navigator.clipboard.writeText(shareData.url);
                 toast({
                     title: "Link Copied!",
                     description: "The link to this poster has been copied to your clipboard.",
                 });
+            } catch (copyError) {
+                 console.error('Error copying to clipboard:', copyError);
+                 toast({
+                    variant: 'destructive',
+                    title: "Sharing Failed",
+                    description: "Could not share or copy the link at this moment.",
+                });
             }
-        } catch (error) {
-            console.error('Error sharing:', error);
-            toast({
-                variant: 'destructive',
-                title: "Sharing Failed",
-                description: "Could not share this item at the moment.",
-            });
         }
     };
 
