@@ -20,9 +20,6 @@ export default function CtaSection() {
               Free Consultation <Star className="ml-2 h-4 w-4" />
             </Link>
           </Button>
-          <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white/10 hover:text-white">
-            <Link href="https://wa.me/2203137203" target="_blank">WhatsApp Me</Link>
-          </Button>
         </div>
       </div>
     </section>
