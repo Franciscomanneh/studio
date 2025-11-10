@@ -9,12 +9,16 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from '@/components/ui/badge';
 
 const logos = [
-  { src: 'https://picsum.photos/seed/logo1/300/300', alt: 'Logo 1', category: 'logo' },
-  { src: 'https://picsum.photos/seed/logo2/300/300', alt: 'Logo 2', category: 'logo' },
-  { src: 'https://picsum.photos/seed/logo3/300/300', alt: 'Logo 3', category: 'logo' },
-  { src: 'https://picsum.photos/seed/logo4/300/300', alt: 'Logo 4', category: 'logo' },
-  { src: 'https://picsum.photos/seed/logo5/300/300', alt: 'Logo 5', category: 'logo' },
-  { src: 'https://picsum.photos/seed/logo6/300/300', alt: 'Logo 6', category: 'logo' },
+  { src: "https://drive.google.com/uc?export=view&id=1k3rTSo5M3HwQrFPLSwIs9I_vVpj3nY6i", alt: "Logo 1", category: 'logo' },
+  { src: "https://drive.google.com/uc?export=view&id=1HZm0B7eWCKnUyp64n9SK7QIJ7KIt0jNT", alt: "Logo 2", category: 'logo' },
+  { src: "https://drive.google.com/uc?export=view&id=1eETkdMDsAnFQP6UPUVywLIMzFaCyU7Zq", alt: "Logo 3", category: 'logo' },
+  { src: "https://drive.google.com/uc?export=view&id=1dEBfpX6sgTm4m7bcDJTOhze5dtoEmNCh", alt: "Logo 4", category: 'logo' },
+  { src: "https://drive.google.com/uc?export=view&id=1JPcvKQK-9Kj-VeZ0Ay-315kIXO40MLu-", alt: "Logo 5", category: 'logo' },
+  { src: "https://drive.google.com/uc?export=view&id=1s1sFlxbzTZcyddDmpXpA2zkqdt-XTqcL", alt: "Logo 6", category: 'logo' },
+  { src: "https://drive.google.com/uc?export=view&id=1p6ye7XTDRyUnu3G-4M3Y9wa--ezWTZaL", alt: "Logo 7", category: 'logo' },
+  { src: "https://drive.google.com/uc?export=view&id=1GVF1yni2DLUx7-gezG93ufNVuZfb9NST", alt: "Logo 8", category: 'logo' },
+  { src: "https://drive.google.com/uc?export=view&id=1_FZi9Kui-I4u9__oiEZKwahLrY6zE5J_", alt: "Logo 9", category: 'logo' },
+  { src: "https://drive.google.com/uc?export=view&id=1VvYYzeJMSxAtGl1kbI0EJZDV4lPmfeXq", alt: "Logo 10", category: 'logo' },
 ];
 
 const posters = [
