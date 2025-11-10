@@ -105,6 +105,8 @@ export default function ContactPage() {
                 <a
                   key={link.label}
                   href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex h-10 w-10 items-center justify-center rounded-md border text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
                   aria-label={link.label}
                 >
@@ -150,5 +152,3 @@ export default function ContactPage() {
     </div>
   );
 }
-
-    

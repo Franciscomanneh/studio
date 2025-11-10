@@ -58,7 +58,7 @@ export default function Footer() {
              <div className="mt-4 flex gap-4">
               {socialLinks.map((social) => (
                 <Button key={social.label} variant="ghost" size="icon" asChild className="rounded-full bg-gray-700 text-white hover:bg-primary">
-                  <Link href={social.href} aria-label={social.label}>
+                  <Link href={social.href} aria-label={social.label} target="_blank" rel="noopener noreferrer">
                     <social.icon className="h-5 w-5" />
                   </Link>
                 </Button>
@@ -80,5 +80,3 @@ export default function Footer() {
     </footer>
   );
 }
-
-    
