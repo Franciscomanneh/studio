@@ -251,7 +251,7 @@ export default function BannerCatalogPage() {
         </div>
         <div className="mt-12 text-center">
             <Button asChild size="lg" variant="outline">
-                <Link href="#" target="_blank">See All Reviews</Link>
+                <Link href="https://share.google/ScomtQlg39AY1ToBO" target="_blank">See All Reviews</Link>
             </Button>
         </div>
       </section>
@@ -260,5 +260,3 @@ export default function BannerCatalogPage() {
     </div>
   );
 }
-
-    
