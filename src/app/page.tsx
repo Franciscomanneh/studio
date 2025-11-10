@@ -118,9 +118,9 @@ const serviceHighlights = [
 
 const reviews = [
   {
-    name: 'Alex Johnson',
-    role: 'CEO, TechCorp',
-    review: 'Working with them was a game-changer. Their expertise in web development and design resulted in a product that exceeded our expectations. The team is professional, responsive, and incredibly talented.',
+    name: 'Nathaniel Boima',
+    role: 'Student',
+    review: 'Seeing this truly inspires me and fuels my desire to continue learning and growing in the tech world. I had the great privilege of attending Francisco Manneh’s extra web development classes, and I must say, the experience had a profound impact on both my personal growth and academic journey. His unique teaching style, passion for technology, and deep understanding of the field have opened my eyes to new possibilities in web development and beyond. I now feel more motivated, focused, and determined to pursue a career in tech with even greater enthusiasm. Being mentored by someone as brilliant as Francisco Manneh is a blessing, and I genuinely wish to continue learning from tech geniuses like him. His influence has been a turning point in my educational path.',
     avatar: 'https://picsum.photos/seed/rev1/100/100',
     rating: 5,
   },
