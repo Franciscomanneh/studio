@@ -65,6 +65,11 @@ export default function Footer() {
           <p className="text-sm">
             © {new Date().getFullYear()} Francisco M. All Rights Reserved.
           </p>
+          <div className="mt-4 flex justify-center gap-x-6 text-sm">
+            <Link href="#" className="hover:text-white">Terms of Service</Link>
+            <Link href="#" className="hover:text-white">Privacy Policy</Link>
+            <Link href="#" className="hover:text-white">Cookie Policy</Link>
+          </div>
         </div>
       </div>
     </footer>
