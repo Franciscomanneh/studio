@@ -244,7 +244,7 @@ export const PORTFOLIO_PROJECTS = [
     description: 'Patient management app with appointment scheduling and telemedicine capabilities.',
     image: getImage('app-project-1'),
     tags: ['React Native', 'Firebase', 'Twilio'],
-    demoUrl: '#',
+    demoUrl: 'https://snake-game-six-ruby.vercel.app/',
     featured: true,
   },
   {
@@ -340,7 +340,7 @@ export const PORTFOLIO_PROJECTS = [
   {
     category: 'app',
     title: 'Snake Game',
-    description: 'A classic snake game built with web technologies.',
+    description: 'A classic snake game built with web technologies, now showcased as a mobile app concept.',
     image: getImage('snake-game-project'),
     tags: ['JavaScript', 'HTML', 'CSS'],
     demoUrl: 'https://snake-game-six-ruby.vercel.app/',
