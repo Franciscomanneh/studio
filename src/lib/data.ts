@@ -284,7 +284,7 @@ export const PORTFOLIO_PROJECTS = [
     featured: false,
   },
   {
-    category: 'web',
+    category: 'app',
     title: 'Fra-Amie\'s Resto',
     description: 'A website for a restaurant, showcasing the menu and ambiance.',
     image: getImage('web-project-1'),
@@ -311,7 +311,7 @@ export const PORTFOLIO_PROJECTS = [
     featured: false,
   },
   {
-    category: 'web',
+    category: 'chatbot',
     title: 'WhatsApp Chat Clone',
     description: 'A front-end clone of the WhatsApp chat interface.',
     image: getImage('chatbot-project-1'),
@@ -338,7 +338,7 @@ export const PORTFOLIO_PROJECTS = [
     featured: false,
   },
   {
-    category: 'web',
+    category: 'app',
     title: 'Snake Game',
     description: 'A classic snake game built with web technologies.',
     image: getImage('snake-game-project'),
