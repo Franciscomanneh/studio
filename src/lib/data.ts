@@ -337,6 +337,15 @@ export const PORTFOLIO_PROJECTS = [
     demoUrl: 'https://franciscomanneh.github.io/Fra-s-Kitchen-main/',
     featured: false,
   },
+  {
+    category: 'web',
+    title: 'Snake Game',
+    description: 'A classic snake game built with web technologies.',
+    image: getImage('snake-game-project'),
+    tags: ['JavaScript', 'HTML', 'CSS'],
+    demoUrl: 'https://snake-game-six-ruby.vercel.app/',
+    featured: false,
+  },
 ];
 
 
