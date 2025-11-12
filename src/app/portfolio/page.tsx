@@ -97,7 +97,7 @@ export default function PortfolioPage() {
                       <Badge variant="outline" className="capitalize">{project.category.replace(/-/g, ' ')}</Badge>
                       <Button asChild variant="link" className="p-0">
                         <Link href={project.demoUrl} target="_blank">
-                          Learn More <ArrowRight className="ml-2 h-4 w-4" />
+                          View <ArrowRight className="ml-2 h-4 w-4" />
                         </Link>
                       </Button>
                     </CardFooter>
@@ -111,3 +111,5 @@ export default function PortfolioPage() {
     </div>
   );
 }
+
+    

@@ -256,6 +256,87 @@ export const PORTFOLIO_PROJECTS = [
     demoUrl: '#',
     featured: false,
   },
+  {
+    category: 'web',
+    title: 'The Gambia: Our Homeland',
+    description: 'A cultural and informational website celebrating The Gambia.',
+    image: getImage('web-project-2'),
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    demoUrl: 'https://franciscomanneh.github.io/the-Gambia-our-homeland/',
+    featured: false,
+  },
+  {
+    category: 'web',
+    title: 'ST Landing Page',
+    description: 'A dynamic and responsive landing page for ST.',
+    image: getImage('web-project-1'),
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    demoUrl: 'https://franciscomanneh.github.io/ST/',
+    featured: false,
+  },
+  {
+    category: 'web',
+    title: 'Multipurpose Website Template',
+    description: 'A versatile template suitable for various business needs.',
+    image: getImage('web-project-2'),
+    tags: ['HTML', 'CSS', 'Bootstrap'],
+    demoUrl: 'https://franciscomanneh.github.io/multipurpose/',
+    featured: false,
+  },
+  {
+    category: 'web',
+    title: 'Fra-Amie\'s Resto',
+    description: 'A website for a restaurant, showcasing the menu and ambiance.',
+    image: getImage('web-project-1'),
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    demoUrl: 'https://franciscomanneh.github.io/Fra-Amie-s-Resto/',
+    featured: true,
+  },
+  {
+    category: 'web',
+    title: 'Personal Portfolio',
+    description: 'A personal portfolio website to showcase projects and skills.',
+    image: getImage('web-project-2'),
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    demoUrl: 'https://franciscomanneh.github.io/franciscomanneh-web-main/',
+    featured: false,
+  },
+  {
+    category: 'web',
+    title: 'Mantum Website',
+    description: 'A clean and professional website for the Mantum brand.',
+    image: getImage('web-project-1'),
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    demoUrl: 'https://franciscomanneh.github.io/mantum-website/',
+    featured: false,
+  },
+  {
+    category: 'web',
+    title: 'WhatsApp Chat Clone',
+    description: 'A front-end clone of the WhatsApp chat interface.',
+    image: getImage('chatbot-project-1'),
+    tags: ['HTML', 'CSS'],
+    demoUrl: 'https://franciscomanneh.github.io/WhatsApp-Chat-ScreenShort/',
+    featured: false,
+  },
+  {
+    category: 'web',
+    title: 'Fra\'s Shopping',
+    description: 'An online shopping website interface.',
+    image: getImage('web-project-2'),
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    demoUrl: 'https://franciscomanneh.github.io/fra-s-shopping-main/',
+    featured: false,
+  },
+  {
+    category: 'web',
+    title: 'Fra\'s Kitchen',
+    description: 'A recipe and cooking blog website.',
+    image: getImage('web-project-1'),
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    demoUrl: 'https://franciscomanneh.github.io/Fra-s-Kitchen-main/',
+    featured: false,
+  },
 ];
 
 
@@ -368,6 +449,8 @@ export const LOGOS = [
   { src: 'https://picsum.photos/seed/17/200/100', alt: 'Client Logo 17' },
   { src: 'https://picsum.photos/seed/18/200/100', alt: 'Client Logo 18' },
 ];
+
+    
 
     
 
