@@ -422,7 +422,7 @@ export const FAQS = [
   },
   {
     question: "How much does a new website or app cost?",
-    answer: "The cost varies greatly depending on the project's scope and complexity. I offer a free consultation to discuss your specific needs and can provide a detailed quote afterward. My goal is to provide transparent pricing with no hidden fees."
+    answer: "The cost varies greatly depending on the project\'s scope and complexity. I offer a free consultation to discuss your specific needs and can provide a detailed quote afterward. My goal is to provide transparent pricing with no hidden fees."
   },
   {
     question: "Do you offer support after the project is launched?",
@@ -458,6 +458,8 @@ export const LOGOS = [
   { src: 'https://picsum.photos/seed/17/200/100', alt: 'Client Logo 17' },
   { src: 'https://picsum.photos/seed/18/200/100', alt: 'Client Logo 18' },
 ];
+
+    
 
     
 
