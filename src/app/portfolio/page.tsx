@@ -26,7 +26,7 @@ export default function PortfolioPage() {
             />
             )}
             <div className="container relative">
-                <Badge>My Work</Badge>
+                <Badge>Website Development</Badge>
                 <h1 className="mt-4 font-headline text-4xl font-bold md:text-6xl">
                     Building Modern, Responsive Websites
                 </h1>
