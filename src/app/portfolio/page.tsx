@@ -42,7 +42,7 @@ export default function PortfolioPage() {
         </section>
     <div id="portfolio-gallery" className="container py-12 md:py-24 text-center">
       <div className="text-center">
-        <h1 className="font-headline text-4xl font-bold md:text-5xl">My Portfolio</h1>
+        <h1 className="font-headline text-4xl font-bold md:text-5xl">Website Sample I Built</h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
           A selection of my work, showcasing my skills in creating digital solutions.
         </p>
