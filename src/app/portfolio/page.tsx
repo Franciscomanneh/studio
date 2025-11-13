@@ -45,7 +45,7 @@ export default function PortfolioPage() {
         <h1 className="font-headline text-4xl font-bold md:text-5xl">Website Sample I Built</h1>
         <Alert className="mt-4 bg-yellow-100 border-yellow-300 text-yellow-800 dark:bg-yellow-900/30 dark:border-yellow-700/50 dark:text-yellow-300">
             <AlertDescription className="text-center font-medium">
-            ⚠️ This is a demo version. Some answers or actions may not be functional.
+            Take a tour of our demo website and get inspired for your own projects!
             </AlertDescription>
         </Alert>
       </div>
