@@ -8,6 +8,7 @@ import { PORTFOLIO_PROJECTS } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { ArrowRight } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Alert, AlertDescription } from '@/components/ui/alert';
 
 export default function AppPortfolioPage() {
   const appProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'app');
@@ -43,9 +44,11 @@ export default function AppPortfolioPage() {
     <div id="portfolio-gallery" className="container py-12 md:py-24 text-center">
       <div className="text-center">
         <h1 className="font-headline text-4xl font-bold md:text-5xl">App Projects</h1>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-          A selection of my app development work.
-        </p>
+        <Alert className="mt-4 bg-yellow-100 border-yellow-300 text-yellow-800 dark:bg-yellow-900/30 dark:border-yellow-700/50 dark:text-yellow-300">
+            <AlertDescription className="text-center font-medium">
+            ⚠️ This is a demo version. Some answers or actions may not be functional.
+            </AlertDescription>
+        </Alert>
       </div>
 
       <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
