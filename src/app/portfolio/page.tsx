@@ -43,7 +43,7 @@ export default function PortfolioPage() {
     <div id="portfolio-gallery" className="container py-12 md:py-24 text-center">
       <div className="text-center">
         <h1 className="font-headline text-4xl font-bold md:text-5xl">Website Sample I Built</h1>
-        <Alert className="mt-4 bg-yellow-100 border-yellow-300 text-yellow-800 dark:bg-yellow-900/30 dark:border-yellow-700/50 dark:text-yellow-300">
+        <Alert className="mt-4 bg-green-100 border-green-300 text-green-800 dark:bg-green-900/30 dark:border-green-700/50 dark:text-green-300">
             <AlertDescription className="text-center font-medium">
             Take a tour of our demo website and get inspired for your own projects!
             </AlertDescription>
