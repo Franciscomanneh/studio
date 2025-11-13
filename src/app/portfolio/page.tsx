@@ -28,10 +28,10 @@ export default function PortfolioPage() {
             <div className="container relative">
                 <Badge>My Work</Badge>
                 <h1 className="mt-4 font-headline text-4xl font-bold md:text-6xl">
-                    Digital Solutions Showcase
+                    Building Modern, Responsive Websites
                 </h1>
                 <p className="mx-auto mt-6 max-w-3xl text-lg text-muted-foreground">
-                    Explore a selection of my projects, from web and mobile apps to AI chatbots and branding.
+                    We craft websites that are fast, user-friendly, and visually stunning to help your business grow online.
                 </p>
                 <div className="mt-8 flex justify-center gap-4">
                     <Button asChild size="lg">
