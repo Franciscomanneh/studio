@@ -82,7 +82,7 @@ export default function LogoCatalogPage() {
     const handleLike = (src: string) => {
         setLikedItems(prev => ({
             ...prev,
-            [src]: prev[src] + 1
+            [src]: (prev[src] || 0) + 1
         }));
     };
 
@@ -341,5 +341,3 @@ export default function LogoCatalogPage() {
     </div>
   );
 }
-
-    

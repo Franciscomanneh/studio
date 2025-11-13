@@ -76,7 +76,7 @@ export default function PosterCatalogPage() {
     const handleLike = (src: string) => {
         setLikedItems(prev => ({
             ...prev,
-            [src]: prev[src] + 1
+            [src]: (prev[src] || 0) + 1
         }));
     };
 
@@ -335,5 +335,3 @@ export default function PosterCatalogPage() {
     </div>
   );
 }
-
-    

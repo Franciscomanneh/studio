@@ -66,7 +66,7 @@ export default function BannerCatalogPage() {
     const [likedItems, setLikedItems] = useState<Record<string, number>>({});
 
     useEffect(() => {
-        // Initialize likes with a random number for each item
+        // Initialize likes with a random number for each item, only on the client
         const initialLikes = banners.reduce((acc, banner) => {
             acc[banner.src] = Math.floor(Math.random() * 50) + 10; // Random likes between 10 and 60
             return acc;
@@ -77,7 +77,7 @@ export default function BannerCatalogPage() {
     const handleLike = (src: string) => {
         setLikedItems(prev => ({
             ...prev,
-            [src]: prev[src] + 1
+            [src]: (prev[src] || 0) + 1
         }));
     };
 
@@ -336,5 +336,3 @@ export default function BannerCatalogPage() {
     </div>
   );
 }
-
-    
