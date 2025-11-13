@@ -37,9 +37,9 @@ export const NAV_LINKS: Array<{
     label: 'Portfolio',
     href: '/portfolio',
     subLinks: [
-      { href: '/portfolio?category=Web', label: 'Web' },
-      { href: '/portfolio?category=App', label: 'App' },
-      { href: '/portfolio?category=Chatbots', label: 'Chatbots' },
+      { href: '/portfolio', label: 'Web' },
+      { href: '/portfolio/app', label: 'App' },
+      { href: '/portfolio/chatbot', label: 'Chatbots' },
     ],
   },
   { href: '/blog', label: 'Blog' },
@@ -252,7 +252,7 @@ export const PORTFOLIO_PROJECTS = [
     description: 'Patient management app with appointment scheduling and telemedicine capabilities.',
     image: getImage('app-project-1'),
     tags: ['React Native', 'Firebase', 'Twilio'],
-    demoUrl: 'https://snake-game-six-ruby.vercel.app/',
+    demoUrl: '#',
     featured: true,
   },
   {
@@ -474,3 +474,4 @@ export const LOGOS = [
     
 
     
+

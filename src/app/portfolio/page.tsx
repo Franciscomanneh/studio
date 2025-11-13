@@ -10,7 +10,7 @@ import { ArrowRight } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function PortfolioPage() {
-  const allProjects = PORTFOLIO_PROJECTS;
+  const webProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'web');
   const heroBg = PlaceHolderImages.find((img) => img.id === 'hero-bg');
 
   return (
@@ -49,7 +49,7 @@ export default function PortfolioPage() {
       </div>
 
       <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {allProjects.map((project) => (
+        {webProjects.map((project) => (
           <Card key={project.title} className="group flex flex-col overflow-hidden">
               <CardHeader className="p-0 relative">
                   <Link href={project.demoUrl} target="_blank">
