@@ -33,7 +33,15 @@ export const NAV_LINKS: Array<{
       { href: '/branding/banner', label: 'Banner' },
     ],
   },
-  { href: '/portfolio', label: 'Portfolio' },
+  {
+    label: 'Portfolio',
+    href: '/portfolio',
+    subLinks: [
+      { href: '/portfolio?category=Web', label: 'Web' },
+      { href: '/portfolio?category=App', label: 'App' },
+      { href: '/portfolio?category=Chatbots', label: 'Chatbots' },
+    ],
+  },
   { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -335,6 +343,15 @@ export const PORTFOLIO_PROJECTS = [
     image: getImage('web-project-1'),
     tags: ['HTML', 'CSS', 'JavaScript'],
     demoUrl: 'https://franciscomanneh.github.io/Fra-s-Kitchen-main/',
+    featured: false,
+  },
+  {
+    category: 'app',
+    title: 'Snake Game',
+    description: 'A classic snake game built with modern web technologies.',
+    image: getImage('snake-game-project'),
+    tags: ['React', 'JavaScript', 'HTML', 'CSS'],
+    demoUrl: 'https://snake-game-six-ruby.vercel.app/',
     featured: false,
   },
 ];

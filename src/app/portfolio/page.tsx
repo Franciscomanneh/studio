@@ -1,4 +1,5 @@
 
+'use client';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -8,10 +9,23 @@ import { PORTFOLIO_PROJECTS } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { ArrowRight } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useSearchParams } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 const categories = ['All', 'Web', 'App', 'Chatbots'];
 
 export default function PortfolioPage() {
+  const searchParams = useSearchParams();
+  const initialCategory = searchParams.get('category') || 'All';
+  const [activeTab, setActiveTab] = useState(initialCategory);
+
+  useEffect(() => {
+    const category = searchParams.get('category');
+    if (category && categories.includes(category)) {
+      setActiveTab(category);
+    }
+  }, [searchParams]);
+  
   const allProjects = PORTFOLIO_PROJECTS;
   const webProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'web');
   const appProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'app');
@@ -62,7 +76,7 @@ export default function PortfolioPage() {
         </p>
       </div>
 
-      <Tabs defaultValue="All" className="mt-12 w-full">
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="mt-12 w-full">
         <TabsList className="grid w-full grid-cols-1 sm:w-auto sm:grid-cols-4">
           {categories.map((category) => (
             <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
@@ -111,5 +125,3 @@ export default function PortfolioPage() {
     </div>
   );
 }
-
-    

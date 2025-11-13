@@ -27,6 +27,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useSearchParams } from 'next/navigation';
 
 const workProcessIcons: { [key: string]: React.ElementType } = {
   Consult: Users,
@@ -178,6 +179,17 @@ export default function Home() {
   const heroBg = PlaceHolderImages.find((img) => img.id === 'hero-bg');
   const youtubeThumbnail = PlaceHolderImages.find((img) => img.id === 'youtube-thumbnail');
   
+  const searchParams = useSearchParams();
+  const initialCategory = searchParams.get('category') || 'All';
+  const [activeTab, setActiveTab] = useState(initialCategory);
+
+  useEffect(() => {
+    const category = searchParams.get('category');
+    if (category && categories.includes(category)) {
+      setActiveTab(category);
+    }
+  }, [searchParams]);
+
   const categories = ['All', 'Web', 'App', 'Chatbots'];
   const allProjects = PORTFOLIO_PROJECTS;
   const webProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'web');
@@ -534,7 +546,7 @@ export default function Home() {
           </p>
         </div>
 
-        <Tabs defaultValue="All" className="mt-12 w-full">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="mt-12 w-full">
           <TabsList className="grid w-full grid-cols-1 sm:w-auto sm:grid-cols-4">
             {categories.map((category) => (
               <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
@@ -814,5 +826,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
