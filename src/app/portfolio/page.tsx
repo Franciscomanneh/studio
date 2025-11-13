@@ -3,43 +3,15 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { PORTFOLIO_PROJECTS } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { ArrowRight } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { useSearchParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
-
-const categories = ['All', 'Web', 'App', 'Chatbots'];
 
 export default function PortfolioPage() {
-  const searchParams = useSearchParams();
-  const initialCategory = searchParams.get('category') || 'All';
-  const [activeTab, setActiveTab] = useState(initialCategory);
-
-  useEffect(() => {
-    const category = searchParams.get('category');
-    if (category && categories.includes(category)) {
-      setActiveTab(category);
-    }
-  }, [searchParams]);
-  
   const allProjects = PORTFOLIO_PROJECTS;
-  const webProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'web');
-  const appProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'app');
-  const chatbotProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'ai' || p.category === 'chatbot');
-  const brandingProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'branding');
   const heroBg = PlaceHolderImages.find((img) => img.id === 'hero-bg');
-
-  const categoryMap: { [key: string]: typeof allProjects } = {
-    'All': allProjects,
-    'Web': webProjects,
-    'App': appProjects,
-    'Chatbots': chatbotProjects,
-    'Branding': brandingProjects,
-  }
 
   return (
     <div>
@@ -76,51 +48,40 @@ export default function PortfolioPage() {
         </p>
       </div>
 
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="mt-12 w-full">
-        <TabsList className="grid w-full grid-cols-1 sm:w-auto sm:grid-cols-4">
-          {categories.map((category) => (
-            <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
-          ))}
-        </TabsList>
-        {categories.map((category) => (
-          <TabsContent key={category} value={category} className="mt-8">
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {(categoryMap[category] || []).map((project) => (
-                <Card key={project.title} className="group flex flex-col overflow-hidden">
-                    <CardHeader className="p-0 relative">
-                        <Link href={project.demoUrl} target="_blank">
-                            <Image
-                                src={project.image.imageUrl}
-                                alt={project.image.description}
-                                data-ai-hint={project.image.imageHint}
-                                width={600}
-                                height={400}
-                                className="aspect-video w-full object-cover"
-                            />
-                        </Link>
-                        {project.featured && <Badge className="absolute top-4 right-4">Featured</Badge>}
-                    </CardHeader>
-                    <CardContent className="flex-1 p-6 text-left">
-                        <h3 className="font-headline text-xl font-bold">{project.title}</h3>
-                        <p className="mt-2 text-muted-foreground">{project.description}</p>
-                        <div className="mt-4 flex flex-wrap gap-2">
-                            {project.tags.map(tag => <Badge key={tag} variant="secondary">{tag}</Badge>)}
-                        </div>
-                    </CardContent>
-                    <CardFooter className="flex justify-between items-center">
-                      <Badge variant="outline" className="capitalize">{project.category.replace(/-/g, ' ')}</Badge>
-                      <Button asChild variant="link" className="p-0">
-                        <Link href={project.demoUrl} target="_blank">
-                          View <ArrowRight className="ml-2 h-4 w-4" />
-                        </Link>
-                      </Button>
-                    </CardFooter>
-                </Card>
-              ))}
-            </div>
-          </TabsContent>
+      <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {allProjects.map((project) => (
+          <Card key={project.title} className="group flex flex-col overflow-hidden">
+              <CardHeader className="p-0 relative">
+                  <Link href={project.demoUrl} target="_blank">
+                      <Image
+                          src={project.image.imageUrl}
+                          alt={project.image.description}
+                          data-ai-hint={project.image.imageHint}
+                          width={600}
+                          height={400}
+                          className="aspect-video w-full object-cover"
+                      />
+                  </Link>
+                  {project.featured && <Badge className="absolute top-4 right-4">Featured</Badge>}
+              </CardHeader>
+              <CardContent className="flex-1 p-6 text-left">
+                  <h3 className="font-headline text-xl font-bold">{project.title}</h3>
+                  <p className="mt-2 text-muted-foreground">{project.description}</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                      {project.tags.map(tag => <Badge key={tag} variant="secondary">{tag}</Badge>)}
+                  </div>
+              </CardContent>
+              <CardFooter className="flex justify-between items-center">
+                <Badge variant="outline" className="capitalize">{project.category.replace(/-/g, ' ')}</Badge>
+                <Button asChild variant="link" className="p-0">
+                  <Link href={project.demoUrl} target="_blank">
+                    View <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </CardFooter>
+          </Card>
         ))}
-      </Tabs>
+      </div>
     </div>
     </div>
   );
