@@ -44,15 +44,57 @@
     },
     {
       "id": "web-project-1",
-      "description": "A screenshot of a web development project.",
-      "imageUrl": "https://images.unsplash.com/photo-1748609339084-ea43ec1b8fbb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3ZWJzaXRlJTIwZGFzaGJvYXJkfGVufDB8fHx8MTc2MjUxMjA5OXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "website dashboard"
+      "description": "A screenshot of The Gambia project website.",
+      "imageUrl": "https://drive.google.com/uc?export=download&id=1ju4hjJi87T0lr58ycoKPTBioTo9ecO9w",
+      "imageHint": "website homepage"
     },
     {
       "id": "web-project-2",
-      "description": "A screenshot of another web development project.",
-      "imageUrl": "https://images.unsplash.com/photo-1487014679447-9f8336841d58?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxlY29tbWVyY2UlMjB3ZWJzaXRlfGVufDB8fHx8MTc2MjQ0NTgwM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "A screenshot of ST Landing Page project.",
+      "imageUrl": "https://drive.google.com/uc?export=download&id=1ixWGtka-xc-ug3Gc-tzvXI378nK_bav2",
+      "imageHint": "website landing page"
+    },
+    {
+      "id": "web-project-3",
+      "description": "A screenshot of Multipurpose Website Template.",
+      "imageUrl": "https://drive.google.com/uc?export=download&id=1ixWGtka-xc-ug3Gc-tzvXI378nK_bav2",
+      "imageHint": "website template"
+    },
+    {
+      "id": "web-project-4",
+      "description": "A screenshot of Fra-Amie's Resto website.",
+      "imageUrl": "https://drive.google.com/uc?export=download&id=1ixWGtka-xc-ug3Gc-tzvXI378nK_bav2",
+      "imageHint": "restaurant website"
+    },
+    {
+      "id": "web-project-5",
+      "description": "A screenshot of a personal portfolio website.",
+      "imageUrl": "https://drive.google.com/uc?export=download&id=1ixWGtka-xc-ug3Gc-tzvXI378nK_bav2",
+      "imageHint": "portfolio website"
+    },
+    {
+      "id": "web-project-6",
+      "description": "A screenshot of Mantum Website.",
+      "imageUrl": "https://drive.google.com/uc?export=download&id=1KTw59wQWGheWYKDzvoiuHcr5yCl9FN3M",
+      "imageHint": "professional website"
+    },
+    {
+      "id": "web-project-7",
+      "description": "A screenshot of a WhatsApp Chat Clone.",
+      "imageUrl": "https://drive.google.com/uc?export=download&id=1A0ePSUZtUUmcNkcHOUq_EjIqq1i7XrbZ",
+      "imageHint": "chat interface"
+    },
+    {
+      "id": "web-project-8",
+      "description": "A screenshot of Fra's Shopping website.",
+      "imageUrl": "https://drive.google.com/uc?export=download&id=1NjH6sgjp7whNDvi5aWrGrzqGB_JcT1gw",
       "imageHint": "ecommerce website"
+    },
+    {
+      "id": "web-project-9",
+      "description": "A screenshot of Fra's Kitchen website.",
+      "imageUrl": "https://drive.google.com/uc?export=download&id=1hHckhQOHBelbrL6HWbMAN3PwnKpYeCv6",
+      "imageHint": "food blog"
     },
     {
       "id": "app-project-1",
