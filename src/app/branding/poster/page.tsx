@@ -173,7 +173,7 @@ export default function PosterCatalogPage() {
                         alt={poster.alt}
                         width={800}
                         height={1200}
-                        className="aspect-[3/4] w-full object-cover transition-transform duration-300 group-hover:scale-105 cursor-pointer"
+                        className="aspect-[3/4] w-full object-contain transition-transform duration-300 group-hover:scale-105 cursor-pointer"
                     />
                 </DialogTrigger>
                 <div className="absolute inset-0 bg-black/20 opacity-0 transition-opacity group-hover:opacity-100" />

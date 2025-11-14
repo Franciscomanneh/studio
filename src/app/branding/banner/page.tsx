@@ -177,7 +177,7 @@ export default function BannerCatalogPage() {
                             alt={banner.alt}
                             width={600}
                             height={300}
-                            className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105 cursor-pointer"
+                            className="aspect-video w-full object-contain transition-transform duration-300 group-hover:scale-105 cursor-pointer"
                         />
                     </DialogTrigger>
                     <div className="absolute inset-0 bg-black/20 opacity-0 transition-opacity group-hover:opacity-100" />
