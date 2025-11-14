@@ -21,11 +21,25 @@ import { useState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
 const posters = [
-  { src: 'https://drive.google.com/uc?export=view&id=1aA31Usc5vajmPNQSJlT_DI9J5i-nQjIm', alt: 'Poster 1' },
-  { src: 'https://drive.google.com/uc?export=view&id=1ECCHtSPNeooIwPaa_OK7COF7almIO-Dr', alt: 'Poster 2' },
-  { src: 'https://drive.google.com/uc?export=view&id=1HRGmPys7wSLPBQqJ_gxcW1MWAeW3Bg5d', alt: 'Poster 3' },
-  { src: 'https://drive.google.com/uc?export=view&id=13CxJHO3Ho_Gam4uCjxlBEkWB1nfACOgK', alt: 'Poster 4' },
-  { src: 'https://drive.google.com/uc?export=view&id=13zraRh0R5XV0ajSQtqQ44bm2onEJ8f9o', alt: 'Poster 5' },
+  { src: "https://drive.google.com/uc?export=download&id=1AIjxGnYhKVms8n-VTYWCs-qbGEhL8ih1", alt: "Poster 1" },
+  { src: "https://drive.google.com/uc?export=download&id=1tGTes38JK4_nlDH0B5Fu7qYeopGZ2V_0", alt: "Poster 2" },
+  { src: "https://drive.google.com/uc?export=download&id=1pzovmEhofPDHrmklRQWzsvi07WNousQW", alt: "Poster 3" },
+  { src: "https://drive.google.com/uc?export=download&id=1XsUf6BZ5qijxnLVfIfxUoTmIoW9Zv0E7", alt: "Poster 4" },
+  { src: "https://drive.google.com/uc?export=download&id=1FQYh_nvokMsxxhxW7-in1b5lI5rMnfCV", alt: "Poster 5" },
+  { src: "https://drive.google.com/uc?export=download&id=1_QE4zm5rb9tYNBBqksIt_7mvQtgcK5-W", alt: "Poster 6" },
+  { src: "https://drive.google.com/uc?export=download&id=1XByRT265eSj4WhfPZ2opCBWeNNHbLoC4", alt: "Poster 7" },
+  { src: "https://drive.google.com/uc?export=download&id=1AJlWvnDbOsxyntmVVx6Iub49d9oUI-Ca", alt: "Poster 8" },
+  { src: "https://drive.google.com/uc?export=download&id=1YoKUsXi0t8CZdhqO9tC-V0NRFwMBQHvd", alt: "Poster 9" },
+  { src: "https://drive.google.com/uc?export=download&id=1d0vFnmpLrsA8B1CetF5NBIHPDd79G9lq", alt: "Poster 10" },
+  { src: "https://drive.google.com/uc?export=download&id=1TABqLWz4Fw7BZGEK80aJj_nO92Wm68sK", alt: "Poster 11" },
+  { src: "https://drive.google.com/uc?export=download&id=1vK2ZKTqLsiHsUW3Grv-AKZEFiuAk4B9O", alt: "Poster 12" },
+  { src: "https://drive.google.com/uc?export=download&id=1m2iDZBPiVvm5MhtdX7cxb6KWfcZBss9E", alt: "Poster 13" },
+  { src: "https://drive.google.com/uc?export=download&id=1cr8MDnQNVtKX4DTFOje9LAMTA0BLkCsB", alt: "Poster 14" },
+  { src: "https://drive.google.com/uc?export=download&id=1N10Aop3eojSU191nSY70VUm3FfV63E6R", alt: "Poster 15" },
+  { src: "https://drive.google.com/uc?export=download&id=1Ba0iq1lQGRXobbK7n87T0dJf80pJeKcD", alt: "Poster 16" },
+  { src: "https://drive.google.com/uc?export=download&id=1glq-Jn3oqOus2Q6CeKD3pAJaYAkCS9kk", alt: "Poster 17" },
+  { src: "https://drive.google.com/uc?export=download&id=1dlESpv444RISpgEc0KxE_0hujRCxRiFh", alt: "Poster 18" },
+  { src: "https://drive.google.com/uc?export=download&id=1zmX14i6IzRQZpb7baRSzx7GhJN5o9pkA", alt: "Poster 19" }
 ];
 
 const workProcessIcons: { [key: string]: React.ElementType } = {
@@ -157,8 +171,8 @@ export default function PosterCatalogPage() {
                     <Image
                         src={poster.src}
                         alt={poster.alt}
-                        width={300}
-                        height={400}
+                        width={800}
+                        height={1200}
                         className="aspect-[3/4] w-full object-cover transition-transform duration-300 group-hover:scale-105 cursor-pointer"
                     />
                 </DialogTrigger>
@@ -181,7 +195,7 @@ export default function PosterCatalogPage() {
                     src={poster.src}
                     alt={poster.alt}
                     width={800}
-                    height={1067}
+                    height={1200}
                     className="w-full h-auto max-h-[90vh] object-contain rounded-lg"
                 />
                  <DialogClose className="absolute -top-2 -right-2 rounded-full bg-background p-1 text-muted-foreground opacity-100 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
