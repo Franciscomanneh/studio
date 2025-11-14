@@ -87,7 +87,7 @@ export default function BrandingPage() {
         </div>
       </div>
       <div className="text-center">
-        <h1 className="font-headline text-4xl font-bold md:text-5xl">Branding</h1>
+        <h1 className="font-headline text-4xl font-bold md:text-5xl">Deals</h1>
       </div>
 
       <Tabs defaultValue="All" className="mt-12 w-full">
