@@ -1,4 +1,3 @@
-
 'use client';
 
 import Image from 'next/image';
@@ -77,13 +76,17 @@ export default function BrandingPage() {
                     Affordable Branding Deals for a Standout Look
                 </h1>
                 <p className="mx-auto mt-6 max-w-3xl text-lg text-muted-foreground">
-                    Explore our professional branding packages, including custom logos, posters, and banners, all at unbeatable prices.
+                    Choose a template, and we’ll customize it to perfectly match your business needs.
                 </p>
                 <div className="mt-8 flex flex-wrap justify-center gap-4">
                     <Button asChild size="lg">
-                    <Link href="#branding-deals">
-                        View All Deals <ArrowRight className="ml-2 h-5 w-5" />
-                    </Link>
+                        <Link href="/contact">Free Consultation</Link>
+                    </Button>
+                    <Button asChild size="lg" variant="outline">
+                        <Link href="https://wa.me/2203137203" target="_blank">
+                            <MessageCircle className="mr-2 h-5 w-5" />
+                            Chat on WhatsApp
+                        </Link>
                     </Button>
                 </div>
             </div>
