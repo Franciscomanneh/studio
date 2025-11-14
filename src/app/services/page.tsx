@@ -223,7 +223,7 @@ export default function ServicesPage() {
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
                             <div>
-                                <h4 className="font-semibold mb-1 flex items-center justify-center gap-1"><DollarSign className="h-4 w-4" /> Price Range</h4>
+                                <h4 className="font-semibold mb-1 flex items-center justify-center gap-1">Price Range</h4>
                                 <p className="text-muted-foreground">D{service.priceRange}</p>
                             </div>
                             <div>
@@ -373,5 +373,3 @@ export default function ServicesPage() {
     </div>
   );
 }
-
-    
