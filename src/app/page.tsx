@@ -217,6 +217,9 @@ export default function Home() {
     },
   ];
 
+  const logoAndPosterDeals = singleBrandingDeals.filter(d => d.category === 'Logo' || d.category === 'Poster');
+  const bannerDeal = singleBrandingDeals.find(d => d.category === 'Banner');
+
 
   return (
     <div className="flex flex-col gap-16 py-12 md:gap-24 md:py-16">
@@ -518,33 +521,60 @@ export default function Home() {
             Special offers on branding packages to give your business a creative boost.
           </p>
         </div>
-        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
-          {singleBrandingDeals.map((deal: any) => (
-            <Card key={deal.title} className="group flex flex-col overflow-hidden text-center">
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+            {logoAndPosterDeals.map((deal: any) => (
+              <Card key={deal.title} className="group flex flex-col overflow-hidden text-center">
+                <CardHeader className="p-0 relative">
+                    <Image
+                      src={deal.image.imageUrl}
+                      alt={deal.image.description}
+                      data-ai-hint={deal.image.imageHint}
+                      width={600}
+                      height={400}
+                      className="w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                </CardHeader>
+                <CardContent className="relative z-10 flex-1 p-6 text-left -mt-16 text-white">
+                    <h3 className="font-headline text-xl font-bold">{deal.title}</h3>
+                    <p className="text-sm opacity-90">{deal.description}</p>
+                </CardContent>
+                <CardFooter className="flex justify-between items-center bg-card p-6">
+                  <p className="font-bold text-lg text-primary">{deal.price}</p>
+                  <Button asChild variant="outline">
+                    <Link href={`/branding?tab=${deal.category}`}>{`View Deal`}</Link>
+                  </Button>
+                </CardFooter>
+              </Card>
+            ))}
+        </div>
+        {bannerDeal && (
+          <div className="mt-8">
+            <Card key={bannerDeal.title} className="group flex flex-col overflow-hidden text-center">
               <CardHeader className="p-0 relative">
                   <Image
-                    src={deal.image.imageUrl}
-                    alt={deal.image.description}
-                    data-ai-hint={deal.image.imageHint}
-                    width={600}
+                    src={bannerDeal.image.imageUrl}
+                    alt={bannerDeal.image.description}
+                    data-ai-hint={bannerDeal.image.imageHint}
+                    width={1200}
                     height={400}
                     className="w-full object-contain transition-transform duration-300 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               </CardHeader>
               <CardContent className="relative z-10 flex-1 p-6 text-left -mt-16 text-white">
-                  <h3 className="font-headline text-xl font-bold">{deal.title}</h3>
-                  <p className="text-sm opacity-90">{deal.description}</p>
+                  <h3 className="font-headline text-xl font-bold">{bannerDeal.title}</h3>
+                  <p className="text-sm opacity-90">{bannerDeal.description}</p>
               </CardContent>
               <CardFooter className="flex justify-between items-center bg-card p-6">
-                <p className="font-bold text-lg text-primary">{deal.price}</p>
+                <p className="font-bold text-lg text-primary">{bannerDeal.price}</p>
                 <Button asChild variant="outline">
-                  <Link href={`/branding?tab=${deal.category}`}>{`View Deal`}</Link>
+                  <Link href={`/branding?tab=${bannerDeal.category}`}>{`View Deal`}</Link>
                 </Button>
               </CardFooter>
             </Card>
-          ))}
-        </div>
+          </div>
+        )}
         <div className="mt-12 text-center">
           <Button asChild size="lg">
             <Link href="/branding">Explore Branding Deals</Link>
@@ -828,3 +858,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
