@@ -629,6 +629,13 @@ export default function Home() {
                         <ProjectCard key={project.title} project={project} />
                     ))}
                 </div>
+                 <div className="mt-8 text-center">
+                    <Button asChild variant="outline">
+                        <Link href="/portfolio">
+                            View More <ArrowRight className="ml-2 h-4 w-4" />
+                        </Link>
+                    </Button>
+                </div>
             </div>
 
             <div>
@@ -641,6 +648,13 @@ export default function Home() {
                         <ProjectCard key={project.title} project={project} />
                     ))}
                 </div>
+                 <div className="mt-8 text-center">
+                    <Button asChild variant="outline">
+                        <Link href="/portfolio/app">
+                            View More <ArrowRight className="ml-2 h-4 w-4" />
+                        </Link>
+                    </Button>
+                </div>
             </div>
 
             <div>
@@ -652,6 +666,13 @@ export default function Home() {
                     {chatbotProjects.map((project) => (
                         <ProjectCard key={project.title} project={project} />
                     ))}
+                </div>
+                 <div className="mt-8 text-center">
+                    <Button asChild variant="outline">
+                        <Link href="/portfolio/chatbot">
+                            View More <ArrowRight className="ml-2 h-4 w-4" />
+                        </Link>
+                    </Button>
                 </div>
             </div>
         </div>
