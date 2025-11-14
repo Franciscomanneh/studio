@@ -148,6 +148,14 @@ export default function BrandingPage() {
             );
           })}
         </div>
+        <div className="mt-16 text-center">
+          <Button asChild size="lg">
+            <Link href="https://wa.me/2203137203" target="_blank">
+              <MessageCircle className="mr-2 h-5 w-5" />
+              Chat on WhatsApp
+            </Link>
+          </Button>
+        </div>
       </section>
 
       <Tabs defaultValue="All" className="mt-12 w-full">
