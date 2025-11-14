@@ -3,7 +3,7 @@
 
 import Image from 'next/image';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Heart, Share2, ArrowRight } from 'lucide-react';
+import { Heart, Share2, ArrowRight, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import Link from 'next/link';
@@ -124,6 +124,14 @@ export default function BrandingPage() {
             </div>
         </TabsContent>
       </Tabs>
+      <div className="mt-16 text-center">
+        <Button asChild size="lg">
+          <Link href="https://wa.me/2203137203" target="_blank">
+            <MessageCircle className="mr-2 h-5 w-5" />
+            Chat on WhatsApp
+          </Link>
+        </Button>
+      </div>
     </div>
     </div>
   );
