@@ -319,15 +319,6 @@ export const PORTFOLIO_PROJECTS = [
     featured: false,
   },
   {
-    category: 'web',
-    title: 'E-Commerce Platform',
-    description: 'Modern e-commerce solution with real-time inventory management.',
-    image: getImage('web-project-1'),
-    tags: ['React', 'Node.js', 'Firebase'],
-    demoUrl: 'https://franciscomanneh.github.io/the-Gambia-our-homeland/',
-    featured: false,
-  },
-  {
     category: 'app',
     title: 'Snake Game',
     description: 'A classic snake game built with modern web technologies.',
