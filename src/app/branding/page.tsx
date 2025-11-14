@@ -10,25 +10,28 @@ import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from '@/components/ui/badge';
 import { HOW_I_WORK_STEPS } from '@/lib/data';
+import { useSearchParams } from 'next/navigation';
+import { useEffect, useState } from 'react';
+
 
 const logos = [
-  { src: "https://drive.google.com/uc?export=download&id=11llg-W90QQHjuuen8Udx3EydyHlJXAHH", alt: "Logo 1", category: 'logo', price: "D100" },
-  { src: "https://drive.google.com/uc?export=download&id=1AJBlrJHHtc-Zr1Iysii5q0dlYvj3izv5", alt: "Logo 2", category: 'logo', price: "D100" },
-  { src: "https://drive.google.com/uc?export=download&id=17qyanQL42xb3PadGznjCpegDcGN1_Dy7", alt: "Logo 3", category: 'logo', price: "D100" },
-  { src: "https://drive.google.com/uc?export=download&id=15OwDHu3WqpBWjmmsR25bcSw93cGKE6kN", alt: "Logo 5", category: 'logo', price: "D100" },
-  { src: "https://drive.google.com/uc?export=download&id=1f9THcI-zNrGrTmuQnCdDHuXw6gYPPtI-", alt: "Logo 6", category: 'logo', price: "D100" },
-  { src: "https://drive.google.com/uc?export=download&id=1MlgABV7gW-wElH-5l2ngB9XRQqe7nFsx", alt: "Logo 7", category: 'logo', price: "D100" },
+  { src: "https://drive.google.com/uc?export=download&id=11llg-W90QQHjuuen8Udx3EydyHlJXAHH", alt: "Logo 1", category: 'Logo', price: "D100" },
+  { src: "https://drive.google.com/uc?export=download&id=1AJBlrJHHtc-Zr1Iysii5q0dlYvj3izv5", alt: "Logo 2", category: 'Logo', price: "D100" },
+  { src: "https://drive.google.com/uc?export=download&id=17qyanQL42xb3PadGznjCpegDcGN1_Dy7", alt: "Logo 3", category: 'Logo', price: "D100" },
+  { src: "https://drive.google.com/uc?export=download&id=15OwDHu3WqpBWjmmsR25bcSw93cGKE6kN", alt: "Logo 5", category: 'Logo', price: "D100" },
+  { src: "https://drive.google.com/uc?export=download&id=1f9THcI-zNrGrTmuQnCdDHuXw6gYPPtI-", alt: "Logo 6", category: 'Logo', price: "D100" },
+  { src: "https://drive.google.com/uc?export=download&id=1MlgABV7gW-wElH-5l2ngB9XRQqe7nFsx", alt: "Logo 7", category: 'Logo', price: "D100" },
 ];
 
 const posters = [
-  { src: "https://drive.google.com/uc?export=download&id=1AIjxGnYhKVms8n-VTYWCs-qbGEhL8ih1", alt: "Poster 1", category: 'poster', price: "D150" },
-  { src: "https://drive.google.com/uc?export=download&id=1tGTes38JK4_nlDH0B5Fu7qYeopGZ2V_0", alt: "Poster 2", category: 'poster', price: "D150" },
-  { src: "https://drive.google.com/uc?export=download&id=1pzovmEhofPDHrmklRQWzsvi07WNousQW", alt: "Poster 3", category: 'poster', price: "D150" },
+  { src: "https://drive.google.com/uc?export=download&id=1AIjxGnYhKVms8n-VTYWCs-qbGEhL8ih1", alt: "Poster 1", category: 'Poster', price: "D150" },
+  { src: "https://drive.google.com/uc?export=download&id=1tGTes38JK4_nlDH0B5Fu7qYeopGZ2V_0", alt: "Poster 2", category: 'Poster', price: "D150" },
+  { src: "https://drive.google.com/uc?export=download&id=1pzovmEhofPDHrmklRQWzsvi07WNousQW", alt: "Poster 3", category: 'Poster', price: "D150" },
 ];
 
 const banners = [
-    { src: "https://drive.google.com/uc?export=download&id=150pnPLY41mrzaZdtf_1jmaNhDBecrw7x", alt: "Banner 1", category: 'banner', price: "D250" },
-    { src: "https://drive.google.com/uc?export=download&id=1UkoUhCrW1uR89MF0dx1M-vOFFqEIUzIi", alt: "Banner 2", category: 'banner', price: "D250" },
+    { src: "https://drive.google.com/uc?export=download&id=150pnPLY41mrzaZdtf_1jmaNhDBecrw7x", alt: "Banner 1", category: 'Banner', price: "D250" },
+    { src: "https://drive.google.com/uc?export=download&id=1UkoUhCrW1uR89MF0dx1M-vOFFqEIUzIi", alt: "Banner 2", category: 'Banner', price: "D250" },
 ];
 
 const allItems = [...logos, ...posters, ...banners];
@@ -53,6 +56,16 @@ const workProcessIcons: { [key: string]: React.ElementType } = {
 
 export default function BrandingPage() {
     const heroBg = PlaceHolderImages.find((img) => img.id === 'hero-bg');
+    const searchParams = useSearchParams();
+    const tab = searchParams.get('tab');
+    const [activeTab, setActiveTab] = useState(tab || 'All');
+
+    useEffect(() => {
+        if (tab && categories.includes(tab)) {
+            setActiveTab(tab);
+        }
+    }, [tab]);
+
 
     const renderCard = (item: typeof allItems[0], index: number) => (
         <Card key={`${item.category}-${index}`} className="group flex flex-col overflow-hidden text-center">
@@ -60,9 +73,9 @@ export default function BrandingPage() {
                 <Image
                     src={item.src}
                     alt={item.alt}
-                    width={item.category === 'poster' ? 800 : 600}
-                    height={item.category === 'poster' ? 1200 : (item.category === 'banner' ? 300 : 500)}
-                    className={`w-full object-contain transition-transform duration-300 group-hover:scale-105 ${item.category === 'poster' ? 'aspect-[3/4]' : (item.category === 'banner' ? 'aspect-video' : 'aspect-square')}`}
+                    width={item.category === 'Poster' ? 800 : 600}
+                    height={item.category === 'Poster' ? 1200 : (item.category === 'Banner' ? 300 : 500)}
+                    className={`w-full object-contain transition-transform duration-300 group-hover:scale-105 ${item.category === 'Poster' ? 'aspect-[3/4]' : (item.category === 'Banner' ? 'aspect-video' : 'aspect-square')}`}
                 />
             </CardHeader>
             <CardContent className="flex-1 p-6 text-left">
@@ -71,7 +84,7 @@ export default function BrandingPage() {
             <CardFooter className="flex justify-between items-center bg-card p-6">
                 <p className="font-bold text-lg text-primary">{item.price}</p>
                 <Button asChild variant="outline">
-                  <Link href={`/branding/${item.category}`}>View Deal</Link>
+                  <Link href={`/branding/${item.category.toLowerCase()}`}>View Deal</Link>
                 </Button>
             </CardFooter>
         </Card>
@@ -158,7 +171,7 @@ export default function BrandingPage() {
         </div>
       </section>
 
-      <Tabs defaultValue="All" className="mt-12 w-full">
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="mt-12 w-full">
         <TabsList className="grid w-full grid-cols-1 sm:w-auto sm:grid-cols-4">
           {categories.map((category) => (
             <TabsTrigger key={category} value={category}>{category}</TabsTrigger>

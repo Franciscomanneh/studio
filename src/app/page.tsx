@@ -180,6 +180,13 @@ export default function Home() {
   const youtubeThumbnail = PlaceHolderImages.find((img) => img.id === 'youtube-thumbnail');
   
   const allProjects = PORTFOLIO_PROJECTS;
+  
+  const singleBrandingDeals = [
+    { ...BRANDING_DEALS.find(d => d.title === 'Logo Designs'), price: 'D100', category: 'Logo' },
+    { ...BRANDING_DEALS.find(d => d.title === 'Posters'), price: 'D150', category: 'Poster' },
+    { ...BRANDING_DEALS.find(d => d.title === 'Banners'), price: 'D250', category: 'Banner' },
+  ].filter(Boolean);
+
 
   return (
     <div className="flex flex-col gap-16 py-12 md:gap-24 md:py-16">
@@ -474,7 +481,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="branding-deals" className="container text-center">
+       <section id="branding-deals" className="container text-center">
         <div className="text-center">
           <h2 className="font-headline text-4xl font-bold">Branding Deals</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
@@ -482,7 +489,7 @@ export default function Home() {
           </p>
         </div>
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
-          {BRANDING_DEALS.slice(0, 3).map((deal) => (
+          {singleBrandingDeals.map((deal: any) => (
             <Card key={deal.title} className="group flex flex-col overflow-hidden text-center">
               <CardHeader className="p-0 relative">
                   <Image
@@ -491,7 +498,7 @@ export default function Home() {
                     data-ai-hint={deal.image.imageHint}
                     width={600}
                     height={400}
-                    className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="w-full object-contain transition-transform duration-300 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               </CardHeader>
@@ -502,7 +509,7 @@ export default function Home() {
               <CardFooter className="flex justify-between items-center bg-card p-6">
                 <p className="font-bold text-lg text-primary">{deal.price}</p>
                 <Button asChild variant="outline">
-                  <Link href="/branding">View Deal</Link>
+                  <Link href={`/branding?tab=${deal.category}`}>View Deal</Link>
                 </Button>
               </CardFooter>
             </Card>
