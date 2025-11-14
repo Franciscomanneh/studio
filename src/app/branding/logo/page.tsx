@@ -22,16 +22,32 @@ import { useToast } from '@/hooks/use-toast';
 
 
 const logos = [
-  { src: "https://drive.google.com/uc?export=view&id=1k3rTSo5M3HwQrFPLSwIs9I_vVpj3nY6i", alt: "Logo 1" },
-  { src: "https://drive.google.com/uc?export=view&id=1HZm0B7eWCKnUyp64n9SK7QIJ7KIt0jNT", alt: "Logo 2" },
-  { src: "https://drive.google.com/uc?export=view&id=1eETkdMDsAnFQP6UPUVywLIMzFaCyU7Zq", alt: "Logo 3" },
-  { src: "https://drive.google.com/uc?export=view&id=1dEBfpX6sgTm4m7bcDJTOhze5dtoEmNCh", alt: "Logo 4" },
-  { src: "https://drive.google.com/uc?export=view&id=1JPcvKQK-9Kj-VeZ0Ay-315kIXO40MLu-", alt: "Logo 5" },
-  { src: "https://drive.google.com/uc?export=view&id=1s1sFlxbzTZcyddDmpXpA2zkqdt-XTqcL", alt: "Logo 6" },
-  { src: "https://drive.google.com/uc?export=view&id=1p6ye7XTDRyUnu3G-4M3Y9wa--ezWTZaL", alt: "Logo 7" },
-  { src: "https://drive.google.com/uc?export=view&id=1GVF1yni2DLUx7-gezG93ufNVuZfb9NST", alt: "Logo 8" },
-  { src: "https://drive.google.com/uc?export=view&id=1_FZi9Kui-I4u9__oiEZKwahLrY6zE5J_", alt: "Logo 9" },
-  { src: "https://drive.google.com/uc?export=view&id=1VvYYzeJMSxAtGl1kbI0EJZDV4lPmfeXq", alt: "Logo 10" },
+  { src: "https://drive.google.com/uc?export=download&id=11llg-W90QQHjuuen8Udx3EydyHlJXAHH", alt: "Logo 1" },
+  { src: "https://drive.google.com/uc?export=download&id=1AJBlrJHHtc-Zr1Iysii5q0dlYvj3izv5", alt: "Logo 2" },
+  { src: "https://drive.google.com/uc?export=download&id=17qyanQL42xb3PadGznjCpegDcGN1_Dy7", alt: "Logo 3" },
+  { src: "https://drive.google.com/uc?export=download&id=15OwDHu3WqpBWjmmsR25bcSw93cGKE6kN", alt: "Logo 5" },
+  { src: "https://drive.google.com/uc?export=download&id=1f9THcI-zNrGrTmuQnCdDHuXw6gYPPtI-", alt: "Logo 6" },
+  { src: "https://drive.google.com/uc?export=download&id=1MlgABV7gW-wElH-5l2ngB9XRQqe7nFsx", alt: "Logo 7" },
+  { src: "https://drive.google.com/uc?export=download&id=1sonrMiWy7jC9zSAqQIjhVd07F-R9yvSg", alt: "Logo 9" },
+  { src: "https://drive.google.com/uc?export=download&id=1_kLKL0zri5vXokYM9slr5BfuVYX8x-Df", alt: "Logo 10" },
+  { src: "https://drive.google.com/uc?export=download&id=1zrAV0xhdeERHOU3angXfabVlI0X7sOO0", alt: "Logo 11" },
+  { src: "https://drive.google.com/uc?export=download&id=1mjw-G0cQPauII3z2vBbx5ECBfXeTiMUX", alt: "Logo 12" },
+  { src: "https://drive.google.com/uc?export=download&id=17Kq3lRY1-gwJOfwy_qbmhL_z6IogiRvB", alt: "Logo 13" },
+  { src: "https://drive.google.com/uc?export=download&id=1CPwsY8buYAIz0iRmtuwY1sQuubIwtlOY", alt: "Logo 14" },
+  { src: "https://drive.google.com/uc?export=download&id=1CatfW1d543CNG_JtSaWJUbyg4OViDMJv", alt: "Logo 15" },
+  { src: "https://drive.google.com/uc?export=download&id=1SHtlVOD0KQbcE85JnCOIcnD59x433q7s", alt: "Logo 16" },
+  { src: "https://drive.google.com/uc?export=download&id=1iGfBW75iFl--XiGPbFx4WU9gx4yZdzHv", alt: "Logo 17" },
+  { src: "https://drive.google.com/uc?export=download&id=1C27CpPGRRAqFE6sI9X9bRZHV5_i734IX", alt: "Logo 18" },
+  { src: "https://drive.google.com/uc?export=download&id=1ybialZfG3oJbwgZaQGfWBLVerPnWrQao", alt: "Logo 19" },
+  { src: "https://drive.google.com/uc?export=download&id=1uQfvOObjpL5zq6mI7TgwOtPLf_gsFh4w", alt: "Logo 20" },
+  { src: "https://drive.google.com/uc?export=download&id=1K0QOvVuQEslDJrdSEvBwB0-G5wFIp0uT", alt: "Logo 22" },
+  { src: "https://drive.google.com/uc?export=download&id=1TIWP_ZhL5MULrxYy1L5oPr73RGb5gHqA", alt: "Logo 23" },
+  { src: "https://drive.google.com/uc?export=download&id=1Tv1br4v1HNk0BQX_rh6Yu9m-RuCcRp9Q", alt: "Logo 24" },
+  { src: "https://drive.google.com/uc?export=download&id=1aGo6dB7EmMNhgtE2QwaBn-fRIZqWXd-r", alt: "Logo 25" },
+  { src: "https://drive.google.com/uc?export=download&id=1-tVy8TWYIHXxb1tGbxJIKjtVqperOEsc", alt: "Logo 26" },
+  { src: "https://drive.google.com/uc?export=download&id=13gCJowKfILJhCoO5kgzr2DHh4_qqL2hA", alt: "Logo 27" },
+  { src: "https://drive.google.com/uc?export=download&id=10y8RnNryybaAwK5KhaDKfVhdWPpdQind", alt: "Logo 28" },
+  { src: "https://drive.google.com/uc?export=download&id=1oJdWfAthWzDuujlavXZNQGVtqCLkoc_J", alt: "Logo 30" }
 ];
 
 const workProcessIcons: { [key: string]: React.ElementType } = {
@@ -163,8 +179,8 @@ export default function LogoCatalogPage() {
                     <Image
                         src={logo.src}
                         alt={logo.alt}
-                        width={300}
-                        height={300}
+                        width={500}
+                        height={500}
                         className="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-105 cursor-pointer"
                     />
                 </DialogTrigger>
