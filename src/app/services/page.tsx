@@ -2,8 +2,8 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { SERVICES, HOW_I_WORK_STEPS, FAQS, PORTFOLIO_PROJECTS } from '@/lib/data';
-import { Monitor, Smartphone, Bot, Palette, ArrowRight, Globe, Check, DollarSign, Calendar, Users, Rocket, Code, Clock, Star } from 'lucide-react';
+import { SERVICES, HOW_I_WORK_STEPS, FAQS, PORTFOLIO_PROJECTS, LOGOS } from '@/lib/data';
+import { Monitor, Smartphone, Bot, Palette, ArrowRight, Globe, Check, DollarSign, Calendar, Users, Rocket, Code, Clock, Star, MessageCircle } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import Image from 'next/image';
@@ -27,7 +27,7 @@ const detailedServices = [
       "Fast loading times and optimized performance",
       "SEO-friendly structure and implementation",
     ],
-    priceRange: "D2500 - D5000",
+    priceRange: "2500 - 5000",
     timeline: "1-2 weeks",
     idealFor: "Businesses, startups, e-commerce stores",
   },
@@ -40,7 +40,7 @@ const detailedServices = [
       "Intuitive user interface design",
       "Push notifications and real-time updates",
     ],
-    priceRange: "D7000 - D12000",
+    priceRange: "7000 - 12000",
     timeline: "3-6 weeks",
     idealFor: "Startups, established businesses, MVPs",
   },
@@ -53,7 +53,7 @@ const detailedServices = [
       "Multi-platform integration (WhatsApp, Telegram, Web)",
       "Custom training on your data",
     ],
-    priceRange: "D3000 - D5000",
+    priceRange: "3000 - 5000",
     timeline: "2-4 weeks",
     idealFor: "Customer service, e-commerce, healthcare",
   },
@@ -66,7 +66,7 @@ const detailedServices = [
       "Brand guidelines and style guides",
       "Business cards and stationery",
     ],
-    priceRange: "D300 - D500",
+    priceRange: "300 - 500",
     timeline: "1 week",
     idealFor: "New businesses, rebranding, startups",
   },
@@ -109,7 +109,7 @@ const serviceImages: { [key: string]: string | undefined } = {
   'Web Development': PORTFOLIO_PROJECTS.find(p => p.category === 'web')?.image.imageUrl,
   'App Development': PORTFOLIO_PROJECTS.find(p => p.category === 'app')?.image.imageUrl,
   'Chatbot Development': PORTFOLIO_PROJECTS.find(p => p.category === 'chatbot')?.image.imageUrl,
-  'Branding': 'https://picsum.photos/seed/branding/600/400', // Assuming no branding project in PORTFOLIO_PROJECTS
+  'Branding': BRANDING_DEALS.find(d => d.title === 'Logo Designs')?.image.imageUrl,
 };
 
 export default function ServicesPage() {
@@ -134,9 +134,15 @@ export default function ServicesPage() {
                 <p className="mx-auto mt-6 max-w-3xl text-lg text-muted-foreground">
                     From web development to AI-powered chatbots, we provide the expertise to bring your vision to life.
                 </p>
-                <div className="mt-8 flex justify-center gap-4">
+                <div className="mt-8 flex flex-wrap justify-center gap-4">
                     <Button asChild size="lg">
                     <Link href="/contact">Free Consultation</Link>
+                    </Button>
+                    <Button asChild size="lg" variant="outline">
+                        <Link href="https://wa.me/2203137203" target="_blank">
+                            <MessageCircle className="mr-2 h-5 w-5" />
+                            Chat on WhatsApp
+                        </Link>
                     </Button>
                 </div>
             </div>
@@ -218,7 +224,7 @@ export default function ServicesPage() {
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
                             <div>
                                 <h4 className="font-semibold mb-1 flex items-center justify-center gap-1"><DollarSign className="h-4 w-4" /> Price Range</h4>
-                                <p className="text-muted-foreground">{service.priceRange}</p>
+                                <p className="text-muted-foreground">D{service.priceRange}</p>
                             </div>
                             <div>
                                 <h4 className="font-semibold mb-1 flex items-center justify-center gap-1"><Calendar className="h-4 w-4" /> Timeline</h4>
@@ -273,6 +279,28 @@ export default function ServicesPage() {
               </Card>
             );
           })}
+        </div>
+      </section>
+
+      <section id="people-worked-with" className="py-12 md:py-24 text-center">
+        <div className="text-center">
+          <h2 className="font-headline text-4xl font-bold">People I've Worked With</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            I've had the pleasure of collaborating with a diverse range of clients and companies.
+          </p>
+        </div>
+        <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
+          {LOGOS.map((logo, index) => (
+            <div key={index} className="flex justify-center p-4">
+              <Image
+                src={logo.src}
+                alt={logo.alt}
+                width={150}
+                height={150}
+                className="object-contain"
+              />
+            </div>
+          ))}
         </div>
       </section>
 
@@ -345,3 +373,5 @@ export default function ServicesPage() {
     </div>
   );
 }
+
+    
