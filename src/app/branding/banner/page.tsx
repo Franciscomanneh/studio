@@ -1,10 +1,9 @@
-
 'use client';
 
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Heart, Share2, Users, Clock, Code, Rocket, Star, X, MessageCircle } from 'lucide-react';
+import { Heart, Share2, Users, Clock, Code, Rocket, Star, X, MessageCircle, ArrowRight } from 'lucide-react';
 import { TEAM_MEMBERS, HOW_I_WORK_STEPS, FAQS } from '@/lib/data';
 import {
   Accordion,
@@ -152,7 +151,10 @@ export default function BannerCatalogPage() {
                 </p>
                 <div className="mt-8 flex justify-center gap-4">
                     <Button asChild size="lg">
-                    <Link href="/contact">Request a Banner</Link>
+                    <Link href="https://wa.me/2203137203" target="_blank">
+                        <MessageCircle className="mr-2 h-5 w-5" />
+                        Chat on WhatsApp
+                    </Link>
                     </Button>
                 </div>
             </div>
@@ -219,6 +221,23 @@ export default function BannerCatalogPage() {
           </Link>
         </Button>
       </div>
+
+      <section id="custom-templates" className="mt-16 rounded-lg bg-muted py-16 text-center">
+        <div className="container">
+          <h2 className="font-headline text-3xl font-bold">Loved What You Saw? Get Your Own!</h2>
+          <p className="mx-auto mt-2 max-w-2xl text-lg text-muted-foreground">
+            Pick a template, and we’ll customize it for your business in no time.
+          </p>
+          <p className="mx-auto mt-4 max-w-3xl">
+            After exploring our sample projects, it’s easy to start your own. Choose a design, tell us your needs, and get a ready-to-go solution.
+          </p>
+          <Button asChild size="lg" className="mt-8">
+            <Link href="/branding">
+              View Deals &amp; Templates <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
+      </section>
 
       <section id="team" className="py-12 md:py-24 text-center">
         <div className="text-center">
