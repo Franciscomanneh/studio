@@ -2,7 +2,7 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { SERVICES, HOW_I_WORK_STEPS, FAQS, PORTFOLIO_PROJECTS, LOGOS } from '@/lib/data';
+import { SERVICES, HOW_I_WORK_STEPS, FAQS, PORTFOLIO_PROJECTS, LOGOS, BRANDING_DEALS } from '@/lib/data';
 import { Monitor, Smartphone, Bot, Palette, ArrowRight, Globe, Check, DollarSign, Calendar, Users, Rocket, Code, Clock, Star, MessageCircle } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
