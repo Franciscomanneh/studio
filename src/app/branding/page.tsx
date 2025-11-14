@@ -1,7 +1,7 @@
 
 import Image from 'next/image';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Heart, Share2 } from 'lucide-react';
+import { Heart, Share2, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
@@ -57,22 +57,24 @@ export default function BrandingPage() {
             />
             )}
             <div className="container relative">
-                <Badge>Our Work</Badge>
+                <Badge>Special Offers</Badge>
                 <h1 className="mt-4 font-headline text-4xl font-bold md:text-6xl">
-                    Creative Branding Solutions
+                    Affordable Branding Deals for a Standout Look
                 </h1>
                 <p className="mx-auto mt-6 max-w-3xl text-lg text-muted-foreground">
-                    From logos to posters, we craft visual identities that tell a compelling story and make a lasting impression.
+                    Explore our professional branding packages, including custom logos, posters, and banners, all at unbeatable prices.
                 </p>
-                <div className="mt-8 flex justify-center gap-4">
+                <div className="mt-8 flex flex-wrap justify-center gap-4">
                     <Button asChild size="lg">
-                    <Link href="/contact">Start a Project</Link>
+                    <Link href="#branding-deals">
+                        View All Deals <ArrowRight className="ml-2 h-5 w-5" />
+                    </Link>
                     </Button>
                 </div>
             </div>
         </section>
     <div className="container py-12 md:py-24 text-center">
-      <div className="relative mb-12 overflow-hidden rounded-lg bg-gradient-to-r from-blue-500 to-purple-600 p-8 text-white shadow-lg md:p-12">
+      <div id="branding-deals" className="relative mb-12 overflow-hidden rounded-lg bg-gradient-to-r from-blue-500 to-purple-600 p-8 text-white shadow-lg md:p-12">
         <div className="absolute inset-0 bg-black/30"></div>
         <div className="relative z-10 text-center">
           <h2 className="font-headline text-4xl font-bold md:text-5xl">Elevate Your Brand</h2>
