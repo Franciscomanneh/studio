@@ -182,10 +182,40 @@ export default function Home() {
   const allProjects = PORTFOLIO_PROJECTS;
   
   const singleBrandingDeals = [
-    { ...BRANDING_DEALS.find(d => d.title === 'Logo Designs'), price: 'D100', category: 'Logo' },
-    { ...BRANDING_DEALS.find(d => d.title === 'Posters'), price: 'D150', category: 'Poster' },
-    { ...BRANDING_DEALS.find(d => d.title === 'Banners'), price: 'D250', category: 'Banner' },
-  ].filter(Boolean);
+    {
+      title: 'Logo Designs',
+      description: 'Custom logos that capture the essence of your brand.',
+      price: 'D100',
+      category: 'Logo',
+      image: {
+        imageUrl: 'https://drive.google.com/uc?export=download&id=11llg-W90QQHjuuen8Udx3EydyHlJXAHH',
+        description: 'Logo design example',
+        imageHint: 'abstract logo',
+      },
+    },
+    {
+      title: 'Poster Designs',
+      description: 'Professional posters for events and promotions.',
+      price: 'D150',
+      category: 'Poster',
+      image: {
+        imageUrl: 'https://drive.google.com/uc?export=download&id=1AIjxGnYhKVms8n-VTYWCs-qbGEhL8ih1',
+        description: 'Poster design example',
+        imageHint: 'event poster',
+      },
+    },
+    {
+      title: 'Banner Designs',
+      description: 'Eye-catching banners for web and social media.',
+      price: 'D250',
+      category: 'Banner',
+      image: {
+        imageUrl: 'https://drive.google.com/uc?export=download&id=150pnPLY41mrzaZdtf_1jmaNhDBecrw7x',
+        description: 'Banner design example',
+        imageHint: 'tech banner',
+      },
+    },
+  ];
 
 
   return (
@@ -509,7 +539,7 @@ export default function Home() {
               <CardFooter className="flex justify-between items-center bg-card p-6">
                 <p className="font-bold text-lg text-primary">{deal.price}</p>
                 <Button asChild variant="outline">
-                  <Link href={`/branding?tab=${deal.category}`}>View Deal</Link>
+                  <Link href={`/branding?tab=${deal.category}`}>{`View Deal`}</Link>
                 </Button>
               </CardFooter>
             </Card>
