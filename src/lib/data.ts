@@ -591,24 +591,10 @@ export const FAQS = [
 ];
 
 export const LOGOS = [
-  { src: 'https://picsum.photos/seed/1/200/100', alt: 'Client Logo 1' },
-  { src: 'https://picsum.photos/seed/2/200/100', alt: 'Client Logo 2' },
-  { src: 'https://picsum.photos/seed/3/200/100', alt: 'Client Logo 3' },
-  { src: 'https://picsum.photos/seed/4/200/100', alt: 'Client Logo 4' },
-  { src: 'https://picsum.photos/seed/5/200/100', alt: 'Client Logo 5' },
-  { src: 'https://picsum.photos/seed/6/200/100', alt: 'Client Logo 6' },
-  { src: 'https://picsum.photos/seed/7/200/100', alt: 'Client Logo 7' },
-  { src: 'https://picsum.photos/seed/8/200/100', alt: 'Client Logo 8' },
-  { src: 'https://picsum.photos/seed/9/200/100', alt: 'Client Logo 9' },
-  { src: 'https://picsum.photos/seed/10/200/100', alt: 'Client Logo 10' },
-  { src: 'https://picsum.photos/seed/11/200/100', alt: 'Client Logo 11' },
-  { src: 'https://picsum.photos/seed/12/200/100', alt: 'Client Logo 12' },
-  { src: 'https://picsum.photos/seed/13/200/100', alt: 'Client Logo 13' },
-  { src: 'https://picsum.photos/seed/14/200/100', alt: 'Client Logo 14' },
-  { src: 'https://picsum.photos/seed/15/200/100', alt: 'Client Logo 15' },
-  { src: 'https://picsum.photos/seed/16/200/100', alt: 'Client Logo 16' },
-  { src: 'https://picsum.photos/seed/17/200/100', alt: 'Client Logo 17' },
-  { src: 'https://picsum.photos/seed/18/200/100', alt: 'Client Logo 18' },
+  { src: 'https://drive.google.com/uc?export=download&id=1k3rTSo5M3HwQrFPLSwIs9I_vVpj3nY6i', alt: 'Client Logo 1' },
+  { src: 'https://drive.google.com/uc?export=download&id=1HZm0B7eWCKnUyp64n9SK7QIJ7KIt0jNT', alt: 'Client Logo 2' },
+  { src: 'https://drive.google.com/uc?export=download&id=1eETkdMDsAnFQP6UPUVywLIMzFaCyU7Zq', alt: 'Client Logo 3' },
+  { src: 'https://drive.google.com/uc?export=download&id=1VvYYzeJMSxAtGl1kbI0EJZDV4lPmfeXq', alt: 'Client Logo 4' },
 ];
 
     
