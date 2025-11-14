@@ -1,13 +1,15 @@
+
 'use client';
 
 import Image from 'next/image';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Heart, Share2, ArrowRight, MessageCircle } from 'lucide-react';
+import { Heart, Share2, ArrowRight, MessageCircle, Users, Clock, Code, Rocket, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from '@/components/ui/badge';
+import { HOW_I_WORK_STEPS } from '@/lib/data';
 
 const logos = [
   { src: "https://drive.google.com/uc?export=download&id=11llg-W90QQHjuuen8Udx3EydyHlJXAHH", alt: "Logo 1", category: 'logo', price: "D100" },
@@ -31,6 +33,23 @@ const banners = [
 
 const allItems = [...logos, ...posters, ...banners];
 const categories = ['All', 'Logo', 'Poster', 'Banner'];
+
+const customHowItWorksSteps = [
+    { title: "Explore", description: "Browse through our sample projects and see the kind of websites, apps, and chatbots we can create." },
+    { title: "Choose", description: "Select a template or design that fits your business style and vision." },
+    { title: "Share", description: "Tell us about your business, brand colors, content, and any special requirements." },
+    { title: "Customize", description: "Our team modifies the template to match your business perfectly, making it ready for launch." },
+    { title: "Launch", description: "Receive your completed project and start using it immediately for your business." }
+];
+
+const workProcessIcons: { [key: string]: React.ElementType } = {
+  Explore: Users,
+  Choose: Clock,
+  Share: Code,
+  Customize: Rocket,
+  Launch: Star,
+};
+
 
 export default function BrandingPage() {
     const heroBg = PlaceHolderImages.find((img) => img.id === 'hero-bg');
@@ -95,6 +114,41 @@ export default function BrandingPage() {
       <div id="branding-deals" className="text-center">
         <h1 className="font-headline text-4xl font-bold md:text-5xl">Deals</h1>
       </div>
+      
+       <section id="how-i-work" className="py-12 md:py-24 text-center">
+        <div className="text-center">
+          <h2 className="font-headline text-4xl font-bold">How It Works</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            A simple process to get your custom design ready in no time.
+          </p>
+        </div>
+        <div className="relative mt-12">
+          <div className="absolute left-1/2 top-5 h-px w-full max-w-4xl -translate-x-1/2 bg-border"></div>
+          <div className="relative mx-auto flex max-w-4xl justify-between">
+            {customHowItWorksSteps.map((step, index) => (
+              <div key={step.title} className="z-10 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
+                {index + 1}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-5">
+          {customHowItWorksSteps.map((step) => {
+            const Icon = workProcessIcons[step.title];
+            return (
+              <Card key={step.title} className="text-center">
+                <CardContent className="flex flex-col items-center gap-4 p-6 text-center">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    {Icon && <Icon className="h-6 w-6" />}
+                  </div>
+                  <h3 className="font-headline text-xl font-semibold">{step.title}</h3>
+                  <p className="text-muted-foreground text-sm">{step.description}</p>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      </section>
 
       <Tabs defaultValue="All" className="mt-12 w-full">
         <TabsList className="grid w-full grid-cols-1 sm:w-auto sm:grid-cols-4">
