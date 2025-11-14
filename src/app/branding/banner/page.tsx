@@ -22,9 +22,26 @@ import { useToast } from '@/hooks/use-toast';
 
 
 const banners = [
-  { src: 'https://picsum.photos/seed/banner1/400/200', alt: 'Banner 1' },
-  { src: 'https://picsum.photos/seed/banner2/400/200', alt: 'Banner 2' },
-  { src: 'https://picsum.photos/seed/banner3/400/200', alt: 'Banner 3' },
+  { src: "https://drive.google.com/uc?export=download&id=150pnPLY41mrzaZdtf_1jmaNhDBecrw7x", alt: "Banner 1" },
+  { src: "https://drive.google.com/uc?export=download&id=1UkoUhCrW1uR89MF0dx1M-vOFFqEIUzIi", alt: "Banner 2" },
+  { src: "https://drive.google.com/uc?export=download&id=1nNV9zS9fY4YTBM8A90JHyce_i3gHtWYb", alt: "Banner 3" },
+  { src: "https://drive.google.com/uc?export=download&id=1qIWxxBVatfU_F6VzV4Gkc0GTPlP6ZO6x", alt: "Banner 4" },
+  { src: "https://drive.google.com/uc?export=download&id=1g3wXEWmj1aEmB_a7swyXiJbypAShYhfN", alt: "Banner 5" },
+  { src: "https://drive.google.com/uc?export=download&id=1M1i7kTJzfuAYDmtPoKPB7SMHgW6-iQ2d", alt: "Banner 6" },
+  { src: "https://drive.google.com/uc?export=download&id=1k39QNyMUb5tBpC1Bo2NaRydTyjqittaq", alt: "Banner 7" },
+  { src: "https://drive.google.com/uc?export=download&id=1UuxYPq5UBOXB5jOtbCYWfIeeSSJZmulu", alt: "Banner 8" },
+  { src: "https://drive.google.com/uc?export=download&id=13jYgoXl9WOzc5hBKETqYl91c2U7U2T9x", alt: "Banner 9" },
+  { src: "https://drive.google.com/uc?export=download&id=1FyTyJHTx6lvVjZQcQ1glwNHAVehpIIdn", alt: "Banner 10" },
+  { src: "https://drive.google.com/uc?export=download&id=1lIMfdmtgi-tUJySO4uRIH-pzGIj1FH8s", alt: "Banner 11" },
+  { src: "https://drive.google.com/uc?export=download&id=1tWbvUFaN9JaWGnoO2vNOgGxTY9WjnRJi", alt: "Banner 12" },
+  { src: "https://drive.google.com/uc?export=download&id=1Kx6TBSbMXFX9J1Y2RK7AO-ASWFHrAt98", alt: "Banner 13" },
+  { src: "https://drive.google.com/uc?export=download&id=1xrAEHLzEzBZb0dfUXQfF8pkHQHGCnYg2", alt: "Banner 14" },
+  { src: "https://drive.google.com/uc?export=download&id=1bkRFY-6q7_hli_Aollj5A4294nN-zW7Z", alt: "Banner 15" },
+  { src: "https://drive.google.com/uc?export=download&id=1ldwxWbCNchGQQmCTH7bNGY4R7sHbD7Uh", alt: "Banner 16" },
+  { src: "https://drive.google.com/uc?export=download&id=1et90Hjz2rWW1BZ742znp7e1zHoMGsc9g", alt: "Banner 17" },
+  { src: "https://drive.google.com/uc?export=download&id=1P2JCtECwj9Ls_9Rdgf5bbfVvHA2y3DPd", alt: "Banner 18" },
+  { src: "https://drive.google.com/uc?export=download&id=1zGaAWLdL-wrANyY_-s78SnwdWujyilHa", alt: "Banner 19" },
+  { src: "https://drive.google.com/uc?export=download&id=19x-0KtgMBMFzQycwte_llz7U4yqERYv5", alt: "Banner 20" }
 ];
 
 const workProcessIcons: { [key: string]: React.ElementType } = {
