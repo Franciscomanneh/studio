@@ -21,19 +21,19 @@
     {
       "id": "logo-design",
       "description": "An example of a logo design.",
-      "imageUrl": "https://images.unsplash.com/photo-1754837369018-ff35655d126f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGxvZ298ZW58MHx8fHwxNzYyNTI1OTk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1760037028517-e5cc6e3ebd3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMGxvZ298ZW58MHx8fHwxNzYzMDE1NTcxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "abstract logo"
     },
     {
       "id": "banner-design",
       "description": "An example of a banner design.",
-      "imageUrl": "https://images.unsplash.com/photo-1584599062882-fdfe5c04add6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dGVjaCUyMGJhbm5lcnxlbnwwfHx8fDE3NjI0NjE5MjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1750079521605-9ac6f0edd902?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0ZWNoJTIwYmFubmVyfGVufDB8fHx8MTc2MzEyNzY3NHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "tech banner"
     },
     {
       "id": "poster-design",
       "description": "An example of a poster design.",
-      "imageUrl": "https://images.unsplash.com/photo-1758978029869-55b1223f0878?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxldmVudCUyMHBvc3RlcnxlbnwwfHx8fDE3NjI1MjUxMTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1588608522569-ced4088f7b94?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxldmVudCUyMHBvc3RlcnxlbnwwfHx8fDE3NjMwODA1NTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "event poster"
     },
     {
