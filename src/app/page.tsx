@@ -179,7 +179,42 @@ export default function Home() {
   const heroBg = PlaceHolderImages.find((img) => img.id === 'hero-bg');
   const youtubeThumbnail = PlaceHolderImages.find((img) => img.id === 'youtube-thumbnail');
   
-  const allProjects = PORTFOLIO_PROJECTS;
+  const webProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'web').slice(0, 3);
+  const appProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'app').slice(0, 3);
+  const chatbotProjects = PORTFOLIO_PROJECTS.filter(p => p.category === 'chatbot').slice(0, 3);
+
+  const ProjectCard = ({ project }: { project: typeof PORTFOLIO_PROJECTS[0] }) => (
+    <Card key={project.title} className="group flex flex-col overflow-hidden text-center">
+        <CardHeader className="p-0 relative">
+            <Link href={project.demoUrl} target="_blank">
+                <Image
+                    src={project.image.imageUrl}
+                    alt={project.image.description}
+                    data-ai-hint={project.image.imageHint}
+                    width={600}
+                    height={400}
+                    className="aspect-video w-full object-cover"
+                />
+            </Link>
+            {project.featured && <Badge className="absolute top-4 right-4">Featured</Badge>}
+        </CardHeader>
+        <CardContent className="flex-1 p-6 text-left">
+            <h3 className="font-headline text-xl font-bold">{project.title}</h3>
+            <p className="mt-2 text-muted-foreground">{project.description}</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+                {project.tags.map(tag => <Badge key={tag} variant="secondary">{tag}</Badge>)}
+            </div>
+        </CardContent>
+        <CardFooter className="flex justify-between items-center">
+          <Badge variant="outline" className="capitalize">{project.category.replace(/-/g, ' ')}</Badge>
+          <Button asChild variant="link" className="p-0">
+            <Link href={project.demoUrl} target="_blank">
+              View <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
+        </CardFooter>
+    </Card>
+  );
   
   const singleBrandingDeals = [
     {
@@ -583,52 +618,51 @@ export default function Home() {
       </section>
 
       <section id="portfolio" className="container text-center">
-        <div className="text-center">
-          <h2 className="font-headline text-4xl font-bold">My Portfolio</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-            A selection of my work, showcasing my skills in creating digital solutions.
-          </p>
+        <div className="space-y-12">
+            <div>
+                <h2 className="font-headline text-4xl font-bold">Website Demo</h2>
+                <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+                    A selection of my web projects, showcasing modern and responsive designs.
+                </p>
+                <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                    {webProjects.map((project) => (
+                        <ProjectCard key={project.title} project={project} />
+                    ))}
+                </div>
+            </div>
+
+            <div>
+                <h2 className="font-headline text-4xl font-bold">App Demo</h2>
+                <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+                    Check out some of the mobile and web apps I've built.
+                </p>
+                <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                    {appProjects.map((project) => (
+                        <ProjectCard key={project.title} project={project} />
+                    ))}
+                </div>
+            </div>
+
+            <div>
+                <h2 className="font-headline text-4xl font-bold">ChatBot Demo</h2>
+                <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+                    Examples of intelligent chatbots I've developed.
+                </p>
+                <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                    {chatbotProjects.map((project) => (
+                        <ProjectCard key={project.title} project={project} />
+                    ))}
+                </div>
+            </div>
         </div>
-        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {allProjects.map((project) => (
-            <Card key={project.title} className="group flex flex-col overflow-hidden text-center">
-                <CardHeader className="p-0 relative">
-                    <Link href={project.demoUrl} target="_blank">
-                        <Image
-                            src={project.image.imageUrl}
-                            alt={project.image.description}
-                            data-ai-hint={project.image.imageHint}
-                            width={600}
-                            height={400}
-                            className="aspect-video w-full object-cover"
-                        />
-                    </Link>
-                    {project.featured && <Badge className="absolute top-4 right-4">Featured</Badge>}
-                </CardHeader>
-                <CardContent className="flex-1 p-6 text-left">
-                    <h3 className="font-headline text-xl font-bold">{project.title}</h3>
-                    <p className="mt-2 text-muted-foreground">{project.description}</p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                        {project.tags.map(tag => <Badge key={tag} variant="secondary">{tag}</Badge>)}
-                    </div>
-                </CardContent>
-                <CardFooter className="flex justify-between items-center">
-                  <Badge variant="outline" className="capitalize">{project.category.replace(/-/g, ' ')}</Badge>
-                  <Button asChild variant="link" className="p-0">
-                    <Link href={project.demoUrl} target="_blank">
-                      View <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
-                </CardFooter>
-            </Card>
-          ))}
-        </div>
+
         <div className="mt-12 text-center">
           <Button asChild size="lg">
             <Link href="/contact">Free Consultation</Link>
           </Button>
         </div>
       </section>
+
 
       <section id="why-choose-us" className="container py-12 md:py-24 text-center">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
@@ -858,5 +892,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
