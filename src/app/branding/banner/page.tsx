@@ -4,7 +4,7 @@
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Heart, Share2, Users, Clock, Code, Rocket, Star, X } from 'lucide-react';
+import { Heart, Share2, Users, Clock, Code, Rocket, Star, X, MessageCircle } from 'lucide-react';
 import { TEAM_MEMBERS, HOW_I_WORK_STEPS, FAQS } from '@/lib/data';
 import {
   Accordion,
@@ -196,7 +196,10 @@ export default function BannerCatalogPage() {
 
       <div className="mt-16 text-center">
         <Button asChild size="lg">
-          <Link href="/contact">Free Consultation</Link>
+          <Link href="https://wa.me/2203137203" target="_blank">
+            <MessageCircle className="mr-2 h-5 w-5" />
+            Chat on WhatsApp
+          </Link>
         </Button>
       </div>
 
